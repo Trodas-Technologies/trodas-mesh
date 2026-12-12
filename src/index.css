@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+html, body, #root { height: 100%; }
+body { font-size: 14px; -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+.font-mono { font-family: var(--font-mono); }
+
+/* ── Excalidraw, styled to the app ─────────────────────────────────────── */
+.mesh-canvas .excalidraw {
+  --ui-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --default-border-color: var(--border);
+}
+.mesh-canvas .excalidraw.theme--dark {
+  --island-bg-color: #171717;
+  --default-bg-color: #0a0a0a;
+  --input-bg-color: #171717;
+  --popup-bg-color: #171717;
+  --sidebar-bg-color: #171717;
+  --color-surface-low: #171717;
+  --color-surface-high: #262626;
+  --color-surface-mid: #1f1f1f;
+  --color-surface-lowest: #0a0a0a;
+  --button-hover-bg: #262626;
+}
+.mesh-canvas .excalidraw .default-sidebar-trigger { display: none; }
+.mesh-canvas .excalidraw .dropdown-menu-item.mesh-off { opacity: .45; }
+.mesh-lib-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 8px;
+  background: var(--island-bg-color); color: var(--text-primary-color); font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow-island);
+}
+.mesh-lib-btn:hover { background: var(--button-hover-bg); }
+.mesh-footer {
+  display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 4px; border-radius: 8px;
+  background: var(--island-bg-color); box-shadow: var(--shadow-island); color: var(--text-primary-color);
+}
+.mesh-fbtn {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 6px;
+  font-size: 12px; font-weight: 500; color: inherit;
+}
+.mesh-fbtn:hover, .mesh-fbtn[aria-expanded="true"] { background: var(--button-hover-bg); }
+.mesh-fbtn.is-on { background: color-mix(in oklab, #a78bfa 22%, transparent); color: #ddd6fe; }
+.mesh-fnav { min-width: 96px; }
+.mesh-fsep { width: 1px; height: 18px; margin: 0 4px; background: var(--default-border-color); }
+
+:root { --col-backlog: #f5f5f5; --col-progress: #f4f4f5; }
+.dark { --col-backlog: #121212; --col-progress: #141414; }
+
+/* ── Documents (Tiptap) ─────────────────────────────────────────────────── */
+.mesh-doc { line-height: 1.65; color: color-mix(in oklab, var(--foreground) 90%, transparent); }
+.mesh-doc .ProseMirror { outline: none; caret-color: var(--foreground); }
+.mesh-doc .ProseMirror > * + * { margin-top: 0; }
+.mesh-doc p { margin: 0 0 12px; min-height: 1.65em; }
+.mesh-doc h1, .mesh-doc h2, .mesh-doc h3 { color: var(--foreground); }
+.mesh-doc h1 { font-size: 1.6em; font-weight: 700; line-height: 1.25; margin: 30px 0 12px; }
+.mesh-doc h2 { font-size: 1.3em; font-weight: 700; line-height: 1.3; margin: 28px 0 10px; }
+.mesh-doc h3 { font-size: 1.08em; font-weight: 600; line-height: 1.5; margin: 18px 0 8px; }
+.mesh-doc strong { font-weight: 650; color: var(--foreground); }
+.mesh-doc ul, .mesh-doc ol { padding-left: 24px; margin: 0 0 12px; }
+.mesh-doc ul { list-style: disc; }
+.mesh-doc ol { list-style: decimal; }
+.mesh-doc li { margin: 0 0 6px; padding-left: 2px; }
+.mesh-doc li::marker { color: var(--muted-foreground); }
+.mesh-doc li p { margin: 0; }
+.mesh-doc ul[data-type="taskList"] { list-style: none; padding-left: 0; }
+.mesh-doc ul[data-type="taskList"] > li { display: flex; align-items: flex-start; gap: 8px; padding-left: 0; }
+.mesh-doc ul[data-type="taskList"] > li > label { position: relative; flex: none; display: flex; margin-top: 0.36em; }
+.mesh-doc ul[data-type="taskList"] > li > label input { width: 15px; height: 15px; margin: 0; accent-color: var(--foreground); cursor: pointer; }
+.mesh-doc ul[data-type="taskList"] > li > div { flex: 1; min-width: 0; }
+.mesh-doc ul[data-type="taskList"] > li[data-checked="true"] > div { color: var(--muted-foreground); text-decoration: line-through; }
+.mesh-doc blockquote { border-left: 3px solid color-mix(in oklab, var(--foreground) 25%, transparent); padding: 2px 0 2px 14px; margin: 0 0 12px; color: var(--muted-foreground); }
+.mesh-doc blockquote p { margin: 0; }
+.mesh-doc pre { margin: 4px 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .84em; line-height: 1.6; white-space: pre; overflow-x: auto; color: color-mix(in oklab, var(--foreground) 85%, transparent); }
+.mesh-doc pre code { background: none; padding: 0; font-size: inherit; }
+.mesh-doc .tok-key { color: #93c5fd; } .mesh-doc .tok-str { color: #86efac; } .mesh-doc .tok-num { color: #fcd34d; } .mesh-doc .tok-lit { color: #f0abfc; }
+:root:not(.dark) .mesh-doc .tok-key { color: #1d4ed8; } :root:not(.dark) .mesh-doc .tok-str { color: #15803d; } :root:not(.dark) .mesh-doc .tok-num { color: #a16207; } :root:not(.dark) .mesh-doc .tok-lit { color: #a21caf; }
+.mesh-doc :not(pre) > code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .86em; padding: 1px 5px; border-radius: 5px; background: var(--muted); }
+.mesh-doc hr { border: 0; border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); margin: 22px 0; }
+.mesh-doc a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted-foreground); }
+.mesh-doc.is-view a, .mesh-doc .mesh-toc a { cursor: pointer; }
+.mesh-doc mark { border-radius: 3px; padding: 1px 0; color: var(--foreground); }
+.mesh-doc .mention { padding: 1px 5px; border-radius: 5px; background: color-mix(in oklab, var(--foreground) 9%, transparent); font-weight: 500; color: var(--foreground); white-space: nowrap; }
+.mesh-doc .tableWrapper { margin: 4px 0 14px; overflow-x: auto; }
+.mesh-doc table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 10px; box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent); overflow: hidden; font-size: .92em; table-layout: fixed; }
+.mesh-doc th, .mesh-doc td { padding: 7px 10px; text-align: left; vertical-align: top; border-right: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); }
+.mesh-doc th:last-child, .mesh-doc td:last-child { border-right: 0; }
+.mesh-doc tr:last-child > * { border-bottom: 0; }
+.mesh-doc th { background: var(--card); font-weight: 600; color: var(--foreground); }
+.mesh-doc th p, .mesh-doc td p { margin: 0; min-height: 0; }
+.mesh-doc .selectedCell { background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+.mesh-doc .mesh-toc { margin: 4px 0 14px; font-size: .92em; line-height: 1.7; }
+.mesh-doc .ProseMirror-selectednode { outline: 2px solid color-mix(in oklab, #a78bfa 70%, transparent); outline-offset: 2px; border-radius: 6px; }
+.mesh-doc .is-empty::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+.mesh-doc .ProseMirror-gapcursor::after { border-top-color: var(--foreground); }
+.mesh-doc .ProseMirror-dropcursor, .mesh-doc + .ProseMirror-dropcursor { background: #a78bfa; }
+.mesh-doc [style*="text-align: center"] { text-align: center; }

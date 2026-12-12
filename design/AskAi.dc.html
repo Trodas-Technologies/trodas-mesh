@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trodas Mesh · Ask AI panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+.ai-i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ai-ib{width:28px;height:28px;border:0;border-radius:7px;background:transparent;color:#a1a1a1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ai-ib:hover{background:#262626;color:#fafafa}
+.ai-mi{width:100%;display:flex;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:6px;background:transparent;font:400 13px Inter,sans-serif;text-align:left;cursor:pointer;color:#e5e5e5}
+.ai-mi:hover{background:#262626}
+.ai-chip{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#a1a1a1;font:400 12px Inter,sans-serif;cursor:pointer;padding:4px 0;text-align:left}
+.ai-chip:hover{color:#fafafa}
+</style>
+</helmet>
+<aside aria-label="Ask AI" style="{{rootStyle}}; background: #0a0a0a; border-left: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; color: #fafafa; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px">
+  <div style="display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 8px 0 14px; border-bottom: 1px solid rgba(255,255,255,.08); flex: none">
+    <span style="font-weight: 600; flex: 1">Ask AI</span>
+    <button class="ai-ib" aria-label="New question" title="New question" onClick="{{clearChat}}"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7 M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"></path></svg></button>
+    <button class="ai-ib" aria-label="Assistant settings" title="Assistant settings" onClick="{{togMenu}}"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9 M14 17H5 M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg></button>
+    <button class="ai-ib" aria-label="Hide the assistant" title="Hide" onClick="{{hide}}"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button>
+  </div>
+  <sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+    <div role="menu" aria-label="Assistant settings" style="position: absolute; right: 8px; top: 40px; width: 240px; padding: 4px; z-index: 5; border-radius: 12px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 12px 32px rgba(0,0,0,.45)">
+      <div style="color: #737373; font-size: 11px; font-weight: 500; padding: 6px 8px 2px">Answers</div>
+      <button class="ai-mi" role="menuitemcheckbox" aria-checked="{{readingAria}}" onClick="{{togReading}}"><span style="flex: 1"><span style="display: block">Show reading</span><span style="display: block; color: #737373; font-size: 11px">The boards, docs and tasks it read</span></span><span aria-hidden="true" style="width: 32px; height: 18px; border-radius: 9px; position: relative; flex: none; background: {{readingBg}}"><i style="position: absolute; top: 2px; left: {{readingKnob}}; width: 14px; height: 14px; border-radius: 50%; background: #fafafa"></i></span></button>
+      <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+      <div style="color: #737373; font-size: 11px; font-weight: 500; padding: 6px 8px 2px">Conversation</div>
+      <button class="ai-mi" role="menuitem" onClick="{{copyAll}}"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy transcript</button>
+      <button class="ai-mi" role="menuitem" onClick="{{clearChat}}" style="color: #fca5a5"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18 M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6 M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2"></path></svg>Clear conversation</button>
+    </div>
+  </sc-if>
+
+  <div style="flex: 1; min-height: 0; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px">
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+        <span style="width: 32px; height: 32px; border-radius: 10px; background: #262626; display: flex; align-items: center; justify-content: center"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg></span>
+        <div style="font-weight: 600">{{introTitle}}</div>
+        <div style="color: #a1a1a1; font-size: 13px">It reads the boards, docs and tasks in Trodas Technologies, and says which ones it used.</div>
+      </div>
+    </sc-if>
+    <sc-for list="{{chat}}" as="m" hint-placeholder-count="1">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-if value="{{m.first}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; align-items: center; gap: 10px; color: #737373; font-size: 11px"><i style="display: block; flex: 1; height: 1px; background: rgba(255,255,255,.12)"></i>Today<i style="display: block; flex: 1; height: 1px; background: rgba(255,255,255,.12)"></i></div>
+        </sc-if>
+        <div style="align-self: flex-end; max-width: 85%; padding: 8px 12px; border-radius: 12px; background: #262626; font-size: 13px">{{m.q}}</div>
+        <sc-if value="{{m.showReading}}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{m.togRead}}" aria-expanded="{{m.openAria}}" style="align-self: flex-start; display: flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #a1a1a1; font: 400 12px Inter, sans-serif; cursor: pointer; padding: 0"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>Read {{m.read}} items · Used {{m.used}}<svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px; transform: {{m.chev}}"><path d="M6 9l6 6 6-6"></path></svg></button>
+          <sc-if value="{{m.open}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px; background: #111; box-shadow: 0 0 0 1px rgba(255,255,255,.06)">
+              <sc-for list="{{m.sources}}" as="src" hint-placeholder-count="4">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; opacity: {{src.op}}"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{src.icon}}"></path></svg><span style="flex: 1; font-weight: 500">{{src.name}}</span><span style="color: #737373">{{src.where}}</span></div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </sc-if>
+        <div style="padding: 12px; border-radius: 12px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.08); font-size: 13px; line-height: 1.55">
+          <p style="margin: 0 0 8px; font-weight: 500">{{m.lead}}</p>
+          <sc-for list="{{m.points}}" as="pnt" hint-placeholder-count="3">
+            <div style="display: flex; gap: 10px; margin-bottom: 6px"><span style="color: #a1a1a1; width: 12px; flex: none">{{pnt.n}}</span><span><b style="font-weight: 600">{{pnt.k}}</b> {{pnt.v}}</span></div>
+          </sc-for>
+          <p style="margin: 6px 0 0; color: #a1a1a1">{{m.tail}}</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 2px">
+          <button class="ai-ib" aria-label="This answer helped" aria-pressed="{{m.upAria}}" onClick="{{m.up}}" style="width: 26px; height: 26px; color: {{m.upColor}}"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M7 10v12 M15 5.88L14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></button>
+          <button class="ai-ib" aria-label="This answer missed" aria-pressed="{{m.downAria}}" onClick="{{m.down}}" style="width: 26px; height: 26px; color: {{m.downColor}}"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; transform: rotate(180deg)"><path d="M7 10v12 M15 5.88L14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></button>
+          <button class="ai-ib" aria-label="Copy answer" onClick="{{m.copy}}" style="width: 26px; height: 26px"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{m.copyIcon}}"></path></svg></button>
+          <button class="ai-ib" aria-label="Answer again" onClick="{{m.again}}" style="width: 26px; height: 26px"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5"></path></svg></button>
+          <span style="color: #737373; font-size: 11px; margin-left: 6px">{{m.note}}</span>
+        </div>
+      </div>
+    </sc-for>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <sc-for list="{{suggest}}" as="sg" hint-placeholder-count="2">
+        <button class="ai-chip" onClick="{{sg.ask}}"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M9 10l-5 5 5 5 M20 4v7a4 4 0 0 1-4 4H4"></path></svg>{{sg.text}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding: 12px; flex: none">
+    <label style="display: block; border-radius: 12px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.12); padding: 10px 12px">
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</span>
+      <input value="{{draft}}" onInput="{{onDraft}}" maxlength="1000" placeholder="Ask about Trodas Technologies" style="width: 100%; border: 0; outline: 0; background: transparent; color: #fafafa; font: 400 13px Inter, sans-serif">
+      <span style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; color: #737373; font-size: 11px">{{draftCount}} / 1000<button aria-label="Send question" onClick="{{send}}" style="width: 26px; height: 26px; border-radius: 50%; border: 0; background: #e5e5e5; color: #171717; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{sendOp}}"><svg class="ai-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7 M12 19V5"></path></svg></button></span>
+    </label>
+  </div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":820},"scope":{"editor":"enum","options":["home","projects","documents","templates"],"default":"home"},"dismiss":{"editor":null},"embedded":{"editor":null}}'>
+class Component extends DCLogic {
+  constructor(...a) {
+    super(...a);
+    const scope = (this.props && this.props.scope) || 'home';
+    this.state = { menu: false, reading: true, open: {}, vote: {}, copied: null, again: {}, draft: '', chat: [scope === 'projects' ? 'overdue' : (scope === 'documents' ? 'open' : (scope === 'templates' ? 'retro' : 'blocking'))] };
+  }
+  renderVals() {
+    const s = this.state;
+    const set = (o) => this.setState(o);
+    const scope = this.props.scope || 'home';
+    const I = {
+      canvas: 'M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z M3 14h7v7H3z M17.5 17.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0',
+      doc: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M16 13H8 M16 17H8 M10 9H8',
+      task: 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'
+    };
+    const SRC = {
+      blocking: [['Q4 Launch Board', 'Tasks', I.task, 1], ['Agree late-fee rules with finance', 'Task', I.task, 1], ['Smart Invoices Launch Plan', 'Doc', I.doc, 1], ['Launch Map', 'Board', I.canvas, 0.5]],
+      week: [['Q4 Launch Board', 'Tasks', I.task, 1], ['Smart Invoices Launch Plan', 'Doc', I.doc, 1], ['Design Crit Meeting Notes', 'Doc', I.doc, 0.5], ['Launch Map', 'Board', I.canvas, 1]],
+      risk: [['Q4 Launch Board', 'Tasks', I.task, 1], ['Smart Invoices Product Brief', 'Doc', I.doc, 1], ['Beta Research Plan', 'Doc', I.doc, 1], ['Launch Map', 'Board', I.canvas, 0.5]],
+      overdue: [['Q4 Launch Board', 'Tasks', I.task, 1], ['Payment Link Designs', 'Task', I.task, 1], ['Smart Invoices Launch Plan', 'Doc', I.doc, 1], ['Launch Map', 'Board', I.canvas, 0.5]],
+      owners: [['Q4 Launch Board', 'Tasks', I.task, 1], ['Team directory', 'Workspace', I.task, 1], ['Smart Invoices Launch Plan', 'Doc', I.doc, 1], ['Design Crit Meeting Notes', 'Doc', I.doc, 0.5]],
+      open: [['Smart Invoices Product Brief', 'Doc', I.doc, 1], ['Q4 Launch Board', 'Tasks', I.task, 1], ['Design Crit Meeting Notes', 'Doc', I.doc, 0.5]],
+      sum: [['Smart Invoices Product Brief', 'Doc', I.doc, 1], ['Merchant Research Synthesis', 'Doc', I.doc, 0.5]],
+      retro: [['Retrospective', 'Board template', I.canvas, 1], ['Retrospective Summary', 'Doc template', I.doc, 1], ['Sprint 14 Retrospective Summary', 'Doc', I.doc, 0.5]],
+      kick: [['Workshop Agenda', 'Board template', I.canvas, 1], ['Meeting Notes', 'Doc template', I.doc, 1], ['Smart Invoices Launch Plan', 'Doc', I.doc, 0.5]],
+      team: [['Templates', 'Gallery', I.canvas, 1]],
+      dates: [['Smart Invoices Product Brief', 'Doc', I.doc, 1], ['Smart Invoices Launch Plan', 'Doc', I.doc, 1], ['Q4 Launch Board', 'Tasks', I.task, 0.5]],
+      custom: [['Q4 Launch Board', 'Tasks', I.task, 1], ['Smart Invoices Product Brief', 'Doc', I.doc, 1], ['Launch Map', 'Board', I.canvas, 1], ['Beta Research Plan', 'Doc', I.doc, 0.5]]
+    };
+    const ANS = {
+      blocking: ['What is blocking the beta?', 'One task blocks the beta outright, and two more could slip past Mon 4 Jan.',
+        [['Blocked:', 'Agree late-fee rules with finance (Kofi Boateng). Waiting on finance since Fri 11 Dec.'], ['At risk:', 'Test mobile money payouts on 2G networks (Ama Mensah), due Thu 17 Dec.'], ['At risk:', 'Plan a beta diary study with 20 merchants (Lena Ortiz), due Fri 18 Dec.']],
+        'Nudging finance on late fees unblocks the Invoice Builder project.'],
+      week: ['Summarize this week’s due tasks', 'Five tasks are due this week, and one is due today.',
+        [['Today:', 'finish payment link designs (Yuki Tanaka), 94% done.'], ['Wed 16 Dec:', 'write copy for each automatic reminder (Sam Patel).'], ['Thu 17 Dec:', 'test mobile money payouts on 2G networks (Ama Mensah).'], ['Fri 18 Dec:', 'plan a beta diary study, and invite 150 merchants (Lena Ortiz).']],
+        'Payouts testing is the one most likely to move.'],
+      risk: ['Which projects are at risk, and why?', 'Two projects are at risk and one is blocked.',
+        [['Invoice Builder:', 'blocked on late-fee rules from finance.'], ['Mobile Money Payouts:', '2G testing found retries timing out at 30 seconds.'], ['Beta Program:', 'only 12 of 20 diary-study merchants have said yes.']],
+        'Payment Links and Reminder Flows are on track for the beta.'],
+      overdue: ['Which cards are overdue?', 'No card is overdue yet. One is due today and four more fall due this week.',
+        [['Due today:', 'Payment Link Designs, In Review, Yuki Tanaka.'], ['Due Wed:', 'Reminder Copy, In Progress, Sam Patel.'], ['Due Thu:', 'Payouts on 2G, In Progress, Ama Mensah.']],
+        'Late-fee rules has no date while it waits on finance.'],
+      owners: ['Who has the most open cards?', 'Ama Mensah and Lena Ortiz each own three open cards.',
+        [['Ama Mensah:', 'payouts QA, payout retries, and the finance console.'], ['Lena Ortiz:', 'diary study, beta invites, and help articles.'], ['Kofi Boateng:', 'late-fee rules and creation-time tracking.']],
+        'Dan Okoro’s GA cards start after the beta.'],
+      open: ['What is still open in this doc?', 'Four of the five open questions are still open.',
+        [['Creation time:', 'how it is measured, with Sam Patel.'], ['PDF size:', 'the limit for low-data phones, with Ama Mensah and Nana Owusu.'], ['Reminders:', 'how a reminder tells the merchant why, with Priya Nair.'], ['Late fees:', 'whose change wins on an override, with finance.']],
+        'The late-fee question also blocks a task on the Q4 Launch Board.'],
+      sum: ['Summarize this doc in three lines', 'Smart Invoices lets merchants create, send and track invoices in Trodas Pay.',
+        [['Why:', 'merchants chase late payments by phone and find out at month end.'], ['Goal:', '30% less creation time, and 60% of active merchants within 30 days of GA.'], ['When:', 'beta to 150 merchants on Mon 4 Jan, GA on Tue 19 Jan.']],
+        'Three risks and four questions are still open.'],
+      retro: ['Which template fits a sprint retro?', 'Use two: one for the session, one for the write-up.',
+        [['Retrospective (board):', 'went well, to improve, and actions, on stickies.'], ['Retrospective Summary (doc):', 'highlights, lessons and owners, for people who missed it.'], ['Last time:', 'Sprint 14 used both, and the summary links the board.']],
+        'Both sit under Agile in the categories.'],
+      kick: ['What should I use for the beta kickoff?', 'Start with Workshop Agenda, then write it up in Meeting Notes.',
+        [['Workshop Agenda:', 'timeboxed steps, from warm up to wrap up.'], ['Meeting Notes:', 'agenda, decisions and action items with owners.'], ['Launch plan:', 'link the notes from the Smart Invoices Launch Plan.']],
+        'The beta opens on Mon 4 Jan.'],
+      team: ['Which templates did my team make?', 'Four people made five of the 14 templates.',
+        [['Lena Ortiz:', 'Workshop Agenda, Retrospective and Retrospective Summary.'], ['Eli Brooks:', 'User Journey Map and Research Synthesis.'], ['Kofi Boateng:', 'Product Roadmap and Product Brief.']],
+        'Trodas made the rest.'],
+      dates: ['Which dates does this doc depend on?', 'Two dates drive the brief, and both are on the launch plan.',
+        [['Mon 4 Jan 2027:', 'beta opens to 150 merchants.'], ['Tue 19 Jan 2027:', 'general availability.'], ['Before the beta:', 'a call on each of the three risks.']],
+        'The go or no go review is on Mon 18 Jan.'],
+      custom: ['', 'Here is what the launch workspace says about that.',
+        [['Board:', 'the Launch Map frames the work as goals, flow, screens and open questions.'], ['Tasks:', '17 cards, 2 done, 1 blocked, beta on Mon 4 Jan.'], ['Docs:', 'the Product Brief holds 3 open questions.']],
+        'Ask about a project, person or date for a closer answer.']
+    };
+    const all = scope === 'projects' ? ['overdue', 'blocking', 'owners'] : (scope === 'documents' ? ['open', 'sum', 'dates'] : (scope === 'templates' ? ['retro', 'kick', 'team'] : ['blocking', 'week', 'risk']));
+    const copyIcon = 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2';
+    const chat = s.chat.map((item, n) => {
+      const key = typeof item === 'string' ? item : 'custom';
+      const a = ANS[key];
+      const v = s.vote[n];
+      const used = SRC[key].filter((x) => x[3] === 1).length;
+      return {
+        first: n === 0, q: typeof item === 'string' ? a[0] : item.q, lead: a[1], tail: a[3],
+        points: a[2].map((p, i) => ({ n: i + 1, k: p[0], v: p[1] })),
+        read: SRC[key].length, used, sources: SRC[key].map((x) => ({ name: x[0], where: x[1], icon: x[2], op: x[3] === 1 ? 1 : 0.45 })),
+        showReading: s.reading, open: !!s.open[n], openAria: s.open[n] ? 'true' : 'false', chev: s.open[n] ? 'rotate(180deg)' : 'none',
+        togRead: () => set({ open: { ...s.open, [n]: !s.open[n] } }),
+        up: () => set({ vote: { ...s.vote, [n]: v === 'up' ? null : 'up' } }), down: () => set({ vote: { ...s.vote, [n]: v === 'down' ? null : 'down' } }),
+        upColor: v === 'up' ? '#86efac' : '#a1a1a1', downColor: v === 'down' ? '#fca5a5' : '#a1a1a1', upAria: v === 'up' ? 'true' : 'false', downAria: v === 'down' ? 'true' : 'false',
+        copy: () => set({ copied: n }), copyIcon: s.copied === n ? 'M20 6L9 17l-5-5' : copyIcon,
+        again: () => set({ again: { ...s.again, [n]: (s.again[n] || 0) + 1 } }),
+        note: s.copied === n ? 'Copied' : (v === 'up' ? 'Thanks, noted' : (v === 'down' ? 'Thanks, it will try harder' : (s.again[n] ? 'Answered again · ' + (s.again[n] + 1) + ' of ' + (s.again[n] + 1) : '')))
+      };
+    });
+    const asked = s.chat.filter((c) => typeof c === 'string');
+    const suggest = all.filter((k) => !asked.includes(k)).map((k) => ({ text: ANS[k][0], ask: () => set({ chat: [...s.chat, k], menu: false }) }));
+    const tg = (on) => on ? '#e5e5e5' : '#404040';
+    return {
+      rootStyle: this.props.embedded ? 'position: absolute; inset: 0' : 'position: relative; height: 820px',
+      chat, suggest, empty: s.chat.length === 0, menu: s.menu,
+      introTitle: scope === 'projects' ? 'Ask about the Q4 Launch Board' : scope === 'documents' ? 'Ask about this doc' : scope === 'templates' ? 'Ask about templates' : 'Ask about the Smart Invoices launch',
+      togMenu: () => set({ menu: !s.menu }),
+      hide: () => { if (typeof this.props.dismiss === 'function') this.props.dismiss(); },
+      clearChat: () => set({ chat: [], menu: false, open: {}, vote: {}, copied: null, again: {} }),
+      copyAll: () => set({ menu: false }),
+      togReading: () => set({ reading: !s.reading }), readingBg: tg(s.reading), readingKnob: s.reading ? '16px' : '2px', readingAria: s.reading ? 'true' : 'false',
+      draft: s.draft, draftCount: s.draft.length, onDraft: (e) => set({ draft: e.target.value }), sendOp: s.draft.trim() ? 1 : 0.4,
+      send: () => { if (s.draft.trim()) set({ chat: [...s.chat, { q: s.draft.trim() }], draft: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

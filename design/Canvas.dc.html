@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trodas Mesh · Canvas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Kalam:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit;color:inherit}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#a1a1a1}
+.nav:hover,.ib:hover,.mi:hover{background:#262626;color:#fafafa}
+.btn{height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#171717;color:#fafafa;font:500 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#262626}
+.ib{width:30px;height:30px;border:0;border-radius:7px;background:transparent;color:#d4d4d4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.pn{background:#171717;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.45)}
+.mi{width:100%;display:flex;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:6px;background:transparent;font-size:13px;text-align:left;cursor:pointer;color:#e5e5e5}
+.kb{margin-left:auto;color:#737373;font-size:11px}
+.sec{color:#737373;font-size:11px;font-weight:500;padding:6px 8px 2px}
+.st{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 8px;border-radius:8px;font:400 13px/1.2 Kalam,cursive;border:1px solid}
+.fr{position:absolute;border:1.5px solid #a3a3a3;border-radius:10px}
+.fl{position:absolute;top:-24px;left:-2px;border:0;background:transparent;color:#a1a1a1;font:500 12px Inter;cursor:pointer;padding:2px}
+.b{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border-radius:6px;font-size:11.5px;font-weight:500;border:1px solid;white-space:nowrap}
+.tg{width:32px;height:18px;border-radius:9px;border:0;cursor:pointer;position:relative;flex:none}
+.mi:disabled{opacity:.4;cursor:default;background:transparent;color:#e5e5e5}
+.sw{width:22px;height:22px;border-radius:6px;border:0;cursor:pointer;flex:none;padding:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
+.sg{height:28px;border:0;border-radius:6px;background:#262626;color:#d4d4d4;cursor:pointer;display:flex;align-items:center;justify-content:center;font:500 12px Inter,sans-serif;padding:0}
+.sg:disabled{opacity:.35;cursor:default}
+.lab{color:#a1a1a1;font-size:11.5px;margin:8px 0 5px}
+.hv .hb{display:none}
+.hv:hover .hb,.hv:focus-within .hb{display:flex}
+.hv:hover{background:#1f1f1f}
+.boardbg{position:absolute;inset:0}
+.layer{pointer-events:none}
+.layer .fr,.layer .st,.layer button,.layer .ai{pointer-events:auto}
+.fr{cursor:default}
+</style>
+</helmet>
+<div style="display: flex; height: 100vh; min-height: 860px; background: #0a0a0a; color: #fafafa; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; position: relative; overflow: hidden">
+  <nav aria-label="Sections" style="width: 48px; flex: none; border-right: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 4px">
+    <a href="Main.dc.html" aria-label="Trodas Mesh home" style="width: 30px; height: 30px; border-radius: 8px; background: #fafafa; color: #0a0a0a; display: flex; align-items: center; justify-content: center; margin-bottom: 14px">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round"><path d="M5 6h14M12 6v13M5 6l7 7 7-7"></path></svg>
+    </a>
+    <a href="Main.dc.html" class="nav" aria-label="Home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.home}}"></path></svg></a>
+    <a href="Templates.dc.html" class="nav" aria-label="Templates"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.templates}}"></path></svg></a>
+    <a href="Canvas.dc.html" class="nav" aria-label="Canvas" style="background: #262626; color: #fafafa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.shapes}}"></path></svg></a>
+    <div style="width: 20px; height: 1px; background: rgba(255,255,255,.12); margin: 6px 0"></div>
+    <a href="Projects.dc.html" class="nav" aria-label="Projects"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.folder}}"></path></svg></a>
+    <a href="Documents.dc.html" class="nav" aria-label="Documents"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.doc}}"></path></svg></a>
+    <div style="flex: 1"></div>
+    <button class="nav" aria-label="Keyboard shortcuts" aria-expanded="{{helpAria}}" onClick="{{tog.help}}" style="border: 0; background: {{helpBg}}; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.help}}"></path></svg></button>
+    <button aria-label="Open profile for Jordan Hale" aria-expanded="{{profileAria}}" onClick="{{tog.profile}}" style="box-shadow: {{profileRing}}; width: 28px; height: 28px; border-radius: 8px; border: 0; background: #9333ea; font-size: 11px; font-weight: 600; cursor: pointer; margin-top: 4px">JH</button>
+  </nav>
+
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+    <header style="height: 48px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 16px; border-bottom: 1px solid rgba(255,255,255,.1)">
+      <div style="flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0"><h1 style="margin: 0; font-size: 14px; font-weight: 600">Canvas</h1><span style="color: #737373; font-size: 12px">· Launch Map · {{saved}}</span></div>
+      <div role="tablist" aria-label="Board views" style="display: flex; padding: 2px; border-radius: 8px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
+        <sc-for list="{{views}}" as="v" hint-placeholder-count="4">
+          <button role="tab" onClick="{{v.pick}}" style="height: 26px; padding: 0 10px; border: 0; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; background: {{v.bg}}; color: {{v.color}}">{{v.name}}</button>
+        </sc-for>
+      </div>
+      <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 6px">
+        <button aria-label="On this board, 3 here, 1 away" onClick="{{tog.presence}}" style="display: flex; border: 0; background: transparent; cursor: pointer; padding: 0 4px">
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: #7c3aed; box-shadow: 0 0 0 2px #0a0a0a; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center">YT</span>
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: #2563eb; box-shadow: 0 0 0 2px #0a0a0a; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-left: -6px">KB</span>
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: #db2777; box-shadow: 0 0 0 2px #0a0a0a; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-left: -6px">AM</span>
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: #404040; box-shadow: 0 0 0 2px #0a0a0a; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-left: -6px; color: #a1a1a1">EB</span>
+        </button>
+        <button class="btn" onClick="{{togAi}}" style="background: {{aiBtnBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.sparkles}}"></path></svg>Ask AI</button>
+        <button class="btn" onClick="{{tog.share}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.share}}"></path></svg>Share</button>
+        <button class="btn" onClick="{{tog.export}}" style="background: #e5e5e5; color: #171717; border-color: #e5e5e5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.download}}"></path></svg>Export</button>
+        <button class="ib" aria-label="Board panel" onClick="{{togPanel}}" style="box-shadow: 0 0 0 1px rgba(255,255,255,.12)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.panel}}"></path></svg></button>
+      </div>
+    </header>
+
+    <div style="flex: 1; min-height: 0; display: flex">
+      <div onContextMenu="{{onCtx}}" style="flex: 1; min-width: 0; position: relative; overflow: hidden; background-color: #121212; background-image: {{gridImg}}; background-size: 24px 24px">
+        <div class="boardbg" aria-hidden="true" onClick="{{boardClick}}"></div>
+
+        <sc-if value="{{isBoard}}" hint-placeholder-val="{{ true }}">
+          <div class="layer" style="position: absolute; left: {{boardX}}; top: {{boardY}}; width: 920px; height: 820px; transform: scale({{zoomScale}}); transform-origin: 0 0; transition: transform .3s cubic-bezier(.2,.8,.2,1), left .3s, top .3s">
+
+            <div class="fr" style="left: 0; top: 0; width: 200px; height: 250px; box-shadow: {{fx.goals}}; outline: {{fo.goals}}; outline-offset: 4px" onClick="{{pickF.goals}}">
+              <button class="fl" onClick="{{pickF.goals}}">Goals</button>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Merchants chase invoices by hand" onClick="{{pickNote.g1}}" style="left: 18px; top: 22px; width: 162px; height: 54px; background: {{nt.g1.bg}}; border-color: {{nt.g1.line}}; border-style: {{nt.g1.dash}}; border-width: {{nt.g1.bw}}; color: {{nt.g1.ink}}; opacity: {{nt.g1.op}}; font-size: {{nt.g1.fs}}; font-family: {{nt.g1.ff}}; justify-content: {{nt.g1.ja}}; align-items: {{nt.g1.va}}; text-align: {{nt.g1.ta}}; border-radius: {{nt.g1.rad}}; box-shadow: {{nt.g1.ring}}; cursor: pointer">Merchants chase invoices by hand</span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Goal: 30% less time to create an invoice" onClick="{{pickNote.g2}}" style="left: 18px; top: 92px; width: 162px; height: 54px; background: {{nt.g2.bg}}; border-color: {{nt.g2.line}}; border-style: {{nt.g2.dash}}; border-width: {{nt.g2.bw}}; color: {{nt.g2.ink}}; opacity: {{nt.g2.op}}; font-size: {{nt.g2.fs}}; font-family: {{nt.g2.ff}}; justify-content: {{nt.g2.ja}}; align-items: {{nt.g2.va}}; text-align: {{nt.g2.ta}}; border-radius: {{nt.g2.rad}}; box-shadow: {{nt.g2.ring}}; cursor: pointer">Goal: 30% less time to create an invoice</span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Adoption: 60% of merchants by 30 days after GA" onClick="{{pickNote.g3}}" style="left: 18px; top: 162px; width: 162px; height: 64px; background: {{nt.g3.bg}}; border-color: {{nt.g3.line}}; border-style: {{nt.g3.dash}}; border-width: {{nt.g3.bw}}; color: {{nt.g3.ink}}; opacity: {{nt.g3.op}}; font-size: {{nt.g3.fs}}; font-family: {{nt.g3.ff}}; justify-content: {{nt.g3.ja}}; align-items: {{nt.g3.va}}; text-align: {{nt.g3.ta}}; border-radius: {{nt.g3.rad}}; box-shadow: {{nt.g3.ring}}; cursor: pointer">Adoption: 60% of merchants by 30 days after GA</span>
+            </div>
+
+            <div class="fr" style="left: 240px; top: 0; width: 640px; height: 270px; box-shadow: {{fx.flow}}; outline: {{fo.flow}}; outline-offset: 4px" onClick="{{pickF.flow}}">
+              <button class="fl" onClick="{{pickF.flow}}">User Flow</button>
+              <svg viewBox="0 0 640 270" role="img" aria-label="Invoice flow: start invoice, add items, tax set? yes to preview then send, no to tax rules then preview" style="position: absolute; inset: 0; width: 640px; height: 270px; font-family: Kalam, cursive">
+                <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="#e5e5e5" stroke-width="1.5"></path></marker></defs>
+                <g fill="none" stroke="#e5e5e5" stroke-width="1.5">
+                  <rect x="20" y="40" width="96" height="36" rx="6"></rect>
+                  <rect x="152" y="40" width="96" height="36" rx="6"></rect>
+                  <path d="M325 18 L362 58 L325 98 L288 58 Z"></path>
+                  <rect x="420" y="40" width="92" height="36" rx="6"></rect>
+                  <rect x="548" y="40" width="72" height="36" rx="6"></rect>
+                  <rect x="278" y="150" width="94" height="36" rx="6"></rect>
+                  <path d="M116 58 H150" marker-end="url(#ah)"></path>
+                  <path d="M248 58 H286" marker-end="url(#ah)"></path>
+                  <path d="M362 58 H418" marker-end="url(#ah)"></path>
+                  <path d="M512 58 H546" marker-end="url(#ah)"></path>
+                  <path d="M325 98 V148" marker-end="url(#ah)"></path>
+                  <path d="M372 168 H466 V78" marker-end="url(#ah)"></path>
+                </g>
+                <g fill="#fafafa" font-size="13" text-anchor="middle">
+                  <text x="68" y="63">Start invoice</text><text x="200" y="63">Add items</text><text x="325" y="55">Tax</text><text x="325" y="69">set?</text>
+                  <text x="466" y="63">Preview</text><text x="584" y="63">Send</text><text x="325" y="173">Tax rules</text>
+                  <text x="390" y="51" font-size="12">Yes</text><text x="529" y="51" font-size="12">Go</text><text x="340" y="128" font-size="12">No</text>
+                </g>
+              </svg>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Merchants miss silent late fees" onClick="{{pickNote.f1}}" style="left: 20px; top: 140px; width: 130px; height: 52px; background: {{nt.f1.bg}}; border-color: {{nt.f1.line}}; border-style: {{nt.f1.dash}}; border-width: {{nt.f1.bw}}; color: {{nt.f1.ink}}; opacity: {{nt.f1.op}}; font-size: {{nt.f1.fs}}; font-family: {{nt.f1.ff}}; justify-content: {{nt.f1.ja}}; align-items: {{nt.f1.va}}; text-align: {{nt.f1.ta}}; border-radius: {{nt.f1.rad}}; box-shadow: {{nt.f1.ring}}; cursor: pointer">Merchants miss silent late fees</span>
+              <span style="position: absolute; left: 20px; top: 232px; font: 400 13px Kalam, cursive; color: #d4d4d4">Merchant app, Smart Invoices beta</span>
+            </div>
+
+            <div class="fr" style="left: 0; top: 320px; width: 350px; height: 250px; box-shadow: {{fx.screen}}; outline: {{fo.screen}}; outline-offset: 4px" onClick="{{pickF.screen}}">
+              <button class="fl" onClick="{{pickF.screen}}">Invoice Screen</button>
+              <span style="position: absolute; left: 16px; top: 16px; width: 112px; height: 216px; border-radius: 14px; border: 1.5px solid #e5e5e5; padding: 12px 8px; display: flex; flex-direction: column; gap: 6px; font: 400 9px Kalam, cursive">
+                <span style="color: #fafafa; font-size: 10px">Today's invoices</span>
+                <span style="height: 16px; border-radius: 4px; border: 1px solid #525252"></span>
+                <span style="height: 16px; border-radius: 4px; border: 1px solid #f87171"></span>
+                <span style="height: 16px; border-radius: 4px; border: 1px solid #525252"></span>
+                <span style="height: 16px; border-radius: 4px; border: 1px solid #525252"></span>
+                <span style="display: flex; gap: 4px"><span style="flex: 1; height: 14px; border-radius: 4px; border: 1px solid #525252"></span><span style="flex: 1; height: 14px; border-radius: 4px; border: 1px solid #525252"></span></span>
+                <span style="flex: 1"></span>
+                <span style="height: 18px; border-radius: 5px; background: #e5e5e5; color: #171717; display: flex; align-items: center; justify-content: center">Send invoice</span>
+              </span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Show paid and unpaid at a glance" onClick="{{pickNote.i1}}" style="left: 146px; top: 20px; width: 186px; height: 46px; background: {{nt.i1.bg}}; border-color: {{nt.i1.line}}; border-style: {{nt.i1.dash}}; border-width: {{nt.i1.bw}}; color: {{nt.i1.ink}}; opacity: {{nt.i1.op}}; font-size: {{nt.i1.fs}}; font-family: {{nt.i1.ff}}; justify-content: {{nt.i1.ja}}; align-items: {{nt.i1.va}}; text-align: {{nt.i1.ta}}; border-radius: {{nt.i1.rad}}; box-shadow: {{nt.i1.ring}}; cursor: pointer">Show paid and unpaid at a glance</span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Paid invoices fold to the end" onClick="{{pickNote.i2}}" style="left: 146px; top: 78px; width: 186px; height: 46px; background: {{nt.i2.bg}}; border-color: {{nt.i2.line}}; border-style: {{nt.i2.dash}}; border-width: {{nt.i2.bw}}; color: {{nt.i2.ink}}; opacity: {{nt.i2.op}}; font-size: {{nt.i2.fs}}; font-family: {{nt.i2.ff}}; justify-content: {{nt.i2.ja}}; align-items: {{nt.i2.va}}; text-align: {{nt.i2.ta}}; border-radius: {{nt.i2.rad}}; box-shadow: {{nt.i2.ring}}; cursor: pointer">Paid invoices fold to the end</span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Overdue totals are easy to miss" onClick="{{pickNote.i3}}" style="left: 146px; top: 136px; width: 186px; height: 46px; background: {{nt.i3.bg}}; border-color: {{nt.i3.line}}; border-style: {{nt.i3.dash}}; border-width: {{nt.i3.bw}}; color: {{nt.i3.ink}}; opacity: {{nt.i3.op}}; font-size: {{nt.i3.fs}}; font-family: {{nt.i3.ff}}; justify-content: {{nt.i3.ja}}; align-items: {{nt.i3.va}}; text-align: {{nt.i3.ta}}; border-radius: {{nt.i3.rad}}; box-shadow: {{nt.i3.ring}}; cursor: pointer">Overdue totals are easy to miss</span>
+              <span style="position: absolute; left: 146px; top: 196px; height: 22px; padding: 0 8px; border-radius: 6px; background: #2e1065; color: #ddd6fe; font: 600 11px/22px Inter">+3</span>
+            </div>
+
+            <div class="fr" style="left: 390px; top: 320px; width: 300px; height: 190px; box-shadow: {{fx.questions}}; outline: {{fo.questions}}; outline-offset: 4px" onClick="{{pickF.questions}}">
+              <button class="fl" onClick="{{pickF.questions}}">Open Questions</button>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Finance override wins? Kofi" onClick="{{pickNote.q1}}" style="left: 16px; top: 18px; width: 128px; height: 66px; background: {{nt.q1.bg}}; border-color: {{nt.q1.line}}; border-style: {{nt.q1.dash}}; border-width: {{nt.q1.bw}}; color: {{nt.q1.ink}}; opacity: {{nt.q1.op}}; font-size: {{nt.q1.fs}}; font-family: {{nt.q1.ff}}; justify-content: {{nt.q1.ja}}; align-items: {{nt.q1.va}}; text-align: {{nt.q1.ta}}; border-radius: {{nt.q1.rad}}; box-shadow: {{nt.q1.ring}}; cursor: pointer">Finance override wins? Kofi</span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Undo a reminder in one tap? Yuki" onClick="{{pickNote.q2}}" style="left: 156px; top: 18px; width: 128px; height: 66px; background: {{nt.q2.bg}}; border-color: {{nt.q2.line}}; border-style: {{nt.q2.dash}}; border-width: {{nt.q2.bw}}; color: {{nt.q2.ink}}; opacity: {{nt.q2.op}}; font-size: {{nt.q2.fs}}; font-family: {{nt.q2.ff}}; justify-content: {{nt.q2.ja}}; align-items: {{nt.q2.va}}; text-align: {{nt.q2.ta}}; border-radius: {{nt.q2.rad}}; box-shadow: {{nt.q2.ring}}; cursor: pointer">Undo a reminder in one tap? Yuki</span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Will merchants trust auto-reminders? Eli" onClick="{{pickNote.q3}}" style="left: 16px; top: 100px; width: 128px; height: 66px; background: {{nt.q3.bg}}; border-color: {{nt.q3.line}}; border-style: {{nt.q3.dash}}; border-width: {{nt.q3.bw}}; color: {{nt.q3.ink}}; opacity: {{nt.q3.op}}; font-size: {{nt.q3.fs}}; font-family: {{nt.q3.ff}}; justify-content: {{nt.q3.ja}}; align-items: {{nt.q3.va}}; text-align: {{nt.q3.ta}}; border-radius: {{nt.q3.rad}}; box-shadow: {{nt.q3.ring}}; cursor: pointer">Will merchants trust auto-reminders? Eli</span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: PDF fits low-data phones? Ama" onClick="{{pickNote.q4}}" style="left: 156px; top: 100px; width: 128px; height: 66px; background: {{nt.q4.bg}}; border-color: {{nt.q4.line}}; border-style: {{nt.q4.dash}}; border-width: {{nt.q4.bw}}; color: {{nt.q4.ink}}; opacity: {{nt.q4.op}}; font-size: {{nt.q4.fs}}; font-family: {{nt.q4.ff}}; justify-content: {{nt.q4.ja}}; align-items: {{nt.q4.va}}; text-align: {{nt.q4.ta}}; border-radius: {{nt.q4.rad}}; box-shadow: {{nt.q4.ring}}; cursor: pointer">PDF fits low-data phones? Ama</span>
+            </div>
+
+            <div class="fr" style="left: 730px; top: 320px; width: 170px; height: 230px; box-shadow: {{fx.decisions}}; outline: {{fo.decisions}}; outline-offset: 4px" onClick="{{pickF.decisions}}">
+              <button class="fl" onClick="{{pickF.decisions}}">Decisions</button>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Line items reorder by drag. Yuki, Fri" onClick="{{pickNote.d1}}" style="left: 14px; top: 18px; width: 142px; height: 58px; background: {{nt.d1.bg}}; border-color: {{nt.d1.line}}; border-style: {{nt.d1.dash}}; border-width: {{nt.d1.bw}}; color: {{nt.d1.ink}}; opacity: {{nt.d1.op}}; font-size: {{nt.d1.fs}}; font-family: {{nt.d1.ff}}; justify-content: {{nt.d1.ja}}; align-items: {{nt.d1.va}}; text-align: {{nt.d1.ta}}; border-radius: {{nt.d1.rad}}; box-shadow: {{nt.d1.ring}}; cursor: pointer">Line items reorder by drag. Yuki, Fri</span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Beta: 150 merchants from Mon 4 Jan" onClick="{{pickNote.d2}}" style="left: 14px; top: 86px; width: 142px; height: 58px; background: {{nt.d2.bg}}; border-color: {{nt.d2.line}}; border-style: {{nt.d2.dash}}; border-width: {{nt.d2.bw}}; color: {{nt.d2.ink}}; opacity: {{nt.d2.op}}; font-size: {{nt.d2.fs}}; font-family: {{nt.d2.ff}}; justify-content: {{nt.d2.ja}}; align-items: {{nt.d2.va}}; text-align: {{nt.d2.ta}}; border-radius: {{nt.d2.rad}}; box-shadow: {{nt.d2.ring}}; cursor: pointer">Beta: 150 merchants from Mon 4 Jan</span>
+              <span class="st" role="button" tabindex="0" aria-label="Note: Mobile money payouts ship in v1. Ama" onClick="{{pickNote.d3}}" style="left: 14px; top: 154px; width: 142px; height: 58px; background: {{nt.d3.bg}}; border-color: {{nt.d3.line}}; border-style: {{nt.d3.dash}}; border-width: {{nt.d3.bw}}; color: {{nt.d3.ink}}; opacity: {{nt.d3.op}}; font-size: {{nt.d3.fs}}; font-family: {{nt.d3.ff}}; justify-content: {{nt.d3.ja}}; align-items: {{nt.d3.va}}; text-align: {{nt.d3.ta}}; border-radius: {{nt.d3.rad}}; box-shadow: {{nt.d3.ring}}; cursor: pointer">Mobile money payouts ship in v1. Ama</span>
+            </div>
+
+            <sc-if value="{{hasBrain}}" hint-placeholder-val="{{ false }}">
+              <div class="fr" style="left: 0; top: 620px; width: 560px; height: 170px; border-color: #a78bfa; box-shadow: {{fx.brain}}">
+                <button class="fl" onClick="{{pickF.brain}}">Brainstorm</button>
+                <span class="st" style="left: 20px; top: 22px; width: 160px; height: 54px; background: #2e1065; border-color: #6d28d9; color: #ede9fe">How might we get paid faster?</span>
+                <span class="st" style="left: 200px; top: 22px; width: 160px; height: 54px; background: #3a2e05; border-color: #a16207; color: #fef3c7">Quick win</span>
+                <span class="st" style="left: 380px; top: 22px; width: 160px; height: 54px; background: #3a2e05; border-color: #a16207; color: #fef3c7">Bold bet</span>
+                <span class="st" style="left: 20px; top: 94px; width: 160px; height: 54px; background: #3a2e05; border-color: #a16207; color: #fef3c7">Wild idea</span>
+                <span class="st" style="left: 200px; top: 94px; width: 160px; height: 54px; background: #3a2e05; border-color: #a16207; color: #fef3c7">Borrow from another team</span>
+                <span class="st" style="left: 380px; top: 94px; width: 160px; height: 54px; background: #3a2e05; border-color: #a16207; color: #fef3c7">Fix one pain</span>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{hasDraft}}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; left: 600px; top: 600px; width: 300px; height: 200px; border: 1.5px dashed #a78bfa; border-radius: 10px">
+                <span style="position: absolute; top: -24px; left: 0; display: flex; align-items: center; gap: 6px; color: #c4b5fd; font-size: 12px; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.sparkles}}"></path></svg>AI draft · {{draft.title}}</span>
+                <svg viewBox="0 0 300 200" aria-hidden="true" style="position: absolute; inset: 0; width: 300px; height: 200px"><g fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 4"><path d="M150 58 V80"></path><path d="M150 80 H60 V98"></path><path d="M150 80 H240 V98"></path></g></svg>
+                <span class="st" style="left: 70px; top: 12px; width: 160px; height: 46px; background: #2e1065; border-color: #8b5cf6; color: #ede9fe">{{draft.a}}</span>
+                <span class="st" style="left: 10px; top: 100px; width: 130px; height: 60px; background: #1e1b4b; border-color: #6366f1; color: #e0e7ff; border-style: dashed">{{draft.b}}</span>
+                <span class="st" style="left: 160px; top: 100px; width: 130px; height: 60px; background: #1e1b4b; border-color: #6366f1; color: #e0e7ff; border-style: dashed">{{draft.c}}</span>
+                <span style="position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px"><button class="btn" onClick="{{keepDraft}}" style="height: 24px; font-size: 11px; padding: 0 8px">Keep</button><button class="btn" onClick="{{undoDraft}}" style="height: 24px; font-size: 11px; padding: 0 8px">Discard</button></span>
+              </div>
+            </sc-if>
+
+                        <sc-if value="{{added.connections}}" hint-placeholder-val="{{ false }}">
+              <svg viewBox="0 0 920 820" role="img" aria-label="Suggested connections: Goals informs Invoice Screen, Decisions sums up User Flow, Open Questions informs Decisions" style="position: absolute; left: 0; top: 0; width: 920px; height: 820px; overflow: visible; pointer-events: none; filter: {{addedGlow.connections}}">
+                <defs><marker id="aiah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="#a78bfa" stroke-width="1.5"></path></marker></defs>
+                <g fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5">
+                  <path d="M100 252 C 100 290, 120 290, 130 318" marker-end="url(#aiah)"></path>
+                  <path d="M815 318 C 815 292, 800 286, 790 274" marker-end="url(#aiah)"></path>
+                  <path d="M692 415 C 705 415, 712 425, 728 430" marker-end="url(#aiah)"></path>
+                </g>
+                <g font-family="Kalam, cursive" font-size="13" fill="#c4b5fd"><text x="118" y="294">informs</text><text x="822" y="300">sums up</text><text x="682" y="404">informs</text></g>
+              </svg>
+            </sc-if>
+            <sc-if value="{{added.research}}" hint-placeholder-val="{{ false }}">
+              <span class="st ai" role="button" tabindex="0" aria-label="Research summary note" onClick="{{pickAdded.research}}" style="left: 0; top: 610px; width: 340px; height: 120px; background: #172554; border-color: #3b82f6; color: #dbeafe; justify-content: flex-start; align-items: flex-start; text-align: left; padding: 12px 14px; flex-direction: column; gap: 6px; box-shadow: {{addedRing.research}}"><b style="font-weight: 700">Research summary</b><span>12 merchant interviews. Chasing payment is the top pain, mobile money is the preferred payout, and 3 in 12 turned off reminders they did not understand.</span></span>
+            </sc-if>
+            <sc-if value="{{added.followups}}" hint-placeholder-val="{{ false }}">
+              <svg viewBox="0 0 920 820" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 920px; height: 820px; overflow: visible; pointer-events: none"><defs><marker id="aiah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="#a78bfa" stroke-width="1.5"></path></marker></defs><g fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4 4"><path d="M446 512 V 560" marker-end="url(#aiah2)"></path><path d="M542 512 V 560" marker-end="url(#aiah2)"></path><path d="M638 512 V 560" marker-end="url(#aiah2)"></path></g></svg>
+              <span class="st ai" role="button" tabindex="0" onClick="{{pickAdded.followups}}" style="left: 400px; top: 564px; width: 92px; height: 72px; background: #2e1065; border-color: #8b5cf6; color: #ede9fe; font-size: 12px; box-shadow: {{addedRing.followups}}">Who signs off a late fee?</span>
+              <span class="st ai" role="button" tabindex="0" onClick="{{pickAdded.followups}}" style="left: 496px; top: 564px; width: 92px; height: 72px; background: #2e1065; border-color: #8b5cf6; color: #ede9fe; font-size: 12px; box-shadow: {{addedRing.followups}}">What if a payout fails twice?</span>
+              <span class="st ai" role="button" tabindex="0" onClick="{{pickAdded.followups}}" style="left: 592px; top: 564px; width: 92px; height: 72px; background: #2e1065; border-color: #8b5cf6; color: #ede9fe; font-size: 12px; box-shadow: {{addedRing.followups}}">How big may a PDF be on 2G?</span>
+            </sc-if>
+
+            <span aria-hidden="true" style="position: absolute; left: 360px; top: 585px; display: flex; align-items: flex-start; gap: 2px"><svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: #7c3aed; stroke: #fff; stroke-width: 1.5"><path d="M4 4l7 17 2.5-7.5L21 11z"></path></svg><span style="margin-top: 12px; padding: 2px 6px; border-radius: 6px; background: #7c3aed; font-size: 11px; font-weight: 500">Yuki</span></span>
+            <span aria-hidden="true" style="position: absolute; left: 520px; top: 280px; display: flex; align-items: flex-start; gap: 2px"><svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: #2563eb; stroke: #fff; stroke-width: 1.5"><path d="M4 4l7 17 2.5-7.5L21 11z"></path></svg><span style="margin-top: 12px; padding: 2px 6px; border-radius: 6px; background: #2563eb; font-size: 11px; font-weight: 500">Kofi</span></span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isOutline}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; overflow: auto; padding: 72px 24px 80px">
+            <div style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+              <h2 style="margin: 0; font-size: 18px">Launch Map outline</h2>
+              <p style="margin: 0; color: #a1a1a1; font-size: 13px">Every frame and the text on it, top to bottom. Click a frame to open it on the board.</p>
+              <sc-for list="{{outline}}" as="o" hint-placeholder-count="5">
+                <div class="pn" style="padding: 12px 14px; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+                  <button onClick="{{o.open}}" style="border: 0; background: transparent; cursor: pointer; font-weight: 600; font-size: 14px; padding: 0; display: flex; align-items: center; gap: 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.frame}}"></path></svg>{{o.name}}<span style="color: #737373; font-weight: 400; font-size: 12px">{{o.count}} items</span></button>
+                  <p style="margin: 6px 0 0 24px; color: #d4d4d4; font-size: 13px; line-height: 1.6">{{o.text}}</p>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isComments}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; overflow: auto; padding: 72px 24px 80px">
+            <div style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px">
+              <h2 style="margin: 0; font-size: 18px">Comments <span style="color: #737373; font-size: 13px; font-weight: 400">3 open</span></h2>
+              <sc-for list="{{comments}}" as="c" hint-placeholder-count="3">
+                <div class="pn" style="padding: 14px; display: flex; gap: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+                  <span style="width: 28px; height: 28px; border-radius: 50%; flex: none; background: {{c.color}}; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.ini}}</span>
+                  <div style="flex: 1"><div style="font-size: 13px"><b>{{c.who}}</b> <span style="color: #737373">on {{c.frame}} · {{c.when}}</span></div><p style="margin: 4px 0 8px; color: #d4d4d4; font-size: 13px">{{c.text}}</p><span style="display: flex; gap: 6px"><button class="btn" style="height: 26px; font-size: 12px">Reply</button><button class="btn" style="height: 26px; font-size: 12px">Resolve</button></span></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isActivity}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; overflow: auto; padding: 72px 24px 80px">
+            <div style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column">
+              <h2 style="margin: 0 0 12px; font-size: 18px">Activity</h2>
+              <sc-for list="{{activity}}" as="a" hint-placeholder-count="6">
+                <div style="display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 13px">
+                  <span style="width: 24px; height: 24px; border-radius: 50%; flex: none; background: {{a.color}}; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{a.ini}}</span>
+                  <span style="flex: 1"><b>{{a.who}}</b> <span style="color: #d4d4d4">{{a.text}}</span></span><span style="color: #737373; font-size: 12px">{{a.when}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+
+        <button class="ib" aria-label="Board menu" onClick="{{tog.menu}}" style="position: absolute; left: 12px; top: 12px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.menu}}"></path></svg></button>
+
+
+        <div role="toolbar" aria-label="Drawing tools" style="position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 10px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+          <sc-for list="{{tools}}" as="tl" hint-placeholder-count="11">
+            <button class="ib" aria-label="{{tl.label}}" title="{{tl.title}}" onClick="{{tl.pick}}" style="width: 30px; height: 30px; background: {{tl.bg}}; color: {{tl.color}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{tl.icon}}"></path></svg></button>
+          </sc-for>
+          <button class="ib" aria-label="More tools" onClick="{{tog.more}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.more}}"></path></svg></button>
+        </div>
+        <button class="ib" aria-label="Library" onClick="{{openLibrary}}" style="position: absolute; right: 12px; top: 12px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.book}}"></path></svg></button>
+
+
+        <sc-if value="{{hasFrameSel}}" hint-placeholder-val="{{ true }}">
+          <div class="pn" aria-label="Selected shape actions" style="position: absolute; left: 12px; top: 56px; width: 168px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #a1a1a1">
+            <span>Opacity</span>
+            <input type="range" min="0" max="100" value="{{opacity}}" onInput="{{onOpacity}}" aria-label="Opacity" style="width: 100%; accent-color: #e5e5e5">
+            <span style="display: flex; justify-content: space-between; font-size: 11px"><span>0</span><span>{{opacity}}</span></span>
+            <span style="margin-top: 4px">Layers</span>
+            <span style="display: flex; gap: 4px">
+              <button class="ib" aria-label="Send to back" title="Send to back — Ctrl+Shift+[" style="width: 26px; height: 26px; background: #262626"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M12 5v14 M5 12l7 7 7-7 M5 21h14"></path></svg></button>
+              <button class="ib" aria-label="Send backward" title="Send backward — Ctrl+[" style="width: 26px; height: 26px; background: #262626"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M12 5v14 M5 12l7 7 7-7"></path></svg></button>
+              <button class="ib" aria-label="Bring forward" title="Bring forward — Ctrl+]" style="width: 26px; height: 26px; background: #262626"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M12 19V5 M5 12l7-7 7 7"></path></svg></button>
+              <button class="ib" aria-label="Bring to front" title="Bring to front — Ctrl+Shift+]" style="width: 26px; height: 26px; background: #262626"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M12 19V5 M5 12l7-7 7 7 M5 3h14"></path></svg></button>
+            </span>
+            <span style="margin-top: 4px">Actions</span>
+            <span style="display: flex; gap: 4px">
+              <button class="ib" aria-label="Duplicate" onClick="{{dupSel}}" style="width: 26px; height: 26px; background: #262626"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.copy}}"></path></svg></button>
+              <button class="ib" aria-label="Delete" onClick="{{clearSel}}" style="width: 26px; height: 26px; background: #262626"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.trash}}"></path></svg></button>
+              <button class="ib" aria-label="Group selection" style="width: 26px; height: 26px; background: #262626"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M3 3h7v7H3z M14 14h7v7h-7z"></path></svg></button>
+              <button class="ib" aria-label="Add link" style="width: 26px; height: 26px; background: #262626"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.link}}"></path></svg></button>
+            </span>
+          </div>
+        </sc-if>
+        <sc-if value="{{hasNoteSel}}" hint-placeholder-val="{{ false }}">
+          <div class="pn" aria-label="Note style" style="position: absolute; left: 12px; top: 56px; bottom: 60px; width: 214px; padding: 10px 12px; overflow: auto; z-index: 20; font-size: 12px">
+            <div class="lab" style="margin-top: 0">Stroke</div>
+            <div style="display: flex; gap: 5px; align-items: center"><sc-for list="{{strokes}}" as="c" hint-placeholder-count="5"><button class="sw" aria-label="{{c.name}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="background: {{c.hex}}; box-shadow: {{c.ring}}"></button></sc-for><i style="width: 1px; height: 18px; background: rgba(255,255,255,.12); margin: 0 2px"></i><button class="sw" aria-label="Custom stroke colour" style="background: conic-gradient(#f87171,#eab308,#22c55e,#3b82f6,#a78bfa,#f87171)"></button></div>
+            <div class="lab">Background</div>
+            <div style="display: flex; gap: 5px; align-items: center"><sc-for list="{{fills}}" as="c" hint-placeholder-count="5"><button class="sw" aria-label="{{c.name}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="background: {{c.hex}}; box-shadow: {{c.ring}}"></button></sc-for><i style="width: 1px; height: 18px; background: rgba(255,255,255,.12); margin: 0 2px"></i><button class="sw" aria-label="Custom background colour" style="background: conic-gradient(#7f1d1d,#713f12,#14532d,#1e3a8a,#4c1d95,#7f1d1d)"></button></div>
+            <sc-for list="{{styleRows}}" as="sr" hint-placeholder-count="9">
+              <div>
+                <div class="lab">{{sr.name}}</div>
+                <div class="seg" role="radiogroup" aria-label="{{sr.name}}"><sc-for list="{{sr.opts}}" as="o" hint-placeholder-count="3"><button class="sg" role="radio" aria-checked="{{o.on}}" aria-label="{{o.title}}" title="{{o.title}}" onClick="{{o.pick}}" style="background: {{o.bg}}; color: {{o.fg}}; font-family: {{o.ff}}"><sc-if value="{{o.icon}}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{o.icon}}"></path></svg></sc-if>{{o.label}}</button></sc-for></div>
+              </div>
+            </sc-for>
+            <div class="lab">Opacity <span style="color: #737373">· {{noteOpacity}}</span></div>
+            <input type="range" min="0" max="100" value="{{noteOpacity}}" onInput="{{onNoteOpacity}}" aria-label="Opacity" style="width: 100%; accent-color: #e5e5e5">
+            <div class="lab">Layers</div>
+            <div class="seg"><button class="sg" aria-label="Send to back" title="Send to back — Ctrl+Shift+["><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M12 5v14 M5 12l7 7 7-7 M5 21h14"></path></svg></button><button class="sg" aria-label="Send backward" title="Send backward — Ctrl+["><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M12 5v14 M5 12l7 7 7-7"></path></svg></button><button class="sg" aria-label="Bring forward" title="Bring forward — Ctrl+]"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M12 19V5 M5 12l7-7 7 7"></path></svg></button><button class="sg" aria-label="Bring to front" title="Bring to front — Ctrl+Shift+]"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M12 19V5 M5 12l7-7 7 7 M5 3h14"></path></svg></button></div>
+            <div class="lab">Align <span style="color: #737373">· select 2 or more</span></div>
+            <div class="seg"><sc-for list="{{alignBtns}}" as="ab" hint-placeholder-count="6"><button class="sg" disabled aria-label="{{ab.name}}" title="{{ab.name}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ab.icon}}"></path></svg></button></sc-for></div>
+            <div class="lab">Actions</div>
+            <div class="seg"><button class="sg" aria-label="Duplicate" title="Duplicate — Ctrl+D" onClick="{{dupSel}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.copy}}"></path></svg></button><button class="sg" aria-label="Delete" title="Delete" onClick="{{clearSel}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.trash}}"></path></svg></button><button class="sg" aria-label="Add link" title="Add link — Ctrl+K"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.link}}"></path></svg></button><button class="sg" aria-label="Lock" title="Lock — Ctrl+Shift+L"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M7 11V7a5 5 0 0 1 10 0v4"></path></svg></button></div>
+          </div>
+        </sc-if>
+
+
+        <div style="position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center">
+          <div style="display: flex; align-items: center; padding: 3px; border-radius: 10px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+            <button class="ib" aria-label="Zoom out" onClick="{{zoomOut}}" style="width: 28px; height: 28px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+            <button aria-label="Zoom options" onClick="{{tog.zoom}}" style="height: 28px; min-width: 52px; border: 0; border-radius: 6px; background: transparent; font-size: 12px; font-weight: 600; cursor: pointer">{{zoomLabel}}</button>
+            <button class="ib" aria-label="Zoom in" onClick="{{zoomIn}}" style="width: 28px; height: 28px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M12 5v14"></path></svg></button>
+          </div>
+          <button class="ib" aria-label="Zoom to fit" onClick="{{zoomFit}}" style="background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6 M9 21H3v-6 M21 3l-7 7 M3 21l7-7"></path></svg></button>
+          <div style="display: flex; align-items: center; padding: 3px; border-radius: 10px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+            <button class="ib" aria-label="Grid" onClick="{{togGrid}}" style="width: 28px; height: 28px; background: {{gridBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18 M3 15h18 M9 3v18 M15 3v18 M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path></svg></button>
+            <button class="ib" aria-label="Snap to objects" onClick="{{togSnap}}" style="width: 28px; height: 28px; background: {{snapBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15 M5 8l4 4 M12 15l4 4"></path></svg></button>
+            <button class="ib" aria-label="View only" onClick="{{togLock}}" style="width: 28px; height: 28px; background: {{lockBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M7 11V7a5 5 0 0 1 10 0v4"></path></svg></button>
+          </div>
+          <div style="display: flex; align-items: center; padding: 3px; border-radius: 10px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+            <button class="ib" aria-label="Undo" onClick="{{undoDraft}}" style="width: 28px; height: 28px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5 M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
+            <button class="ib" aria-label="Redo" style="width: 28px; height: 28px; color: #525252"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5 M20 9H9.5a5.5 5.5 0 0 0 0 11H13"></path></svg></button>
+          </div>
+        </div>
+
+
+        <div style="position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; padding: 3px; border-radius: 10px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+          <button class="ib" aria-label="Previous frame" title="Previous frame — [" onClick="{{prevF}}" style="width: 28px; height: 28px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+          <button onClick="{{tog.frames}}" aria-label="Choose a frame" style="height: 28px; min-width: 132px; padding: 0 10px; border: 0; border-left: 1px solid rgba(255,255,255,.08); border-right: 1px solid rgba(255,255,255,.08); background: transparent; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 600; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.frame}}"></path></svg>{{navLabel}}</button>
+          <button class="ib" aria-label="Next frame" title="Next frame — ]" onClick="{{nextF}}" style="width: 28px; height: 28px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+        </div>
+
+
+        <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+          <div class="pn" role="status" style="position: absolute; right: 12px; bottom: 56px; width: 330px; padding: 12px; display: flex; align-items: center; gap: 10px; z-index: 25">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: {{toast.color}}"><path d="{{toast.icon}}"></path></svg>
+            <span style="flex: 1; min-width: 0; font-size: 13px"><b style="display: block; font-weight: 600">{{toast.title}}</b><span style="color: #a1a1a1; font-size: 12px">{{toast.sub}}</span></span>
+            <sc-if value="{{toast.undo}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{toastUndo}}" style="height: 26px; font-size: 12px; background: #e5e5e5; color: #171717">Undo</button></sc-if>
+            <button class="ib" aria-label="Dismiss" onClick="{{toastClose}}" style="width: 22px; height: 22px; color: #737373"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button>
+          </div>
+        </sc-if>
+
+
+        <sc-if value="{{hasCtx}}" hint-placeholder-val="{{ false }}">
+          <div class="pn" role="menu" aria-label="Board actions" style="position: absolute; left: {{ctxX}}; top: {{ctxY}}; bottom: {{ctxB}}; width: 260px; padding: 4px; z-index: 35; max-height: calc(100% - 16px); overflow: auto">
+            <sc-for list="{{ctxGroups}}" as="cg" hint-placeholder-count="9">
+              <div style="border-top: {{cg.sep}}; margin-top: {{cg.gap}}; padding-top: {{cg.gap}}">
+                <sc-for list="{{cg.items}}" as="ci" hint-placeholder-count="3">
+                  <button class="mi" role="menuitem" disabled="{{ci.off}}" onClick="{{ci.run}}" style="color: {{ci.color}}; padding: 5px 8px">{{ci.name}}<span class="kb">{{ci.kb}}</span></button>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{pop.find}}" hint-placeholder-val="{{ false }}">
+          <div class="pn" role="dialog" aria-label="Find on Canvas" style="position: absolute; left: 52px; top: 12px; width: 310px; padding: 8px; z-index: 30">
+            <label style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 10px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.14)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.search}}"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Find on Canvas</span><input value="{{findQ}}" onInput="{{onFind}}" placeholder="Find on Canvas" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 13px"><span style="color: #737373; font-size: 11px; white-space: nowrap">{{findCount}}</span><button class="ib" aria-label="Close find" onClick="{{closeFind}}" style="width: 22px; height: 22px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button></label>
+            <div style="max-height: 300px; overflow: auto; margin-top: 6px; display: flex; flex-direction: column">
+              <sc-for list="{{findHits}}" as="fh" hint-placeholder-count="4">
+                <button class="mi" onClick="{{fh.go}}" style="align-items: flex-start; background: {{fh.bg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; margin-top: 2px; color: #eab308"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path></svg><span style="flex: 1; min-width: 0"><span style="display: block">{{fh.text}}</span><span style="display: block; color: #737373; font-size: 11px">{{fh.frame}}</span></span></button>
+              </sc-for>
+              <sc-if value="{{findEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 8px; color: #a1a1a1; font-size: 12px">{{findEmptyText}}</div></sc-if>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{pop.menu}}" hint-placeholder-val="{{ false }}">
+          <div class="pn" role="menu" aria-label="Board menu" style="position: absolute; left: 12px; top: 50px; width: 240px; padding: 4px; z-index: 30">
+            <div class="sec">Board</div>
+            <button class="mi" role="menuitem" onClick="{{closePop}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.folder}}"></path></svg>Open File</button>
+            <button class="mi" role="menuitem" onClick="{{closePop}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.download}}"></path></svg>Save to File</button>
+            <button class="mi" role="menuitem" onClick="{{closePop}}" style="color: #fca5a5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.trash}}"></path></svg>Clear Board</button>
+            <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+            <div class="sec">AI · {{aiScope}}</div>
+            <sc-for list="{{aiActions}}" as="aa" hint-placeholder-count="8">
+              <button class="mi" role="menuitem" disabled="{{aa.off}}" title="{{aa.hint}}" onClick="{{aa.run}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #c4b5fd"><path d="{{aa.icon}}"></path></svg>{{aa.name}}</button>
+            </sc-for>
+            <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+            <button class="mi" role="menuitem" onClick="{{openFind}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.search}}"></path></svg>Find on Canvas<span class="kb">Ctrl+F</span></button>
+            <button class="mi" role="menuitem" onClick="{{openKeys}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.keyboard}}"></path></svg>Keyboard Shortcuts<span class="kb">?</span></button>
+          </div>
+        </sc-if>
+        <sc-if value="{{pop.more}}" hint-placeholder-val="{{ false }}">
+          <div class="pn" role="menu" aria-label="More tools" style="position: absolute; left: 50%; top: 56px; transform: translateX(120px); width: 180px; padding: 4px; z-index: 30">
+            <div class="sec">More Tools</div>
+            <button class="mi" role="menuitem" onClick="{{pickFrameTool}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.frame}}"></path></svg>Frame<span class="kb">F</span></button>
+            <button class="mi" role="menuitem" onClick="{{pickLaser}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M14 14l7 7 M3 3l7 7 M10 10l4 4 M3 12h2 M12 3v2"></path></svg>Laser Pointer<span class="kb">K</span></button>
+          </div>
+        </sc-if>
+        <sc-if value="{{pop.zoom}}" hint-placeholder-val="{{ false }}">
+          <div class="pn" role="menu" aria-label="Zoom" style="position: absolute; left: 12px; bottom: 56px; width: 210px; padding: 4px; z-index: 30">
+            <div class="sec">Zoom</div>
+            <button class="mi" role="menuitem" onClick="{{zoomIn}}">Zoom In<span class="kb">Ctrl++</span></button>
+            <button class="mi" role="menuitem" onClick="{{zoomOut}}">Zoom Out<span class="kb">Ctrl+-</span></button>
+            <button class="mi" role="menuitem" onClick="{{zoomFit}}">Zoom to Fit<span class="kb">Shift+1</span></button>
+            <button class="mi" role="menuitem" onClick="{{zoom100}}">Zoom to Selection<span class="kb">Shift+2</span></button>
+            <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+            <button class="mi" role="menuitem" onClick="{{zoom50}}">50%</button>
+            <button class="mi" role="menuitem" onClick="{{zoom100}}">100%<span class="kb">Ctrl+0</span></button>
+            <button class="mi" role="menuitem" onClick="{{zoom200}}">200%</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{pop.frames}}" hint-placeholder-val="{{ false }}">
+          <div class="pn" role="menu" aria-label="Frames" style="position: absolute; right: 12px; bottom: 56px; width: 200px; padding: 4px; z-index: 30">
+            <div class="sec">Frames</div>
+            <sc-for list="{{frames}}" as="f" hint-placeholder-count="5">
+              <button class="mi" role="menuitemradio" onClick="{{f.pickClose}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; color: #737373"><path d="{{ic.frame}}"></path></svg>{{f.name}}<span class="kb" style="color: #fafafa">{{f.check}}</span></button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+
+
+      <sc-if value="{{showPanel}}" hint-placeholder-val="{{ true }}">
+        <aside aria-label="Board panel" style="width: 300px; flex: none; border-left: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; padding: 10px; gap: 10px; overflow: auto">
+          <div role="tablist" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 2px; border-radius: 8px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.08)">
+            <sc-for list="{{ptabs}}" as="pt" hint-placeholder-count="3">
+              <button role="tab" onClick="{{pt.pick}}" style="height: 26px; border: 0; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; background: {{pt.bg}}; color: {{pt.color}}">{{pt.name}}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{tabFrames}}" hint-placeholder-val="{{ true }}">
+            <label style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1); color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.search}}"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search board</span><input placeholder="Search board" style="flex: 1; border: 0; outline: 0; background: transparent; font-size: 13px"></label>
+            <button onClick="{{zoomFit}}" style="display: flex; align-items: center; gap: 10px; padding: 8px; border: 0; border-radius: 8px; background: #1f1f1f; text-align: left; cursor: pointer"><span style="width: 30px; height: 30px; border-radius: 8px; background: #262626; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M15 3h6v6 M9 21H3v-6 M21 3l-7 7 M3 21l7-7"></path></svg></span><span><span style="display: block; font-size: 13px; font-weight: 600">Whole Board</span><span style="display: block; font-size: 12px; color: #a1a1a1">{{wholeSub}}</span></span></button>
+            <sc-for list="{{frames}}" as="f" hint-placeholder-count="5">
+              <button onClick="{{f.pick}}" style="display: flex; align-items: center; gap: 10px; padding: 8px; border: 0; border-radius: 8px; background: {{f.bg}}; text-align: left; cursor: pointer"><span style="width: 30px; height: 30px; border-radius: 8px; background: #262626; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{f.icon}}"></path></svg></span><span><span style="display: block; font-size: 13px; font-weight: 600">{{f.name}}</span><span style="display: block; font-size: 12px; color: #a1a1a1">{{f.items}} items</span></span></button>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{tabLibrary}}" hint-placeholder-val="{{ false }}">
+            <div class="sec" style="padding-left: 4px">Templates</div>
+            <sc-for list="{{libTemplates}}" as="lt" hint-placeholder-count="9">
+              <button onClick="{{lt.add}}" style="display: flex; align-items: center; gap: 10px; padding: 6px; border: 0; border-radius: 8px; background: transparent; text-align: left; cursor: pointer"><span style="width: 30px; height: 30px; border-radius: 8px; background: #262626; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{lt.icon}}"></path></svg></span><span><span style="display: block; font-size: 13px; font-weight: 600">{{lt.name}}</span><span style="display: block; font-size: 12px; color: #a1a1a1">{{lt.sub}}</span></span></button>
+            </sc-for>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px"><span class="sec" style="padding-left: 4px">Personal Library <span style="color: #525252">· {{personalCount}}</span></span><button class="btn" onClick="{{addToLib}}" disabled="{{noSel}}" title="{{addLibHint}}" style="height: 24px; font-size: 12px; border: 0; background: transparent; opacity: {{addLibOp}}; cursor: {{addLibCursor}}">+ Add Selection</button></div>
+            <sc-for list="{{personal}}" as="pl" hint-placeholder-count="4">
+              <div class="hv" style="display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 8px"><span style="width: 30px; height: 22px; border-radius: 5px; background: {{pl.fill}}; box-shadow: 0 0 0 1px {{pl.line}}"></span><span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 600">{{pl.name}}</span><span style="display: block; font-size: 12px; color: #a1a1a1">{{pl.shapes}}</span></span><span class="hb" style="gap: 4px"><button class="btn" onClick="{{pl.insert}}" style="height: 24px; font-size: 11px; padding: 0 7px">Insert</button><button class="btn" onClick="{{pl.remove}}" aria-label="Remove {{pl.name}} from library" style="height: 24px; font-size: 11px; padding: 0 7px; color: #fca5a5">Remove</button></span></div>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{tabHistory}}" hint-placeholder-val="{{ false }}">
+            <sc-if value="{{notSaving}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{startSave}}" style="justify-content: center; height: 32px; width: 100%">Save Version</button></sc-if>
+            <sc-if value="{{saving}}" hint-placeholder-val="{{ false }}">
+              <div class="pn" style="padding: 10px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.12)">
+                <label style="display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: #a1a1a1">Version name<input value="{{verName}}" onInput="{{onVerName}}" placeholder="After design crit" style="height: 32px; padding: 0 10px; border: 0; outline: 0; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.14); color: #fafafa; font-size: 13px"></label>
+                <span style="display: flex; justify-content: flex-end; gap: 6px"><button class="btn" onClick="{{cancelSave}}" style="height: 28px; font-size: 12px">Cancel</button><button class="btn" onClick="{{saveVersion}}" style="height: 28px; font-size: 12px; background: #e5e5e5; color: #171717">Save</button></span>
+              </div>
+            </sc-if>
+            <sc-for list="{{versions}}" as="vr" hint-placeholder-count="5">
+              <div class="hv" style="display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-radius: 8px; position: relative"><span style="width: 30px; height: 30px; border-radius: 8px; background: #262626; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{vr.icon}}"></path></svg></span><sc-if value="{{vr.canRestore}}" hint-placeholder-val="{{ false }}"><span class="hb" style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%)"><button class="btn" onClick="{{vr.restore}}" style="height: 26px; font-size: 12px; background: #262626">Restore {{vr.name}}</button></span></sc-if><span style="flex: 1"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600">{{vr.name}}<sc-if value="{{vr.current}}" hint-placeholder-val="{{ false }}"><span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5">Current</span></sc-if></span><span style="display: flex; align-items: center; gap: 5px; font-size: 12px; color: #a1a1a1"><i style="width: 12px; height: 12px; border-radius: 50%; background: {{vr.color}}"></i>{{vr.who}} · {{vr.when}}</span></span></div>
+            </sc-for>
+          </sc-if>
+        </aside>
+      </sc-if>
+
+
+      <sc-if value="{{showAi}}" hint-placeholder-val="{{ false }}">
+        <aside aria-label="Ask AI" style="width: 360px; flex: none; border-left: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; position: relative">
+          <div style="display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 8px 0 14px; border-bottom: 1px solid rgba(255,255,255,.08)">
+            <span style="font-weight: 600; flex: 1">Ask AI</span>
+            <button class="ib" aria-label="New question" onClick="{{clearChat}}" style="width: 28px; height: 28px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.newchat}}"></path></svg></button>
+            <button class="ib" aria-label="Assistant settings" onClick="{{tog.aiset}}" style="width: 28px; height: 28px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 7h-9 M14 17H5 M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg></button>
+            <button class="ib" aria-label="Hide the assistant" onClick="{{togAi}}" style="width: 28px; height: 28px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.x}}"></path></svg></button>
+          </div>
+          <sc-if value="{{pop.aiset}}" hint-placeholder-val="{{ false }}">
+            <div class="pn" role="menu" style="position: absolute; right: 8px; top: 40px; width: 230px; padding: 4px; z-index: 30">
+              <div class="sec">Answers</div>
+              <button class="mi" role="menuitemcheckbox" onClick="{{togReading}}"><span style="flex: 1"><span style="display: block">Show reading</span><span style="display: block; color: #737373; font-size: 11px">The boards, docs and tasks it read</span></span><span class="tg" aria-hidden="true" style="background: {{readingBg}}"><i style="position: absolute; top: 2px; left: {{readingKnob}}; width: 14px; height: 14px; border-radius: 50%; background: #fafafa"></i></span></button>
+              <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+              <div class="sec">Conversation</div>
+              <button class="mi" role="menuitem" onClick="{{closePop}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.copy}}"></path></svg>Copy transcript</button>
+              <button class="mi" role="menuitem" onClick="{{clearChat}}" style="color: #fca5a5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.trash}}"></path></svg>Clear conversation</button>
+            </div>
+          </sc-if>
+          <div style="flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+            <sc-if value="{{chatEmpty}}" hint-placeholder-val="{{ false }}">
+              <div style="margin: auto 0 0; color: #a1a1a1; font-size: 13px">Ask about this board. It reads the boards, docs and tasks in Trodas Technologies.</div>
+            </sc-if>
+            <sc-for list="{{chat}}" as="m" hint-placeholder-count="1">
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <div style="text-align: center; color: #737373; font-size: 11px">{{m.day}}</div>
+                <div style="align-self: flex-end; max-width: 85%; padding: 8px 12px; border-radius: 12px; background: #262626; font-size: 13px">{{m.q}}</div>
+                <sc-if value="{{m.showReading}}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{m.togRead}}" style="align-self: flex-start; display: flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #a1a1a1; font-size: 12px; cursor: pointer; padding: 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.book}}"></path></svg>Read {{m.read}} items · Used {{m.used}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M6 9l6 6 6-6"></path></svg></button>
+                  <sc-if value="{{m.open}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; flex-direction: column; gap: 6px; padding-left: 4px">
+                      <sc-for list="{{m.sources}}" as="src" hint-placeholder-count="4">
+                        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: {{src.color}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{src.icon}}"></path></svg><span style="flex: 1; font-weight: 500">{{src.name}}</span><span style="color: #737373">{{src.where}}</span></div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </sc-if>
+                <div style="padding: 12px; border-radius: 12px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.08); font-size: 13px; line-height: 1.55">
+                  <p style="margin: 0 0 8px; font-weight: 500">{{m.lead}}</p>
+                  <sc-for list="{{m.points}}" as="pnt" hint-placeholder-count="4">
+                    <div style="display: flex; gap: 10px; margin-bottom: 6px"><span style="color: #a1a1a1; width: 12px; flex: none">{{pnt.n}}</span><span><b style="font-weight: 600">{{pnt.k}}</b> {{pnt.v}}</span></div>
+                  </sc-for>
+                  <p style="margin: 6px 0 0; color: #a1a1a1">{{m.tail}}</p>
+                </div>
+                <div style="display: flex; gap: 2px; color: #a1a1a1">
+                  <button class="ib" aria-label="This answer helped" style="width: 26px; height: 26px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M7 10v12 M15 5.88L14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></button>
+                  <button class="ib" aria-label="This answer missed" style="width: 26px; height: 26px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; transform: rotate(180deg)"><path d="M7 10v12 M15 5.88L14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path></svg></button>
+                  <button class="ib" aria-label="Copy answer" style="width: 26px; height: 26px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.copy}}"></path></svg></button>
+                  <button class="ib" aria-label="Answer again" style="width: 26px; height: 26px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5"></path></svg></button>
+                </div>
+              </div>
+            </sc-for>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <sc-for list="{{suggest}}" as="sg" hint-placeholder-count="2">
+                <button onClick="{{sg.ask}}" style="display: flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #a1a1a1; font-size: 12px; cursor: pointer; padding: 4px 0; text-align: left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M9 10l-5 5 5 5 M20 4v7a4 4 0 0 1-4 4H4"></path></svg>{{sg.text}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="padding: 12px">
+            <label style="display: block; border-radius: 12px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.12); padding: 10px 12px">
+              <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</span>
+              <input value="{{draftQ}}" onInput="{{onDraftQ}}" maxlength="1000" placeholder="Ask about Trodas Technologies" style="width: 100%; border: 0; outline: 0; background: transparent; color: #fafafa; font: 400 13px Inter, sans-serif">
+              <span style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; color: #737373; font-size: 11px">{{draftCount}} / 1000<button aria-label="Send question" onClick="{{sendQ}}" style="width: 26px; height: 26px; border-radius: 50%; border: 0; background: #e5e5e5; color: #171717; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M5 12l7-7 7 7 M12 19V5"></path></svg></button></span>
+            </label>
+          </div>
+        </aside>
+      </sc-if>
+    </div>
+  </div>
+
+
+  <sc-if value="{{pop.presence}}" hint-placeholder-val="{{ false }}">
+    <div class="pn" role="dialog" aria-label="People on this board" style="position: absolute; right: 330px; top: 44px; width: 290px; padding: 6px; z-index: 40">
+      <div class="sec">On This Board · 3</div>
+      <sc-for list="{{presenceHere}}" as="pr" hint-placeholder-count="3">
+        <div class="hv" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px"><span style="position: relative; width: 26px; height: 26px; border-radius: 50%; background: {{pr.color}}; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">{{pr.ini}}<i style="position: absolute; right: -1px; bottom: -1px; width: 8px; height: 8px; border-radius: 50%; background: {{pr.dot}}; box-shadow: 0 0 0 2px #171717"></i></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; font-weight: 500">{{pr.name}}</span><span style="display: block; font-size: 11px; color: #a1a1a1">{{pr.state}}</span></span><button class="btn" onClick="{{pr.go}}" style="height: 24px; font-size: 11px; padding: 0 8px">Go to {{pr.first}}</button></div>
+      </sc-for>
+      <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+      <div class="sec">Away · 1</div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; opacity: .6"><span style="position: relative; width: 26px; height: 26px; border-radius: 50%; background: #0d9488; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">EB<i style="position: absolute; right: -1px; bottom: -1px; width: 8px; height: 8px; border-radius: 50%; background: #737373; box-shadow: 0 0 0 2px #171717"></i></span><span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 500">Eli Brooks</span><span style="display: block; font-size: 11px; color: #a1a1a1">Last here 2 h ago · User Flow</span></span></div>
+    </div>
+  </sc-if>
+  <sc-if value="{{pop.help}}" hint-placeholder-val="{{ false }}">
+    <div class="pn" role="dialog" aria-label="Shortcuts" style="position: absolute; left: 56px; bottom: 44px; width: 240px; padding: 8px; z-index: 40; font-size: 13px">
+      <div class="sec">Canvas shortcuts</div>
+      <sc-for list="{{keys}}" as="k" hint-placeholder-count="9">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 8px"><span>{{k.name}}</span><span style="display: flex; gap: 3px"><sc-for list="{{k.keys}}" as="kk" hint-placeholder-count="1"><kbd style="min-width: 20px; height: 20px; padding: 0 5px; border-radius: 4px; background: #262626; box-shadow: inset 0 -1px 0 rgba(255,255,255,.08); font: 500 11px/20px Inter; text-align: center">{{kk}}</kbd></sc-for></span></div>
+      </sc-for>
+      <button class="mi" onClick="{{openKeys}}" style="margin-top: 4px; border-top: 1px solid rgba(255,255,255,.08); border-radius: 0 0 6px 6px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.keyboard}}"></path></svg>See all {{keyTotal}} shortcuts</button>
+    </div>
+  </sc-if>
+
+
+  <sc-if value="{{pop.share}}" hint-placeholder-val="{{ false }}">
+    <div class="pn" role="dialog" aria-label="Share Board" style="position: absolute; right: 136px; top: 44px; width: 340px; padding: 14px; z-index: 40; display: flex; flex-direction: column; gap: 12px; font-size: 13px">
+      <div><div style="font-size: 14px; font-weight: 600">Share Board</div><div style="color: #a1a1a1; margin-top: 2px">Anyone at Trodas Technologies with the link.</div></div>
+      <div style="display: flex; gap: 6px"><label style="flex: 1; min-width: 0; height: 32px; padding: 0 10px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); display: flex; align-items: center"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Board link</span><input readonly value="https://mesh.trodas.app/board/launch-map" style="width: 100%; border: 0; outline: 0; background: transparent; color: #d4d4d4; font-size: 12.5px"></label><button class="btn" aria-label="Copy link" onClick="{{copyLink}}" style="height: 32px; width: 32px; padding: 0; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{copyIcon}}"></path></svg></button></div>
+      <div style="display: flex; align-items: center; gap: 12px"><span style="flex: 1; font-weight: 500">Link access</span>
+        <span style="position: relative"><button onClick="{{togAccess}}" aria-haspopup="listbox" aria-expanded="{{accessAria}}" style="height: 30px; padding: 0 8px 0 10px; border: 0; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer">{{accessLabel}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; color: #a1a1a1"><path d="M6 9l6 6 6-6"></path></svg></button>
+          <sc-if value="{{accessOpen}}" hint-placeholder-val="{{ false }}"><div class="pn" role="listbox" aria-label="Link access" style="position: absolute; right: 0; top: 34px; width: 150px; padding: 4px; z-index: 2"><sc-for list="{{accessOpts}}" as="ao" hint-placeholder-count="2"><button class="mi" role="option" aria-selected="{{ao.on}}" onClick="{{ao.pick}}">{{ao.name}}<span style="margin-left: auto; display: flex; opacity: {{ao.check}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M20 6L9 17l-5-5"></path></svg></span></button></sc-for></div></sc-if>
+        </span>
+      </div>
+      <button role="switch" aria-checked="{{previewAria}}" onClick="{{togPreview}}" style="display: flex; align-items: center; gap: 12px; border: 0; background: transparent; text-align: left; cursor: pointer; padding: 0"><span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 500">View only</span><span style="display: block; color: #a1a1a1; font-size: 12px">See the board as viewers do.</span></span><span class="tg" aria-hidden="true" style="background: {{previewBg}}"><i style="position: absolute; top: 2px; left: {{previewKnob}}; width: 14px; height: 14px; border-radius: 50%; background: #fafafa; transition: left .15s"></i></span></button>
+    </div>
+  </sc-if>
+  <sc-if value="{{pop.export}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,.6); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px">
+      <div class="pn" role="dialog" aria-label="Export board" style="width: 460px; max-width: 100%; padding: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 13px">
+        <div style="display: flex; align-items: flex-start; gap: 12px"><div style="flex: 1"><h2 style="margin: 0; font-size: 16px">Export Board</h2><p style="margin: 4px 0 0; color: #a1a1a1">PNG for docs, SVG for sharp scaling.</p></div><button class="ib" aria-label="Close" onClick="{{closePop}}" style="width: 26px; height: 26px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button></div>
+        <div role="img" aria-label="{{previewLabel}}" style="height: 170px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.1); background-color: {{pvBg}}; background-image: {{pvChecker}}; background-size: 14px 14px; background-position: 0 0, 7px 7px; position: relative; overflow: hidden">
+          <svg viewBox="{{pvBox}}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; left: 14px; top: 14px; width: calc(100% - 28px); height: calc(100% - 28px); filter: {{pvFilter}}">
+            <sc-for list="{{pvFrames}}" as="pf" hint-placeholder-count="5"><g><rect x="{{pf.x}}" y="{{pf.y}}" width="{{pf.w}}" height="{{pf.h}}" rx="8" fill="none" stroke="{{pvLine}}" stroke-width="3"></rect><sc-for list="{{pf.notes}}" as="pn" hint-placeholder-count="2"><rect x="{{pn.x}}" y="{{pn.y}}" width="{{pn.w}}" height="{{pn.h}}" rx="6" fill="{{pn.fill}}" stroke="{{pn.line}}" stroke-width="2"></rect></sc-for><text x="{{pf.x}}" y="{{pf.ty}}" fill="{{pvLine}}" font-size="20" font-family="Inter">{{pf.name}}</text></g></sc-for>
+          </svg>
+          <span style="position: absolute; right: 8px; bottom: 6px; padding: 2px 6px; border-radius: 5px; background: rgba(0,0,0,.6); font-size: 11px; color: #d4d4d4">{{pvSize}}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 500">Area</span><span role="radiogroup" aria-label="Area" style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{areas}}" as="ar" hint-placeholder-count="7"><button role="radio" aria-checked="{{ar.on}}" disabled="{{ar.off}}" onClick="{{ar.pick}}" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; font-size: 12px; cursor: pointer; background: {{ar.bg}}; box-shadow: 0 0 0 1px rgba(255,255,255,.1); opacity: {{ar.op}}">{{ar.name}}</button></sc-for></span></div>
+        <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 500">Format</span><span style="display: flex; padding: 2px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.1)"><button onClick="{{setPng}}" style="height: 26px; padding: 0 14px; border: 0; border-radius: 6px; font-size: 12px; cursor: pointer; background: {{pngBg}}">PNG</button><button onClick="{{setSvg}}" style="height: 26px; padding: 0 14px; border: 0; border-radius: 6px; font-size: 12px; cursor: pointer; background: {{svgBg}}">SVG</button></span></div>
+        <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 500">Scale</span><span style="display: flex; padding: 2px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.1)"><sc-for list="{{scales}}" as="sc" hint-placeholder-count="3"><button onClick="{{sc.pick}}" style="height: 26px; padding: 0 12px; border: 0; border-radius: 6px; font-size: 12px; cursor: pointer; background: {{sc.bg}}">{{sc.name}}</button></sc-for></span></div>
+        <sc-for list="{{exportToggles}}" as="et" hint-placeholder-count="3">
+          <button onClick="{{et.flip}}" style="display: flex; align-items: center; gap: 12px; border: 0; background: transparent; text-align: left; cursor: pointer; padding: 0"><span style="flex: 1"><span style="display: block; font-weight: 500">{{et.name}}</span><span style="display: block; color: #a1a1a1; font-size: 12px">{{et.sub}}</span></span><span class="tg" aria-hidden="true" style="background: {{et.bg}}"><i style="position: absolute; top: 2px; left: {{et.knob}}; width: 14px; height: 14px; border-radius: 50%; background: #fafafa"></i></span></button>
+        </sc-for>
+        <div style="display: flex; justify-content: flex-end; gap: 6px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,.08)"><button class="btn" onClick="{{closePop}}">Close</button><button class="btn" onClick="{{closePop}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.copy}}"></path></svg>Copy</button><button class="btn" onClick="{{closePop}}" style="background: #e5e5e5; color: #171717"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.download}}"></path></svg>Download</button></div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{pop.profile}}" hint-placeholder-val="{{ false }}">
+    <div class="pn" role="menu" aria-label="Jordan Hale" style="position: absolute; left: 52px; bottom: 8px; width: 250px; padding: 4px; z-index: 40">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 8px"><span style="width: 32px; height: 32px; border-radius: 8px; background: #9333ea; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">JH</span><span style="min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600">Jordan Hale</span><span style="display: block; font-size: 12px; color: #a1a1a1">jordan.hale@trodas.app</span></span></div>
+      <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+      <sc-for list="{{profileItems}}" as="pi" hint-placeholder-count="5">
+        <button class="mi" role="menuitem" onClick="{{pi.open}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{pi.icon}}"></path></svg>{{pi.name}}<span class="kb">{{pi.kb}}</span></button>
+      </sc-for>
+      <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 8px; font-size: 13px"><span style="flex: 1">Theme</span>
+        <span role="radiogroup" aria-label="Theme" style="display: flex; padding: 2px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+          <sc-for list="{{themes}}" as="th" hint-placeholder-count="3"><button role="radio" aria-checked="{{th.on}}" aria-label="{{th.name}}" title="{{th.name}}" onClick="{{th.pick}}" style="width: 26px; height: 22px; border: 0; border-radius: 6px; background: {{th.bg}}; color: {{th.fg}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{th.icon}}"></path></svg></button></sc-for>
+        </span>
+      </div>
+      <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+      <button class="mi" role="menuitem" onClick="{{closePop}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"></path></svg>Sign Out</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{pop.keys}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,.6); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px">
+      <div class="pn" role="dialog" aria-label="Keyboard Shortcuts" style="width: 700px; max-width: 100%; height: 640px; max-height: 100%; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 18px 18px 12px"><div style="flex: 1"><h2 style="margin: 0; font-size: 16px">Keyboard Shortcuts</h2><p style="margin: 4px 0 0; color: #a1a1a1; font-size: 13px">Work the board from the keyboard.</p></div><button class="ib" aria-label="Close" onClick="{{closePop}}" style="width: 28px; height: 28px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button></div>
+        <div style="padding: 0 18px 8px; display: flex; align-items: center; gap: 10px"><label style="flex: 1; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.14)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.search}}"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search shortcuts</span><input value="{{keyQ}}" onInput="{{onKeyQ}}" placeholder="Search shortcuts" style="flex: 1; border: 0; outline: 0; background: transparent; font-size: 13px"></label><span style="color: #a1a1a1; font-size: 12px; white-space: nowrap">{{keyCount}}</span></div>
+        <div style="flex: 1; min-height: 0; overflow: auto; padding: 0 18px 18px">
+          <sc-for list="{{keyGroups}}" as="kg" hint-placeholder-count="3">
+            <section aria-label="{{kg.name}}">
+              <h3 style="margin: 0; color: #737373; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 14px 0 6px; border-bottom: 1px solid rgba(255,255,255,.06)">{{kg.name}} · {{kg.n}}</h3>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px">
+                <sc-for list="{{kg.items}}" as="k" hint-placeholder-count="8">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 13px"><span>{{k.name}}</span><span style="display: flex; gap: 3px; flex: none"><sc-for list="{{k.keys}}" as="kk" hint-placeholder-count="2"><kbd style="min-width: 20px; height: 20px; padding: 0 5px; border-radius: 4px; background: #262626; box-shadow: inset 0 -1px 0 rgba(255,255,255,.08); font: 500 11px/20px Inter; text-align: center">{{kk}}</kbd></sc-for></span></div>
+                </sc-for>
+              </div>
+            </section>
+          </sc-for>
+          <sc-if value="{{keysEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 24px 0; color: #a1a1a1; font-size: 13px; text-align: center">No shortcut matches “{{keyQ}}”.</div></sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{ false }}">
+    <dc-import name="Settings" embedded="yes" section="{{settingsSec}}" dismiss="{{closeSettings}}" hint-size="100%,100%"></dc-import>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(...a) {
+    super(...a);
+    this.state = { view: 'board', tool: 'select', pop: null, panel: true, ai: false, ptab: 'frames', sel: 'flow', zoom: 2, grid: true, snap: false, lock: false,
+      opacity: 100, brain: false, draft: null, toast: null, versions: 0, reading: true, readOpen: false, chat: ['summary'], draftQ: '',
+      access: 'edit', preview: false, area: 'whole', fmt: 'png', scale: 2, bg: true, dark: false, editable: true,
+      note: null, notes: {}, added: {}, pan: 0, ctx: null, findQ: '', keyQ: '', saving: false, verName: '', saved: [], restored: null, lib: [], libGone: [], settings: null, theme: 'dark', accessOpen: false, copied: false };
+  }
+  takeTpl() {
+    const pre = ["frame:","board:"];
+    const look = (rec) => { try { const o = JSON.parse(rec); if (o && typeof o.v === 'string' && pre.some((p) => o.v.indexOf(p) === 0) && Date.now() - o.t < 15000 && o.t !== this.lastTpl) return o; } catch (e) {} return null; };
+    let found = null;
+    try { const o = look(window.__trodasTpl); if (o) { found = o; window.__trodasTpl = null; } } catch (e) {}
+    ['sessionStorage', 'localStorage'].forEach((n) => { try { const o = look(window[n].getItem('trodas.tpl')); if (o) { found = found || o; window[n].removeItem('trodas.tpl'); } } catch (e) {} });
+    if (!found) return null; this.lastTpl = found.t; return found.v;
+  }
+  componentDidMount() {
+    this.checkTpl(); this.tplIv = setInterval(() => this.checkTpl(), 300);
+    this.onSt = () => this.checkTpl(); try { window.addEventListener('storage', this.onSt); } catch (e) {}
+  }
+  checkTpl() {
+    const v = this.takeTpl(); if (v && v.indexOf('frame:') === 0) { this.setState({ sel: v.slice(6), note: null, view: 'board', ptab: 'frames' }); return; }
+    if (!v || v.indexOf('board:') !== 0) return;
+    clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 7000);
+    this.setState({ brain: true, sel: 'brain', note: null, view: 'board', pan: 1, ptab: 'frames', toast: { icon: 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 12l2 2 4-4', color: '#22c55e', undo: true, title: 'Template added', sub: v.slice(6), kind: 'template' } });
+  }
+  componentWillUnmount() { clearTimeout(this.tt); clearInterval(this.tplIv); try { window.removeEventListener('storage', this.onSt); } catch (e) {}
+  }
+  renderVals() {
+    const ic = {
+      home: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8 M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+      templates: 'M5 3h14a2 2 0 0 1 2 2v4H3V5a2 2 0 0 1 2-2z M3 13h8v8H5a2 2 0 0 1-2-2z M15 13h6v6a2 2 0 0 1-2 2h-4z',
+      shapes: 'M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z M3 14h7v7H3z M17.5 17.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0',
+      folder: 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+      doc: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M16 13H8 M16 17H8 M10 9H8',
+      help: 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01',
+      sparkles: 'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z M20 3v4 M22 5h-4',
+      share: 'M18 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M18 19m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M8.59 13.51l6.83 3.98 M15.41 6.51l-6.82 3.98',
+      download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3',
+      panel: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M15 3v18',
+      menu: 'M4 12h16 M4 6h16 M4 18h16',
+      more: 'M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0',
+      book: 'M12 7v14 M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z',
+      frame: 'M22 6H2 M22 18H2 M6 2v20 M18 2v20',
+      copy: 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2',
+      trash: 'M3 6h18 M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6 M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2',
+      link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+      search: 'M11 11m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M21 21l-4.3-4.3',
+      keyboard: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M6 9h.01 M10 9h.01 M14 9h.01 M18 9h.01 M7 15h10',
+      newchat: 'M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7 M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z',
+      x: 'M18 6L6 18 M6 6l12 12',
+      target: 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+      flow: 'M3 3h8v8H3z M13 13h8v8h-8z M7 11v4a2 2 0 0 0 2 2h4',
+      phone: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z M12 18h.01',
+      msg: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+      flag: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z M4 22v-7',
+      layers: 'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12 M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17',
+      bulb: 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5 M9 18h6 M10 22h4',
+      pencil: 'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z M15 5l4 4',
+      save: 'M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7 M7 3v4a1 1 0 0 0 1 1h7',
+      plus: 'M5 12h14 M12 5v14'
+    };
+    const s = this.state;
+    const set = (o) => this.setState(o);
+    const tg = (k) => () => set({ pop: s.pop === k ? null : k, ctx: null, accessOpen: false });
+    const pop = { find: s.pop === 'find', keys: s.pop === 'keys', profile: s.pop === 'profile', menu: s.pop === 'menu', more: s.pop === 'more', zoom: s.pop === 'zoom', frames: s.pop === 'frames', presence: s.pop === 'presence', share: s.pop === 'share', export: s.pop === 'export', help: s.pop === 'help', aiset: s.pop === 'aiset' };
+    const tog = { profile: tg('profile'), menu: tg('menu'), more: tg('more'), zoom: tg('zoom'), frames: tg('frames'), presence: tg('presence'), share: tg('share'), export: tg('export'), help: tg('help'), aiset: tg('aiset') };
+    const ZS = [0.5, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 2];
+    const FR = [['goals', 'Goals', ic.target, 3], ['flow', 'User Flow', ic.flow, 14], ['screen', 'Invoice Screen', ic.phone, 5], ['questions', 'Open Questions', ic.msg, 4], ['decisions', 'Decisions', ic.flag, 3]];
+    if (s.brain) FR.push(['brain', 'Brainstorm', ic.layers, 6]);
+    const ids = FR.map((f) => f[0]);
+    const idx = Math.max(0, ids.indexOf(s.sel));
+    const pickF = {}; const fx = {};
+    FR.forEach((f) => { pickF[f[0]] = (e) => { if (e && e.stopPropagation) e.stopPropagation(); set({ sel: f[0], note: null, pop: s.pop === 'find' ? 'find' : null, ctx: null }); }; fx[f[0]] = s.sel === f[0] && !s.note ? '0 0 0 2px #a78bfa' : 'none'; });
+    if (!s.brain) { pickF.brain = () => {}; fx.brain = 'none'; }
+    const frames = FR.map((f) => ({ name: f[1], icon: f[2], items: f[3], bg: s.sel === f[0] ? '#1f1f1f' : 'transparent', check: s.sel === f[0] ? '✓' : '', pick: () => set({ sel: f[0], view: 'board' }), pickClose: () => set({ sel: f[0], pop: null, view: 'board' }) }));
+    const totalItems = FR.reduce((a, f) => a + f[3], 0) + (s.draft ? 3 : 0);
+    const TL = [['hand', 'Hand', 'Hand — H', 'M18 11V6a2 2 0 0 0-4 0 M14 10V4a2 2 0 0 0-4 0v2 M10 10.5V6a2 2 0 0 0-4 0v8 M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'],
+      ['select', 'Selection', 'Selection — V', 'M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z'],
+      ['rect', 'Rectangle', 'Rectangle — R', 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'],
+      ['diamond', 'Diamond', 'Diamond — D', 'M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z'],
+      ['ellipse', 'Ellipse', 'Ellipse — O', 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0'],
+      ['arrow', 'Arrow', 'Arrow — A', 'M5 12h14 M12 5l7 7-7 7'],
+      ['line', 'Line', 'Line — L', 'M5 12h14'],
+      ['draw', 'Draw', 'Draw — P', ic.pencil],
+      ['text', 'Text', 'Text — T', 'M4 7V4h16v3 M9 20h6 M12 4v16'],
+      ['image', 'Image', 'Image — 9', 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M9 9m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21'],
+      ['eraser', 'Eraser', 'Eraser — E', 'M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21 M5.082 11.09l8.828 8.828']];
+    const tools = TL.map((t) => ({ label: t[1], title: t[2], icon: t[3], bg: s.tool === t[0] ? 'rgba(167,139,250,.22)' : 'transparent', color: s.tool === t[0] ? '#ddd6fe' : '#d4d4d4', pick: () => set({ tool: t[0], pop: null }) }));
+    const AI = [
+      ['Generate Idea', ic.bulb, ['Pay by phone number', 'Split one invoice into installments', 'Thank-you note after payment']],
+      ['Expand Idea', 'M15 3h6v6 M9 21H3v-6 M21 3l-7 7 M3 21l7-7', ['Remind before the due date', 'Show why a reminder was sent', 'Let merchants pause reminders']],
+      ['Follow-up Questions', ic.msg, ['Who sets the late fee?', 'What if a payout fails twice?', 'Can a customer dispute a line?']],
+      ['Convert to Tasks', 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11', ['Task: agree late-fee owner', 'Task: payout retry limit', 'Task: dispute flow copy']],
+      ['Summarize Selection', 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M16 13H8 M16 17H8', ['4 open questions, 3 owners', 'Trust in auto-reminders is the risk', 'PDF size needs a limit']],
+      ['Find Relationships', ic.link, ['Late fees ↔ finance override', 'PDF size ↔ low-data phones', 'Reminders ↔ merchant trust']],
+      ['Suggest Connections', 'M5 12h14 M12 5l7 7-7 7', ['Link Tax rules → Decisions', 'Link Overdue totals → Questions', 'Link Goals → Invoice Screen']],
+      ['Research Summary', ic.search, ['12 merchant interviews', 'Chasing payment is the top pain', 'Mobile money is preferred']]
+    ];
+    const draft = s.draft ? { title: s.draft[0], a: s.draft[2][0], b: s.draft[2][1], c: s.draft[2][2] } : { title: '', a: '', b: '', c: '' };
+    const zoomTo = (z) => () => set({ zoom: z, pop: null });
+    const LT = [['Brainstorm', 'Ideas on stickies', ic.bulb], ['Mind Map', 'Branches around a topic', 'M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M3 5l6 5 M21 5l-6 5 M3 19l6-5 M21 19l-6-5'], ['Workshop Agenda', 'Steps with timeboxes', 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M16 2v4 M8 2v4 M3 10h18'],
+      ['Retrospective', 'Wins, fixes and actions', ic.msg], ['Kanban Board', 'To Do, Doing and Done', 'M3 3h5v18H3z M10 3h5v12h-5z M17 3h4v8h-4z'], ['User Journey Map', 'Stages and pain points', 'M6 19m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15 M18 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
+      ['Flowchart', 'Steps and decisions', ic.flow], ['Product Roadmap', 'Now, next and later', 'M3 6h12 M7 12h14 M3 18h10'], ['Blank Board', 'An empty frame', ic.plus]];
+    const libTemplates = LT.map((l) => ({ name: l[0], sub: l[1], icon: l[2], add: () => set({ brain: true, sel: 'brain', note: null, view: 'board', pan: 1, toast: toastFor({ title: 'Template added', sub: l[0], kind: 'template' }) }) }));
+    const PT = [['frames', 'Frames'], ['library', 'Library'], ['history', 'History']];
+    const ptabs = PT.map((p) => ({ name: p[1], bg: s.ptab === p[0] ? '#262626' : 'transparent', color: s.ptab === p[0] ? '#fafafa' : '#a1a1a1', pick: () => set({ ptab: p[0] }) }));
+    const VW = [['board', 'Board'], ['outline', 'Outline'], ['comments', 'Comments'], ['activity', 'Activity']];
+    const views = VW.map((v) => ({ name: v[1], bg: s.view === v[0] ? '#262626' : 'transparent', color: s.view === v[0] ? '#fafafa' : '#a1a1a1', pick: () => set({ view: v[0], pop: null }) }));
+    const OUT = { goals: 'Merchants chase invoices by hand · Goal: 30% less time to create an invoice · Adoption: 60% of merchants by 30 days after GA',
+      flow: 'Start invoice → Add items → Tax set? Yes → Preview → Send · No → Tax rules → Preview · Merchants miss silent late fees',
+      screen: "Today's invoices list · Show paid and unpaid at a glance · Paid invoices fold to the end · Overdue totals are easy to miss",
+      questions: 'Finance override wins? (Kofi) · Undo a reminder in one tap? (Yuki) · Will merchants trust auto-reminders? (Eli) · PDF fits low-data phones? (Ama)',
+      decisions: 'Line items reorder by drag (Yuki, Fri) · Beta: 150 merchants from Mon 4 Jan · Mobile money payouts ship in v1 (Ama)',
+      brain: 'How might we get paid faster? · Quick win · Bold bet · Wild idea · Borrow from another team · Fix one pain' };
+    const outline = FR.map((f) => ({ name: f[1], count: f[3], text: OUT[f[0]], open: () => set({ view: 'board', sel: f[0] }) }));
+    const comments = [['Kofi Boateng', 'KB', '#2563eb', 'Open Questions', '2 h ago', 'Finance wants the final say on late fees. Can we agree this before Friday?'],
+      ['Yuki Tanaka', 'YT', '#7c3aed', 'Invoice Screen', '4 h ago', 'Moved paid invoices to the end. Does the overdue total still read first?'],
+      ['Eli Brooks', 'EB', '#0d9488', 'User Flow', 'Yesterday', 'Three of twelve merchants turned off reminders they did not understand.']].map((c) => ({ who: c[0], ini: c[1], color: c[2], frame: c[3], when: c[4], text: c[5] }));
+    const activity = [['Yuki Tanaka', 'YT', '#7c3aed', 'moved 3 stickies on Invoice Screen', '2 min'], ['Kofi Boateng', 'KB', '#2563eb', 'commented on Open Questions', '2 h'], ['Jordan Hale', 'JH', '#9333ea', 'saved version Beta Review Ready', '11:40'],
+      ['Yuki Tanaka', 'YT', '#7c3aed', 'saved version Before Beta Review', '11:20'], ['Ama Mensah', 'AM', '#db2777', 'added Decisions: payouts ship in v1', 'Mon'], ['Kofi Boateng', 'KB', '#2563eb', 'saved version Flow Agreed', 'Mon']].map((a) => ({ who: a[0], ini: a[1], color: a[2], text: a[3], when: a[4] }));
+    const presence = [['Yuki Tanaka', 'YT', '#7c3aed', 'Active · Invoice Screen', '#22c55e', 1], ['Kofi Boateng', 'KB', '#2563eb', 'Active · Goals', '#22c55e', 1], ['Ama Mensah', 'AM', '#db2777', 'Idle · User Flow', '#eab308', 1], ['Eli Brooks', 'EB', '#0d9488', 'Away', '#737373', 0.6]].map((p) => ({ name: p[0], ini: p[1], color: p[2], state: p[3], dot: p[4], op: p[5] }));
+    const keys = [['Selection', ['V']], ['Hand', ['H']], ['Zoom in', ['Ctrl', '+']], ['Zoom out', ['Ctrl', '-']], ['Zoom to fit', ['Shift', '1']], ['Previous frame', ['[']], ['Next frame', [']']], ['Undo', ['Ctrl', 'Z']], ['All shortcuts', ['?']]].map((k) => ({ name: k[0], keys: k[1] }));
+    const SRC = [['Launch Map', 'Canvas', ic.shapes, '#fafafa'], ['Smart Invoices Product Brief', 'Documents', ic.doc, '#fafafa'], ['Smart Invoices Launch Plan', 'Documents', ic.doc, '#fafafa'], ['Q4 Launch Board', 'Projects', ic.folder, '#737373']].map((r) => ({ name: r[0], where: r[1], icon: r[2], color: r[3] }));
+    const ANS = {
+      summary: ['Summarize the Launch Map', 'The Launch Map lays out Smart Invoices, the Trodas Pay feature that lets a merchant create, send and track invoices, with automatic reminders and mobile money payouts.',
+        [['Goals:', 'cut invoice creation time by 30%, and have 60% of active merchants on Smart Invoices within 30 days of GA.'], ['Dates:', 'the beta opens to 150 merchants on Mon 4 Jan, and general availability follows on Tue 19 Jan.'], ['Decided:', 'line items reorder by drag, and mobile money payouts ship in v1.'], ['Still open:', 'invoice PDF size on low-data phones, merchant trust in auto-reminders, and finance overrides on late fees.']],
+        'The beta is 20 days away, so the open risks are the part of the map to read closely.'],
+      blocked: ['Which tasks are blocked?', 'One task is blocked, and two more are at risk of slipping past the beta.',
+        [['Blocked:', 'Agree late-fee rules with finance (Kofi), waiting on finance since Friday.'], ['At risk:', 'Test mobile money payouts on 2G networks (Ama), due Thu 17 Dec.'], ['At risk:', 'Plan a beta diary study with 20 merchants (Eli), due Fri 18 Dec.']],
+        'Nudging finance on late fees unblocks the Invoice Builder project.'],
+      decided: ['What have we decided so far?', 'Three decisions are dated on the Decisions frame.',
+        [['Fri:', 'line items reorder by drag (Yuki).'], ['Mon:', 'mobile money payouts ship in v1 (Ama).'], ['Beta:', '150 merchants from Mon 4 Jan.']],
+        'Each decision links back to the notes behind it in the Product Brief.']
+    };
+    const chat = s.chat.map((k, n) => { const a = ANS[k] || ANS.summary; return { day: n === 0 ? 'Today' : '', q: k === 'custom' ? 'Your question' : a[0], lead: a[1], points: a[2].map((p, i) => ({ n: i + 1, k: p[0], v: p[1] })), tail: a[3], read: 4, used: 3, sources: SRC, showReading: s.reading, open: s.readOpen, togRead: () => set({ readOpen: !s.readOpen }) }; });
+    const suggest = [['blocked', 'Which tasks are blocked?'], ['decided', 'What have we decided so far?']].filter((x) => !s.chat.includes(x[0])).map((x) => ({ text: x[1], ask: () => set({ chat: [...s.chat, x[0]] }) }));
+    const scales = [1, 2, 3].map((n) => ({ name: n + 'x', bg: s.scale === n ? '#262626' : 'transparent', pick: () => set({ scale: n }) }));
+    const knob = (on) => (on ? '16px' : '2px');
+    const tgBg = (on) => (on ? '#22c55e' : '#404040');
+    const exportToggles = [['bg', 'Background', 'Off keeps it transparent.'], ['dark', 'Dark', 'Inverts the drawing for dark slides.'], ['editable', 'Editable', 'Opens back as a board.']].map((e) => ({ name: e[1], sub: e[2], bg: tgBg(s[e[0]]), knob: knob(s[e[0]]), flip: () => set({ [e[0]]: !s[e[0]] }) }));
+    const stop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+    const okIcon = 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 12l2 2 4-4';
+    const infoIcon = 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 16v-4 M12 8h.01';
+    const toastFor = (t) => { clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 7000); return { icon: okIcon, color: '#22c55e', undo: true, ...t }; };
+    const anySel = !!(s.sel || s.note);
+    const selName = s.note ? 'Note' : (s.sel && s.sel.indexOf('added:') === 0 ? ({ connections: 'Suggested connections', research: 'Research summary', followups: 'Follow-up questions' })[s.sel.slice(6)] : (ids.includes(s.sel) ? FR[idx][1] : ''));
+    // AI actions
+    const AIR = {
+      'Generate Idea': ['3 ideas drafted', 'draft'], 'Expand Idea': ['Idea expanded into 3 notes', 'draft'], 'Follow-up Questions': ['3 follow-up questions added', 'followups'],
+      'Convert to Tasks': ['3 tasks drafted', 'draft'], 'Summarize Selection': ['Summary drafted', 'draft'], 'Find Relationships': ['', 'none'],
+      'Suggest Connections': ['3 connections suggested', 'connections'], 'Research Summary': ['Research summary added', 'research']
+    };
+    const always = ['Suggest Connections', 'Research Summary'];
+    const aiActions = AI.map((a) => {
+      const r = AIR[a[0]]; const off = !anySel && !always.includes(a[0]);
+      return { name: a[0], icon: a[1], off, hint: off ? 'Select something on the board first' : '', run: () => {
+        if (off) return;
+        if (r[1] === 'none') return set({ pop: null, toast: toastFor({ title: 'No new relationships', sub: 'Nothing here relates closely enough to link.', undo: false, icon: infoIcon, color: '#a1a1a1' }) });
+        if (r[1] === 'draft') return set({ draft: a, pop: null, view: 'board', zoom: 2, toast: toastFor({ title: r[0], sub: 'Drafted by Trodas assistant', kind: 'draft' }) });
+        set({ added: { ...s.added, [r[1]]: true }, sel: 'added:' + r[1], note: null, pop: null, view: 'board', zoom: 2, pan: r[1] === 'connections' ? 0 : 1, toast: toastFor({ title: r[0], sub: 'Drafted by Trodas assistant', kind: 'added', key: r[1] }) });
+      } };
+    });
+    const addedRing = {}, addedGlow = {}, pickAdded = {};
+    ['connections', 'research', 'followups'].forEach((k) => { const on = s.sel === 'added:' + k; addedRing[k] = on ? '0 0 0 2px #a78bfa, 0 0 0 6px rgba(167,139,250,.25)' : 'none'; addedGlow[k] = on ? 'drop-shadow(0 0 4px rgba(167,139,250,.9))' : 'none'; pickAdded[k] = (e) => { stop(e); set({ sel: 'added:' + k, note: null, ctx: null }); }; });
+    // notes + style panel
+    const NB = { q1: ['#3a2e05', '#a16207', '#fef3c7'], q2: ['#3a2e05', '#a16207', '#fef3c7'], q3: ['#172554', '#1d4ed8', '#dbeafe'], q4: ['#2e1065', '#6d28d9', '#ede9fe'], g1: ['#3a2e05', '#a16207', '#fef3c7'], g2: ['#172554', '#1d4ed8', '#dbeafe'], g3: ['#172554', '#1d4ed8', '#dbeafe'], f1: ['#450a0a', '#b91c1c', '#fee2e2'], i1: ['#3a2e05', '#a16207', '#fef3c7'], i2: ['#172554', '#1d4ed8', '#dbeafe'], i3: ['#450a0a', '#b91c1c', '#fee2e2'], d1: ['#052e16', '#15803d', '#dcfce7'], d2: ['#052e16', '#15803d', '#dcfce7'], d3: ['#052e16', '#15803d', '#dcfce7'] };
+    const NF = { g: 'goals', f: 'flow', i: 'screen', q: 'questions', d: 'decisions' };
+    const DEF = { fillStyle: 'solid', width: 'thin', dash: 'solid', slop: 'artist', edges: 'round', font: 'hand', size: 'm', align: 'center', valign: 'middle', opacity: 100 };
+    const st = (id) => ({ ...DEF, fill: NB[id][0], stroke: NB[id][1], ...(s.notes[id] || {}) });
+    const pat = (c, kind) => kind === 'hachure' ? 'repeating-linear-gradient(-45deg, ' + c + ' 0 3px, transparent 3px 8px)' : (kind === 'cross' ? 'repeating-linear-gradient(-45deg, ' + c + ' 0 2px, transparent 2px 8px), repeating-linear-gradient(45deg, ' + c + ' 0 2px, transparent 2px 8px)' : c);
+    const FF = { hand: 'Kalam, cursive', normal: 'Inter, sans-serif', code: "'JetBrains Mono', monospace" };
+    const nt = {}, pickNote = {};
+    Object.keys(NB).forEach((id) => {
+      const x = st(id);
+      nt[id] = { bg: x.fill === 'transparent' ? 'transparent' : pat(x.fill, x.fillStyle), line: x.stroke, ink: NB[id][2], dash: x.dash, bw: { thin: '1px', bold: '2px', extra: '3px' }[x.width], op: x.opacity / 100,
+        fs: { s: '11px', m: '13px', l: '16px', xl: '19px' }[x.size], ff: FF[x.font], ta: x.align, ja: { left: 'flex-start', center: 'center', right: 'flex-end' }[x.align], va: { top: 'flex-start', middle: 'center', bottom: 'flex-end' }[x.valign],
+        rad: x.edges === 'round' ? '8px' : '2px', ring: s.note === id ? '0 0 0 2px #a78bfa, 0 0 0 6px rgba(167,139,250,.25)' : 'none' };
+      pickNote[id] = (e) => { stop(e); set({ note: id, sel: NF[id[0]], ctx: null, pop: null }); };
+    });
+    const cur = s.note ? st(s.note) : DEF;
+    const setNote = (o) => set({ notes: { ...s.notes, [s.note]: { ...(s.notes[s.note] || {}), ...o } } });
+    const ringFor = (on) => on ? '0 0 0 2px #171717, 0 0 0 4px #a78bfa' : 'inset 0 0 0 1px rgba(255,255,255,.12)';
+    const strokes = [['Stone', '#e5e5e5'], ['Red', '#f87171'], ['Green', '#22c55e'], ['Blue', '#3b82f6'], ['Amber', '#eab308']].map((c) => ({ name: c[0] + ' stroke', hex: c[1], on: cur.stroke === c[1] ? 'true' : 'false', ring: ringFor(cur.stroke === c[1]), pick: () => setNote({ stroke: c[1] }) }));
+    const fills = [['Transparent', 'transparent'], ['Red', '#450a0a'], ['Green', '#052e16'], ['Blue', '#172554'], ['Amber', '#3a2e05']].map((c) => ({ name: c[0] + ' background', hex: c[1] === 'transparent' ? 'repeating-conic-gradient(#404040 0 25%, #171717 0 50%) 0 0 / 8px 8px' : c[1], on: cur.fill === c[1] ? 'true' : 'false', ring: ringFor(cur.fill === c[1]), pick: () => setNote({ fill: c[1] }) }));
+    const AL = { left: 'M21 6H3 M15 12H3 M17 18H3', center: 'M21 6H3 M17 12H7 M19 18H5', right: 'M21 6H3 M21 12H9 M21 18H7', top: 'M3 3h18 M8 7v10 M16 7v6', middle: 'M3 12h18 M8 5v14 M16 8v8', bottom: 'M3 21h18 M8 7v10 M16 11v6' };
+    const ROWS = [
+      ['Fill', 'fillStyle', [['hachure', 'Hachure'], ['cross', 'Cross'], ['solid', 'Solid']]],
+      ['Stroke width', 'width', [['thin', 'Thin'], ['bold', 'Bold'], ['extra', 'Extra']]],
+      ['Stroke style', 'dash', [['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted']]],
+      ['Sloppiness', 'slop', [['architect', 'Architect'], ['artist', 'Artist'], ['cartoonist', 'Cartoon']]],
+      ['Edges', 'edges', [['sharp', 'Sharp'], ['round', 'Round']]],
+      ['Font family', 'font', [['hand', 'Hand'], ['normal', 'Normal'], ['code', 'Code']]],
+      ['Font size', 'size', [['s', 'S'], ['m', 'M'], ['l', 'L'], ['xl', 'XL']]],
+      ['Text align', 'align', [['left', ''], ['center', ''], ['right', '']]],
+      ['Vertical align', 'valign', [['top', ''], ['middle', ''], ['bottom', '']]]
+    ];
+    const styleRows = ROWS.map((r) => ({ name: r[0], opts: r[2].map((o) => ({ label: o[1], title: r[0] + ': ' + (o[1] || o[0]), icon: o[1] ? '' : AL[o[0]], ff: r[1] === 'font' ? FF[o[0]] : 'Inter, sans-serif', on: cur[r[1]] === o[0] ? 'true' : 'false', bg: cur[r[1]] === o[0] ? 'rgba(167,139,250,.24)' : '#262626', fg: cur[r[1]] === o[0] ? '#ede9fe' : '#d4d4d4', pick: () => setNote({ [r[1]]: o[0] }) })) }));
+    const alignBtns = [['Align left', 'M4 2v20 M8 6h12v4H8z M8 14h8v4H8z'], ['Center horizontally', 'M12 2v20 M6 6h12v4H6z M8 14h8v4H8z'], ['Align right', 'M20 2v20 M4 6h12v4H4z M8 14h8v4H8z'], ['Align top', 'M2 4h20 M6 8h4v12H6z M14 8h4v8h-4z'], ['Center vertically', 'M2 12h20 M6 6h4v12H6z M14 8h4v8h-4z'], ['Align bottom', 'M2 20h20 M6 4h4v12H6z M14 8h4v8h-4z']].map((a) => ({ name: a[0], icon: a[1] }));
+    // context menu
+    const frameSel = ids.includes(s.sel) && !s.note;
+    const close = (t) => () => set({ ctx: null, toast: t ? toastFor(t) : s.toast });
+    const CG = [
+      [['Cut', 'Ctrl+X', !anySel], ['Copy', 'Ctrl+C', !anySel], ['Paste', 'Ctrl+V', false]],
+      [['Select all elements in frame', '', !frameSel], ['Remove all elements from frame', '', !frameSel]],
+      [['Copy to clipboard as PNG', 'Shift+Alt+C', false, { title: 'Copied as PNG', sub: anySel ? selName : 'Whole board', undo: false }], ['Copy to clipboard as SVG', '', false, { title: 'Copied as SVG', sub: anySel ? selName : 'Whole board', undo: false }]],
+      [['Copy styles', 'Ctrl+Alt+C', !s.note], ['Paste styles', 'Ctrl+Alt+V', !s.note]],
+      [['Add to library', '', !anySel, 'lib']],
+      [['Send backward', 'Ctrl+[', !anySel], ['Bring forward', 'Ctrl+]', !anySel], ['Send to back', 'Ctrl+Shift+[', !anySel], ['Bring to front', 'Ctrl+Shift+]', !anySel]],
+      [['Flip horizontal', 'Shift+H', !anySel], ['Flip vertical', 'Shift+V', !anySel]],
+      [['Add link', 'Ctrl+K', !anySel], ['Copy link to object', '', !anySel, { title: 'Link copied', sub: 'mesh.trodas.app/board/launch-map#' + (selName || 'board').toLowerCase().replace(/ /g, '-'), undo: false }]],
+      [['Duplicate', 'Ctrl+D', !anySel, { title: 'Duplicated', sub: selName }], ['Lock all', '', false, { title: 'Board locked', sub: 'Every element is locked in place.' }]],
+      [['Delete', 'Delete', !anySel, 'del']]
+    ];
+    const ctxGroups = CG.map((g, gi) => ({ sep: gi ? '1px solid rgba(255,255,255,.08)' : '0', gap: gi ? '4px' : '0', items: g.map((it) => ({ name: it[0], kb: it[1], off: it[2], color: it[0] === 'Delete' ? '#fca5a5' : '#e5e5e5',
+      run: it[3] === 'del' ? () => set({ ctx: null, sel: null, note: null, toast: toastFor({ title: 'Deleted', sub: selName }) }) : (it[3] === 'lib' ? () => set({ ctx: null, lib: [...s.lib, selName], toast: toastFor({ title: 'Added to library', sub: selName, kind: 'lib' }) }) : close(it[3])) })) }));
+    // find
+    const STK = [];
+    FR.forEach((f) => (OUT[f[0]] || '').split(' · ').forEach((t) => STK.push([f[0], f[1], t])));
+    const q = s.findQ.trim().toLowerCase();
+    const hitsAll = q ? STK.filter((x) => x[2].toLowerCase().includes(q) || x[1].toLowerCase().includes(q)) : [];
+    const hitFrames = {}; hitsAll.forEach((x) => { hitFrames[x[0]] = true; });
+    const fo = {}; ['goals', 'flow', 'screen', 'questions', 'decisions', 'brain'].forEach((id) => { fo[id] = s.pop === 'find' && hitFrames[id] ? '2px dashed #eab308' : 'none'; });
+    const findHits = hitsAll.map((x) => ({ text: x[2], frame: x[1], bg: s.sel === x[0] ? '#262626' : 'transparent', go: () => set({ sel: x[0], note: null, view: 'board' }) }));
+    // shortcuts
+    const KG = [
+      ['Tools', [['Hand', ['H']], ['Selection', ['V']], ['Rectangle', ['R']], ['Diamond', ['D']], ['Ellipse', ['O']], ['Arrow', ['A']], ['Line', ['L']], ['Draw', ['P']], ['Text', ['T']], ['Image', ['9']], ['Eraser', ['E']], ['Frame', ['F']], ['Laser pointer', ['K']], ['Keep tool active', ['Q']]]],
+      ['Editing', [['Undo', ['Ctrl', 'Z']], ['Redo', ['Ctrl', 'Shift', 'Z']], ['Cut', ['Ctrl', 'X']], ['Copy', ['Ctrl', 'C']], ['Paste', ['Ctrl', 'V']], ['Paste as plain text', ['Ctrl', 'Shift', 'V']], ['Select all', ['Ctrl', 'A']], ['Duplicate', ['Ctrl', 'D']], ['Delete', ['Del']], ['Group', ['Ctrl', 'G']], ['Ungroup', ['Ctrl', 'Shift', 'G']], ['Send backward', ['Ctrl', '[']], ['Bring forward', ['Ctrl', ']']], ['Send to back', ['Ctrl', 'Shift', '[']], ['Bring to front', ['Ctrl', 'Shift', ']']], ['Align left', ['Ctrl', 'Shift', '←']], ['Align right', ['Ctrl', 'Shift', '→']], ['Align top', ['Ctrl', 'Shift', '↑']], ['Align bottom', ['Ctrl', 'Shift', '↓']], ['Flip horizontal', ['Shift', 'H']], ['Flip vertical', ['Shift', 'V']], ['Add link', ['Ctrl', 'K']], ['Copy styles', ['Ctrl', 'Alt', 'C']], ['Paste styles', ['Ctrl', 'Alt', 'V']], ['Lock or unlock', ['Ctrl', 'Shift', 'L']], ['Nudge 1 px', ['←', '→']], ['Nudge 10 px', ['Shift', '←']], ['Edit text', ['Enter']], ['Finish editing', ['Esc']], ['Larger text', ['Ctrl', 'Shift', '>']], ['Smaller text', ['Ctrl', 'Shift', '<']], ['Copy as PNG', ['Shift', 'Alt', 'C']], ['Find on Canvas', ['Ctrl', 'F']], ['Save to file', ['Ctrl', 'S']], ['Open file', ['Ctrl', 'O']], ['Export image', ['Ctrl', 'Shift', 'E']]]],
+      ['View', [['Zoom in', ['Ctrl', '+']], ['Zoom out', ['Ctrl', '−']], ['Reset zoom', ['Ctrl', '0']], ['Zoom to fit', ['Shift', '1']], ['Zoom to selection', ['Shift', '2']], ['Previous frame', ['[']], ['Next frame', [']']], ['Pan', ['Space', 'Drag']], ['Scroll sideways', ['Shift', 'Wheel']], ['Toggle grid', ['Ctrl', "'"]], ['Snap to objects', ['Alt', 'S']], ['View only', ['Alt', 'R']], ['Zen mode', ['Alt', 'Z']], ['Board panel', ['Ctrl', '\\']], ['Ask AI', ['Ctrl', 'J']], ['Stats for nerds', ['Alt', '/']], ['Command palette', ['Ctrl', '/']], ['Keyboard shortcuts', ['?']], ['Close menus', ['Esc']], ['Switch to Outline', ['Alt', '2']]]]
+    ];
+    const kq = s.keyQ.trim().toLowerCase();
+    const keyTotal = KG.reduce((a, g) => a + g[1].length, 0);
+    const keyGroups = KG.map((g) => { const items = g[1].filter((k) => !kq || k[0].toLowerCase().includes(kq) || k[1].join(' ').toLowerCase().includes(kq)).map((k) => ({ name: k[0], keys: k[1] })); return { name: g[0], n: items.length, items }; }).filter((g) => g.items.length);
+    const keyShown = keyGroups.reduce((a, g) => a + g.n, 0);
+    // export preview
+    const BOX = { goals: [0, 0, 200, 250], flow: [240, 0, 640, 270], screen: [0, 320, 350, 250], questions: [390, 320, 300, 190], decisions: [730, 320, 170, 230], brain: [0, 620, 560, 170] };
+    const C = { a: ['#3a2e05', '#a16207'], b: ['#172554', '#1d4ed8'], r: ['#450a0a', '#b91c1c'], v: ['#2e1065', '#6d28d9'], g: ['#052e16', '#15803d'], o: ['none', '#e5e5e5'] };
+    const NOTES = { goals: [[18, 22, 162, 54, 'a'], [18, 92, 162, 54, 'b'], [18, 162, 162, 64, 'b']], flow: [[20, 40, 96, 36, 'o'], [152, 40, 96, 36, 'o'], [420, 40, 92, 36, 'o'], [548, 40, 72, 36, 'o'], [278, 150, 94, 36, 'o'], [20, 140, 130, 52, 'r']],
+      screen: [[16, 16, 112, 216, 'o'], [146, 20, 186, 46, 'a'], [146, 78, 186, 46, 'b'], [146, 136, 186, 46, 'r']], questions: [[16, 18, 128, 66, 'a'], [156, 18, 128, 66, 'a'], [16, 100, 128, 66, 'b'], [156, 100, 128, 66, 'v']],
+      decisions: [[14, 18, 142, 58, 'g'], [14, 86, 142, 58, 'g'], [14, 154, 142, 58, 'g']], brain: [[20, 22, 160, 54, 'v'], [200, 22, 160, 54, 'a'], [380, 22, 160, 54, 'a'], [20, 94, 160, 54, 'a'], [200, 94, 160, 54, 'a'], [380, 94, 160, 54, 'a']] };
+    const selFrame = ids.includes(s.sel) ? s.sel : null;
+    const areaFrame = s.area === 'whole' ? null : (s.area === 'sel' ? selFrame : s.area);
+    const shown = areaFrame ? [areaFrame] : ids;
+    const pvFrames = shown.map((id) => { const b = BOX[id]; return { x: b[0], y: b[1], w: b[2], h: b[3], ty: b[1] - 10, name: (FR.find((f) => f[0] === id) || [0, ''])[1], notes: (NOTES[id] || []).map((n) => ({ x: b[0] + n[0], y: b[1] + n[1], w: n[2], h: n[3], fill: C[n[4]][0], line: C[n[4]][1] })) }; });
+    const bx = areaFrame ? BOX[areaFrame] : [0, 0, 900, s.brain ? 790 : 570];
+    const pvBox = (bx[0] - 12) + ' ' + (bx[1] - 40) + ' ' + (bx[2] + 24) + ' ' + (bx[3] + 52);
+    const pvSize = Math.round((bx[2] + 24) * s.scale) + ' × ' + Math.round((bx[3] + 52) * s.scale) + ' px';
+    const areaList = [['whole', 'Whole Board', false], ['sel', 'Selection', !selFrame]].concat(FR.map((f) => [f[0], f[1], false]));
+    const areas = areaList.map((a) => ({ name: a[1], on: s.area === a[0] ? 'true' : 'false', off: a[2], op: a[2] ? 0.4 : 1, bg: s.area === a[0] ? '#262626' : 'transparent', pick: () => { if (!a[2]) set({ area: a[0] }); } }));
+    // library
+    const PL = [['Idea', '1 shape', '#3a2e05', '#a16207'], ['Note', '1 shape', '#172554', '#1d4ed8'], ['Finding', '1 shape', '#052e16', '#15803d'], ['Question', '1 shape', '#2e1065', '#6d28d9'], ['Task', '1 shape', '#262626', '#a3a3a3'], ['Decision', '2 shapes', '#052e16', '#22c55e'], ['Phone Screen', '2 shapes', '#0a0a0a', '#e5e5e5']].concat(s.lib.map((n) => [n, n === 'Note' ? '1 shape' : 'From the board', '#262626', '#a78bfa']));
+    const personal = PL.filter((p) => !s.libGone.includes(p[0])).map((p) => ({ name: p[0], shapes: p[1], fill: p[2], line: p[3],
+      insert: () => set({ toast: toastFor({ title: 'Inserted from library', sub: p[0] + ' · placed at the center of the board' }) }),
+      remove: () => set({ libGone: [...s.libGone, p[0]], toast: toastFor({ title: 'Removed from library', sub: p[0], kind: 'libgone', name: p[0] }) }) }));
+    // versions
+    const V = [['Working Copy', 'Jordan', 'Just now', '#9333ea', ic.pencil], ['Beta Review Ready', 'Jordan', 'Today 11:40', '#9333ea', ic.save], ['Before Beta Review', 'Yuki', 'Today 11:20', '#7c3aed', ic.save], ['Flow Agreed', 'Kofi', 'Mon 16:40', '#2563eb', ic.save], ['Kickoff Draft', 'Ama', 'Fri 09:30', '#db2777', ic.plus]];
+    s.saved.forEach((n) => V.splice(1, 0, [n, 'Jordan', 'Just now', '#9333ea', ic.save]));
+    const current = s.restored || 'Working Copy';
+    const versions = V.map((v) => ({ name: v[0], who: v[1], when: v[2], color: v[3], icon: v[4], current: v[0] === current, canRestore: v[0] !== current && v[0] !== 'Working Copy',
+      restore: () => set({ restored: v[0], toast: toastFor({ title: 'Restored ' + v[0], sub: 'Your working copy was saved first.', kind: 'restore' }) }) }));
+    // presence, profile, share
+    const FRN = { screen: 'Invoice Screen', goals: 'Goals', flow: 'User Flow' };
+    const presenceHere = [['Yuki Tanaka', 'YT', '#7c3aed', 'Active', '#22c55e', 'screen'], ['Kofi Boateng', 'KB', '#2563eb', 'Active', '#22c55e', 'goals'], ['Ama Mensah', 'AM', '#db2777', 'Idle', '#eab308', 'flow']].map((p) => ({ name: p[0], first: p[0].split(' ')[0], ini: p[1], color: p[2], state: p[3] + ' · ' + FRN[p[5]], dot: p[4], go: () => set({ sel: p[5], note: null, view: 'board', pop: null, zoom: 3 }) }));
+    const PI = [['Profile', 'profile', 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M12 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0', '⇧⌘P'], ['Workspace', 'workspace', 'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z M10 6h4 M10 10h4 M10 14h4', ''], ['Team', 'team', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75', ''], ['Billing', 'billing', 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M2 10h20', ''], ['Preferences', 'preferences', 'M20 7h-9 M14 17H5 M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', '']];
+    const profileItems = PI.map((p) => ({ name: p[0], icon: p[2], kb: p[3], open: () => set({ pop: null, settings: p[1] }) }));
+    const TH = [['System', 'system', 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M8 21h8 M12 17v4'], ['Light', 'light', 'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41'], ['Dark', 'dark', 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z']];
+    const themes = TH.map((x) => ({ name: x[0], icon: x[2], on: s.theme === x[1] ? 'true' : 'false', bg: s.theme === x[1] ? '#262626' : 'transparent', fg: s.theme === x[1] ? '#fafafa' : '#a1a1a1', pick: () => set({ theme: x[1] }) }));
+    const accessOpts = [['edit', 'Can edit'], ['view', 'View only']].map((a) => ({ name: a[1], on: s.access === a[0] ? 'true' : 'false', check: s.access === a[0] ? 1 : 0, pick: () => set({ access: a[0], accessOpen: false }) }));
+    return {
+      ic, pop, tog, fx, fo, pickF, frames, nt, pickNote, strokes, fills, styleRows, alignBtns, ctxGroups, findHits, keyGroups, pvFrames, presenceHere, profileItems, themes, accessOpts, added: { connections: !!s.added.connections, research: !!s.added.research, followups: !!s.added.followups }, addedRing, addedGlow, pickAdded, tools, aiActions, draft, libTemplates, personal, versions, ptabs, views, outline, comments, activity, presence, keys, chat, suggest, areas, scales, exportToggles,
+      saved: s.lock ? 'View only' : 'Saved',
+      isBoard: s.view === 'board', isOutline: s.view === 'outline', isComments: s.view === 'comments', isActivity: s.view === 'activity',
+      gridImg: s.grid ? 'linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px)' : 'none',
+      zoomScale: ZS[s.zoom], zoomLabel: Math.round(ZS[s.zoom] * 100) + '%',
+      zoomIn: () => set({ zoom: Math.min(ZS.length - 1, s.zoom + 1), pop: null }), zoomOut: () => set({ zoom: Math.max(0, s.zoom - 1), pop: null }),
+      zoomFit: zoomTo(2), zoom50: zoomTo(0), zoom100: zoomTo(3), zoom200: zoomTo(7),
+      togGrid: () => set({ grid: !s.grid }), gridBg: s.grid ? '#262626' : 'transparent', togSnap: () => set({ snap: !s.snap }), snapBg: s.snap ? '#262626' : 'transparent', togLock: () => set({ lock: !s.lock }), lockBg: s.lock ? 'rgba(167,139,250,.22)' : 'transparent',
+      hasFrameSel: ids.includes(s.sel) && !s.note && s.view === 'board', hasNoteSel: !!s.note && s.view === 'board', clearSel: () => set({ sel: null, note: null, toast: anySel ? toastFor({ title: 'Deleted', sub: selName }) : s.toast }), dupSel: () => set({ toast: toastFor({ title: 'Duplicated', sub: selName + ' · placed 20 px down and right' }) }),
+      noteOpacity: cur.opacity, onNoteOpacity: (e) => setNote({ opacity: Number(e.target.value) }),
+      boardX: s.pan ? '160px' : '200px', boardY: s.pan ? '40px' : '100px', aiScope: anySel ? selName : 'Whole board',
+      boardClick: () => set({ sel: null, note: null, ctx: null, pop: s.pop === 'find' ? 'find' : null }),
+      onCtx: (e) => { e.preventDefault(); const el = e.currentTarget; const r = el.getBoundingClientRect(); const k = el.clientWidth / (r.width || 1); const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k; const ch = el.clientHeight; set({ pop: null, ctx: { x: Math.max(8, Math.min(x, el.clientWidth - 268)), up: y > ch / 2, y: Math.max(8, y), b: Math.max(8, ch - y) } }); },
+      hasCtx: !!s.ctx && s.view === 'board', ctxX: s.ctx ? s.ctx.x + 'px' : '0', ctxY: s.ctx && !s.ctx.up ? s.ctx.y + 'px' : 'auto', ctxB: s.ctx && s.ctx.up ? s.ctx.b + 'px' : 'auto',
+      openFind: () => set({ pop: 'find', ctx: null }), closeFind: () => set({ pop: null, findQ: '' }), findQ: s.findQ, onFind: (e) => set({ findQ: e.target.value }), findCount: q ? hitsAll.length + ' found' : '', findEmpty: findHits.length === 0, findEmptyText: q ? 'Nothing on the board matches “' + s.findQ.trim() + '”.' : 'Search notes, labels and frame names.',
+      openKeys: () => set({ pop: 'keys', keyQ: '', ctx: null }), keyQ: s.keyQ, onKeyQ: (e) => set({ keyQ: e.target.value }), keyCount: kq ? keyShown + ' of ' + keyTotal + ' shortcuts' : keyTotal + ' shortcuts', keyTotal, keysEmpty: keyShown === 0,
+      pvBox, pvSize, pvBg: s.bg ? (s.dark ? '#121212' : '#ffffff') : '#1a1a1a', pvChecker: s.bg ? 'none' : 'linear-gradient(45deg, #262626 25%, transparent 25%, transparent 75%, #262626 75%), linear-gradient(45deg, #262626 25%, transparent 25%, transparent 75%, #262626 75%)', pvFilter: s.dark || !s.bg ? 'none' : 'invert(1) hue-rotate(180deg)', pvLine: '#a3a3a3', previewLabel: 'Preview of ' + (areaFrame ? (FR.find((x) => x[0] === areaFrame) || [0, 'the selection'])[1] : 'the whole board') + ', ' + s.fmt.toUpperCase() + ' at ' + s.scale + 'x',
+      personalCount: personal.length, noSel: !anySel, addLibOp: anySel ? 1 : 0.4, addLibCursor: anySel ? 'pointer' : 'default', addLibHint: anySel ? 'Add ' + selName + ' to your library' : 'Select something on the board first', addToLib: () => { if (anySel) set({ lib: [...s.lib, selName], toast: toastFor({ title: 'Added to library', sub: selName, kind: 'lib' }) }); },
+      saving: s.saving, notSaving: !s.saving, verName: s.verName, onVerName: (e) => set({ verName: e.target.value }), startSave: () => set({ saving: true, verName: '' }), cancelSave: () => set({ saving: false }),
+      helpAria: pop.help ? 'true' : 'false', helpBg: pop.help ? '#262626' : 'transparent', profileAria: pop.profile ? 'true' : 'false', profileRing: pop.profile ? '0 0 0 2px #0a0a0a, 0 0 0 3px #a1a1a1' : 'none',
+      settingsOpen: !!s.settings, settingsSec: s.settings || 'profile', closeSettings: (r) => set({ settings: null, toast: r === 'saved' ? toastFor({ title: 'Settings saved', sub: 'Changes apply right away.', undo: false }) : s.toast }),
+      copyLink: () => set({ copied: true }), copyIcon: s.copied ? 'M20 6L9 17l-5-5' : ic.copy, togAccess: () => set({ accessOpen: !s.accessOpen }), accessOpen: s.accessOpen, accessAria: s.accessOpen ? 'true' : 'false', accessLabel: s.access === 'edit' ? 'Can edit' : 'View only', previewAria: s.preview ? 'true' : 'false',
+      toastClose: () => set({ toast: null }), opacity: s.opacity, onOpacity: (e) => set({ opacity: Number(e.target.value) }),
+      navLabel: ids.includes(s.sel) ? FR[idx][1] : 'Whole Board', prevF: () => set({ sel: ids[(idx - 1 + ids.length) % ids.length] }), nextF: () => set({ sel: ids[(idx + 1) % ids.length] }),
+      wholeSub: FR.length + ' frames · ' + totalItems + ' items',
+      hasBrain: s.brain, hasDraft: !!s.draft, keepDraft: () => set({ draft: null, toast: toastFor({ title: 'Draft kept', sub: 'Shapes are now on the board', undo: false }) }), undoDraft: () => set({ draft: null, toast: null }),
+      hasToast: !!s.toast, toast: s.toast || { title: '', sub: '', undo: false, icon: okIcon, color: '#22c55e' },
+      toastUndo: () => { const t = s.toast || {}; if (t.kind === 'added') { const a = { ...s.added }; delete a[t.key]; set({ added: a, sel: null, toast: null, pan: 0 }); } else if (t.kind === 'draft') set({ draft: null, toast: null }); else if (t.kind === 'template') set({ brain: false, sel: 'flow', toast: null }); else if (t.kind === 'restore') set({ restored: null, toast: null }); else if (t.kind === 'lib') set({ lib: s.lib.slice(0, -1), toast: null }); else if (t.kind === 'libgone') set({ libGone: s.libGone.filter((n) => n !== t.name), toast: null }); else if (t.kind === 'saved') set({ saved: s.saved.slice(1), toast: null }); else set({ toast: null }); },
+      showPanel: s.panel && !s.ai, togPanel: () => set({ panel: !(s.panel && !s.ai), ai: false }), openLibrary: () => set({ panel: true, ai: false, ptab: 'library' }),
+      tabFrames: s.ptab === 'frames', tabLibrary: s.ptab === 'library', tabHistory: s.ptab === 'history', saveVersion: () => { const n = s.verName.trim() || 'After design crit'; set({ saved: [n, ...s.saved], saving: false, verName: '', toast: toastFor({ title: 'Version saved', sub: n, kind: 'saved' }) }); },
+      showAi: s.ai, togAi: () => set({ ai: !s.ai, pop: null }), aiBtnBg: s.ai ? '#262626' : '#171717',
+      closePop: () => set({ pop: null }), pickFrameTool: () => set({ tool: 'frame', pop: null }), pickLaser: () => set({ tool: 'laser', pop: null }),
+      togReading: () => set({ reading: !s.reading }), readingBg: tgBg(s.reading), readingKnob: knob(s.reading),
+      clearChat: () => set({ chat: [], pop: null }), chatEmpty: s.chat.length === 0,
+      draftQ: s.draftQ, draftCount: s.draftQ.length, onDraftQ: (e) => set({ draftQ: e.target.value }), sendQ: () => s.draftQ.trim() && set({ chat: [...s.chat, 'summary'], draftQ: '' }),
+      setEdit: () => set({ access: 'edit' }), setView: () => set({ access: 'view' }), editBg: s.access === 'edit' ? '#262626' : 'transparent', viewBg: s.access === 'view' ? '#262626' : 'transparent',
+      togPreview: () => set({ preview: !s.preview }), previewBg: tgBg(s.preview), previewKnob: knob(s.preview),
+      setPng: () => set({ fmt: 'png' }), setSvg: () => set({ fmt: 'svg' }), pngBg: s.fmt === 'png' ? '#262626' : 'transparent', svgBg: s.fmt === 'svg' ? '#262626' : 'transparent'
+    };
+  }
+}
+</script>
+</body>
+</html>

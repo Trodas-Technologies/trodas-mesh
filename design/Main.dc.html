@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trodas Mesh · Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#a1a1a1}
+.nav:hover{background:#262626;color:#fafafa}
+.btn{height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#171717;color:#fafafa;font:500 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#262626}
+.card{background:#171717;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.b{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border-radius:6px;font-size:11.5px;font-weight:500;border:1px solid;white-space:nowrap}
+.t{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;overflow:clip}
+.t th{font-weight:500;color:#a1a1a1;text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
+.t td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.t tbody tr:hover td{background:rgba(255,255,255,.02)}
+.t tbody tr:hover th{background:rgba(255,255,255,.02)}
+.wk{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:default;outline:0}
+.wk .tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 8px;border-radius:6px;background:#fafafa;color:#0a0a0a;font:500 11.5px Inter,sans-serif;z-index:10;pointer-events:none}
+.wk:hover .tip,.wk:focus .tip{display:block}
+.wk:hover i,.wk:focus i{outline:1px solid #a1a1a1;outline-offset:1px}
+.mi{width:100%;display:flex;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:6px;background:transparent;font:400 13px Inter,sans-serif;text-align:left;cursor:pointer;color:#e5e5e5}
+.mi:hover{background:#262626}
+.pn{background:#171717;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.45)}
+.sec{color:#737373;font-size:11px;font-weight:500;padding:6px 8px 2px}
+.kbd{min-width:20px;height:20px;padding:0 5px;border-radius:4px;background:#262626;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08);font:500 11px/20px Inter,sans-serif;text-align:center;color:#d4d4d4}
+.tr{cursor:pointer}
+.tr:hover{color:#fafafa}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+</style>
+</helmet>
+<div style="display: flex; min-height: 100vh; background: #0a0a0a; color: #fafafa; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; position: relative">
+  <nav aria-label="Sections" style="width: 48px; flex: none; border-right: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 4px; position: sticky; top: 0; height: 100vh; z-index: 30">
+    <a href="Main.dc.html" aria-label="Trodas Mesh home" style="width: 30px; height: 30px; border-radius: 8px; background: #fafafa; color: #0a0a0a; display: flex; align-items: center; justify-content: center; margin-bottom: 14px">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round"><path d="M5 6h14M12 6v13M5 6l7 7 7-7"></path></svg>
+    </a>
+    <a href="Main.dc.html" class="nav" aria-label="Home" style="background: #262626; color: #fafafa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.home}}"></path></svg></a>
+    <a href="Templates.dc.html" class="nav" aria-label="Templates"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.templates}}"></path></svg></a>
+    <a href="Canvas.dc.html" class="nav" aria-label="Canvas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.shapes}}"></path></svg></a>
+    <div style="width: 20px; height: 1px; background: rgba(255,255,255,.12); margin: 6px 0"></div>
+    <a href="Projects.dc.html" class="nav" aria-label="Projects"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.folder}}"></path></svg></a>
+    <a href="Documents.dc.html" class="nav" aria-label="Documents"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.doc}}"></path></svg></a>
+    <div style="flex: 1"></div>
+    <button class="nav" aria-label="Keyboard shortcuts" aria-expanded="{{helpAria}}" onClick="{{tog.help}}" style="border: 0; background: {{helpBg}}; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.help}}"></path></svg></button>
+    <button aria-label="Open profile for Jordan Hale" aria-expanded="{{profileAria}}" onClick="{{tog.profile}}" style="box-shadow: {{profileRing}}; width: 28px; height: 28px; border-radius: 8px; border: 0; background: #9333ea; font-size: 11px; font-weight: 600; cursor: pointer; margin-top: 4px">JH</button>
+    <sc-if value="{{pop.help}}" hint-placeholder-val="{{ false }}">
+      <div class="pn" role="dialog" aria-label="Home shortcuts" style="position: absolute; left: 52px; bottom: 40px; width: 270px; padding: 8px; z-index: 40; font-size: 13px">
+        <div class="sec">Home shortcuts</div>
+        <sc-for list="{{keys}}" as="k" hint-placeholder-count="5">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 8px"><span>{{k.name}}</span><kbd class="kbd">{{k.key}}</kbd></div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{pop.profile}}" hint-placeholder-val="{{ false }}">
+      <div class="pn" role="menu" aria-label="Jordan Hale" style="position: absolute; left: 52px; bottom: 8px; width: 250px; padding: 4px; z-index: 40">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 8px"><span style="width: 32px; height: 32px; border-radius: 8px; background: #9333ea; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">JH</span><span style="min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600">Jordan Hale</span><span style="display: block; font-size: 12px; color: #a1a1a1">jordan.hale@trodas.app</span></span></div>
+        <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+        <sc-for list="{{profileItems}}" as="pi" hint-placeholder-count="5">
+          <button class="mi" role="menuitem" onClick="{{pi.open}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{pi.icon}}"></path></svg>{{pi.name}}<span style="margin-left: auto; color: #737373; font-size: 11px">{{pi.kb}}</span></button>
+        </sc-for>
+        <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+        <div style="display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 8px; font-size: 13px"><span style="flex: 1">Theme</span>
+          <span role="radiogroup" aria-label="Theme" style="display: flex; padding: 2px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+            <sc-for list="{{themes}}" as="th" hint-placeholder-count="3"><button role="radio" aria-checked="{{th.on}}" aria-label="{{th.name}}" title="{{th.name}}" onClick="{{th.pick}}" style="width: 26px; height: 22px; border: 0; border-radius: 6px; background: {{th.bg}}; color: {{th.fg}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{th.icon}}"></path></svg></button></sc-for>
+          </span>
+        </div>
+        <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+        <button class="mi" role="menuitem" onClick="{{closePop}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"></path></svg>Sign Out</button>
+      </div>
+    </sc-if>
+  </nav>
+
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+    <header style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,.1); flex-wrap: wrap; position: sticky; top: 0; z-index: 25; background: #0a0a0a">
+      <h1 style="margin: 0; font-size: 14px; font-weight: 600; flex: 1">Home</h1>
+      <button class="btn" aria-pressed="{{aiAria}}" onClick="{{toggleAi}}" style="background: {{aiBtnBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.sparkles}}"></path></svg>Ask AI</button>
+      <button class="btn" aria-expanded="{{shareAria}}" onClick="{{tog.share}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.share}}"></path></svg>Share</button>
+      <button class="btn" onClick="{{exportCsv}}" style="background: #e5e5e5; color: #171717; border-color: #e5e5e5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.download}}"></path></svg>Export</button>
+      <sc-if value="{{ai}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; top: 48px; right: 0; height: calc(100vh - 48px); width: 360px; max-width: 100%; z-index: 20">
+          <dc-import name="AskAi" scope="home" embedded="yes" dismiss="{{toggleAi}}" hint-size="360px,100%"></dc-import>
+        </div>
+      </sc-if>
+      <sc-if value="{{pop.share}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="dialog" aria-label="Share Home" style="position: absolute; right: 86px; top: 44px; width: 340px; padding: 14px; z-index: 40; display: flex; flex-direction: column; gap: 12px; font-size: 13px">
+          <div><div style="font-size: 14px; font-weight: 600">Share Home</div><div style="color: #a1a1a1; margin-top: 2px">Anyone at Trodas Technologies with the link.</div></div>
+          <div style="display: flex; gap: 6px"><label style="flex: 1; min-width: 0; height: 32px; padding: 0 10px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); display: flex; align-items: center"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Link to Home</span><input readonly value="https://mesh.trodas.app/home" style="width: 100%; border: 0; outline: 0; background: transparent; color: #d4d4d4; font: 400 12.5px Inter, sans-serif"></label><button class="btn" aria-label="Copy link" onClick="{{copyLink}}" style="height: 32px; width: 32px; padding: 0; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{copyIcon}}"></path></svg></button></div>
+          <div style="display: flex; align-items: center; gap: 12px"><span style="flex: 1; font-weight: 500">Link access</span>
+            <span style="position: relative"><button onClick="{{togAccess}}" aria-haspopup="listbox" aria-expanded="{{accessAria}}" style="height: 30px; padding: 0 8px 0 10px; border: 0; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); color: #fafafa; font: 400 13px Inter, sans-serif; display: flex; align-items: center; gap: 6px; cursor: pointer">{{accessLabel}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; color: #a1a1a1"><path d="M6 9l6 6 6-6"></path></svg></button>
+              <sc-if value="{{accessOpen}}" hint-placeholder-val="{{ false }}"><div class="pn" role="listbox" aria-label="Link access" style="position: absolute; right: 0; top: 34px; width: 150px; padding: 4px; z-index: 2"><sc-for list="{{accessOpts}}" as="ao" hint-placeholder-count="2"><button class="mi" role="option" aria-selected="{{ao.on}}" onClick="{{ao.pick}}">{{ao.name}}<span style="margin-left: auto; display: flex; opacity: {{ao.check}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M20 6L9 17l-5-5"></path></svg></span></button></sc-for></div></sc-if>
+            </span>
+          </div>
+          <button role="switch" aria-checked="{{viewOnlyAria}}" onClick="{{togViewOnly}}" style="display: flex; align-items: center; gap: 12px; border: 0; background: transparent; text-align: left; cursor: pointer; padding: 0; color: inherit"><span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 500">View only</span><span style="display: block; color: #a1a1a1; font-size: 12px">See Home as viewers do.</span></span><span aria-hidden="true" style="width: 32px; height: 18px; border-radius: 9px; position: relative; flex: none; background: {{viewOnlyBg}}"><i style="position: absolute; top: 2px; left: {{viewOnlyKnob}}; width: 14px; height: 14px; border-radius: 50%; background: #fafafa; transition: left .15s"></i></span></button>
+        </div>
+      </sc-if>
+      <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="status" style="position: absolute; right: 16px; top: calc(100vh - 128px); width: 330px; padding: 12px; display: flex; align-items: center; gap: 10px; z-index: 50">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: #22c55e"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 12l2 2 4-4"></path></svg>
+          <span style="flex: 1; min-width: 0; font-size: 13px"><b style="display: block; font-weight: 600">{{toast.title}}</b><span style="color: #a1a1a1; font-size: 12px">{{toast.sub}}</span></span>
+          <sc-if value="{{toast.undo}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{toastUndo}}" style="height: 26px; font-size: 12px">Undo</button></sc-if>
+          <button aria-label="Dismiss" onClick="{{toastClose}}" style="width: 22px; height: 22px; border: 0; border-radius: 6px; background: transparent; color: #737373; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button>
+        </div>
+      </sc-if>
+    </header>
+
+    <main style="padding: 16px; display: flex; flex-direction: column; gap: 16px">
+      <section aria-label="Launch tiles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: #262626; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.rocket}}"></path></svg></span><span style="font-weight: 600">Days to beta</span></div>
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px">
+            <div><div style="font-size: 22px; font-weight: 600; line-height: 1.2">20</div><div style="color: #a1a1a1; font-size: 12px">Mon 4 Jan</div></div>
+            <span class="b" style="background: #262626; border-color: rgba(255,255,255,.14); color: #e5e5e5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="{{ic.up}}"></path></svg>GA in 35 days</span>
+          </div>
+        </div>
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(248,113,113,.12); color: #f87171; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.alert}}"></path></svg></span><span style="font-weight: 600">Needs attention</span></div>
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px">
+            <div><div style="font-size: 22px; font-weight: 600; line-height: 1.2">5</div><div style="color: #a1a1a1; font-size: 12px">of 17 tasks</div></div>
+            <span class="b" style="background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.3); color: #fca5a5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="{{ic.down}}"></path></svg>1 blocked</span>
+          </div>
+        </div>
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(234,179,8,.12); color: #eab308; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.calclock}}"></path></svg></span><span style="font-weight: 600">Due this week</span></div>
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px">
+            <div><div style="font-size: 22px; font-weight: 600; line-height: 1.2">5</div><div style="color: #a1a1a1; font-size: 12px">week of Mon 14 Dec</div></div>
+            <span class="b" style="background: rgba(234,179,8,.12); border-color: rgba(234,179,8,.3); color: #fcd34d"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="{{ic.down}}"></path></svg>1 today</span>
+          </div>
+        </div>
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(34,197,94,.12); color: #22c55e; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.users}}"></path></svg></span><span style="font-weight: 600">Online now</span></div>
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px">
+            <div><div style="font-size: 22px; font-weight: 600; line-height: 1.2">7</div><div style="color: #a1a1a1; font-size: 12px">of 10 teammates</div></div>
+            <span class="b" style="background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.3); color: #86efac"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="{{ic.up}}"></path></svg>2 on the board</span>
+          </div>
+        </div>
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(167,139,250,.14); color: #a78bfa; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.activity}}"></path></svg></span><span style="font-weight: 600">Launch progress</span></div>
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px">
+            <div><div style="font-size: 22px; font-weight: 600; line-height: 1.2">61%</div><div style="color: #a1a1a1; font-size: 12px">mean completion</div></div>
+            <span class="b" style="background: rgba(167,139,250,.14); border-color: rgba(167,139,250,.35); color: #c4b5fd"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="{{ic.up}}"></path></svg>2 of 17 done</span>
+          </div>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+        <section class="card" aria-label="Project status" style="flex: 999 1 640px; min-width: 0; overflow: hidden">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; padding: 16px 16px 12px">
+            <div><h2 style="margin: 0; font-size: 14px; font-weight: 600">Project Status</h2><p style="margin: 2px 0 0; color: #a1a1a1; font-size: 13px">Trodas Pay 2.0 launch, by project</p></div>
+            <span class="b" style="background: rgba(167,139,250,.14); border-color: rgba(167,139,250,.35); color: #c4b5fd">6 projects</span>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="t">
+              <thead><tr>
+                <th scope="col" style="width: 26%">Project</th>
+                <th scope="col" style="width: 15%">Lead</th>
+                <th scope="col" style="width: 20%">Progress</th>
+                <th scope="col" style="width: 7%">Open</th>
+                <th scope="col" style="width: 18%">This week</th>
+                <th scope="col" style="width: 14%">Status</th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row" style="font-weight: 400; text-align: left"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(248,113,113,.12); color: #f87171; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.receipt}}"></path></svg></span><div><div style="font-weight: 600">Invoice Builder</div><div style="color: #a1a1a1; font-size: 12px">Line items and tax rules</div></div></div></th>
+                  <td><div style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #2563eb; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">KB</span>Kofi Boateng</div></td>
+                  <td><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px"><span style="font-weight: 600; font-size: 13px">80%</span><span style="color: #a1a1a1">Due Dec 22</span></div><div style="height: 5px; border-radius: 3px; background: #262626"><div style="width: 80%; height: 100%; border-radius: 3px; background: #f87171"></div></div></td>
+                  <td><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 6px; background: #262626; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">2</span></td>
+                  <td><div role="group" aria-label="{{weekLabel.p0}}" style="display: flex; gap: 5px; font: 500 9px 'JetBrains Mono', monospace; color: #737373"><sc-for list="{{week.p0}}" as="d" hint-placeholder-count="7"><span class="wk" tabindex="0" style="color: {{d.fg}}"><i style="width: 8px; height: 14px; border-radius: 2px; background: {{d.bg}}; box-shadow: {{d.ring}}"></i>{{d.l}}<span class="tip" role="tooltip">{{d.tip}}</span></span></sc-for></div></td>
+                  <td><span class="b" style="background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.3); color: #fca5a5">Blocked</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" style="font-weight: 400; text-align: left"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(234,179,8,.12); color: #eab308; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.wallet}}"></path></svg></span><div><div style="font-weight: 600">Mobile Money Payouts</div><div style="color: #a1a1a1; font-size: 12px">Payouts on slow networks</div></div></div></th>
+                  <td><div style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #db2777; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">AM</span>Ama Mensah</div></td>
+                  <td><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px"><span style="font-weight: 600; font-size: 13px">55%</span><span style="color: #a1a1a1">Due Dec 17</span></div><div style="height: 5px; border-radius: 3px; background: #262626"><div style="width: 55%; height: 100%; border-radius: 3px; background: #eab308"></div></div></td>
+                  <td><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 6px; background: #262626; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">3</span></td>
+                  <td><div role="group" aria-label="{{weekLabel.p1}}" style="display: flex; gap: 5px; font: 500 9px 'JetBrains Mono', monospace; color: #737373"><sc-for list="{{week.p1}}" as="d" hint-placeholder-count="7"><span class="wk" tabindex="0" style="color: {{d.fg}}"><i style="width: 8px; height: 14px; border-radius: 2px; background: {{d.bg}}; box-shadow: {{d.ring}}"></i>{{d.l}}<span class="tip" role="tooltip">{{d.tip}}</span></span></sc-for></div></td>
+                  <td><span class="b" style="background: rgba(234,179,8,.12); border-color: rgba(234,179,8,.3); color: #fcd34d">At risk</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" style="font-weight: 400; text-align: left"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(234,179,8,.12); color: #eab308; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flask}}"></path></svg></span><div><div style="font-weight: 600">Beta Program</div><div style="color: #a1a1a1; font-size: 12px">150 merchants, a diary study</div></div></div></th>
+                  <td><div style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #0891b2; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">LO</span>Lena Ortiz</div></td>
+                  <td><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px"><span style="font-weight: 600; font-size: 13px">57%</span><span style="color: #a1a1a1">Due Dec 18</span></div><div style="height: 5px; border-radius: 3px; background: #262626"><div style="width: 57%; height: 100%; border-radius: 3px; background: #eab308"></div></div></td>
+                  <td><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 6px; background: #262626; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">4</span></td>
+                  <td><div role="group" aria-label="{{weekLabel.p2}}" style="display: flex; gap: 5px; font: 500 9px 'JetBrains Mono', monospace; color: #737373"><sc-for list="{{week.p2}}" as="d" hint-placeholder-count="7"><span class="wk" tabindex="0" style="color: {{d.fg}}"><i style="width: 8px; height: 14px; border-radius: 2px; background: {{d.bg}}; box-shadow: {{d.ring}}"></i>{{d.l}}<span class="tip" role="tooltip">{{d.tip}}</span></span></sc-for></div></td>
+                  <td><span class="b" style="background: rgba(234,179,8,.12); border-color: rgba(234,179,8,.3); color: #fcd34d">At risk</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" style="font-weight: 400; text-align: left"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(34,197,94,.12); color: #22c55e; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.link}}"></path></svg></span><div><div style="font-weight: 600">Payment Links</div><div style="color: #a1a1a1; font-size: 12px">Share a link, get paid</div></div></div></th>
+                  <td><div style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #7c3aed; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">YT</span>Yuki Tanaka</div></td>
+                  <td><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px"><span style="font-weight: 600; font-size: 13px">98%</span><span style="color: #a1a1a1">Due today</span></div><div style="height: 5px; border-radius: 3px; background: #262626"><div style="width: 98%; height: 100%; border-radius: 3px; background: #22c55e"></div></div></td>
+                  <td><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 6px; background: #262626; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">1</span></td>
+                  <td><div role="group" aria-label="{{weekLabel.p3}}" style="display: flex; gap: 5px; font: 500 9px 'JetBrains Mono', monospace; color: #737373"><sc-for list="{{week.p3}}" as="d" hint-placeholder-count="7"><span class="wk" tabindex="0" style="color: {{d.fg}}"><i style="width: 8px; height: 14px; border-radius: 2px; background: {{d.bg}}; box-shadow: {{d.ring}}"></i>{{d.l}}<span class="tip" role="tooltip">{{d.tip}}</span></span></sc-for></div></td>
+                  <td><span class="b" style="background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.3); color: #86efac">On track</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" style="font-weight: 400; text-align: left"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(34,197,94,.12); color: #22c55e; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.bell}}"></path></svg></span><div><div style="font-weight: 600">Reminder Flows</div><div style="color: #a1a1a1; font-size: 12px">Reminders that say why</div></div></div></th>
+                  <td><div style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #ea580c; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">SP</span>Sam Patel</div></td>
+                  <td><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px"><span style="font-weight: 600; font-size: 13px">89%</span><span style="color: #a1a1a1">Due Dec 16</span></div><div style="height: 5px; border-radius: 3px; background: #262626"><div style="width: 89%; height: 100%; border-radius: 3px; background: #22c55e"></div></div></td>
+                  <td><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 6px; background: #262626; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">2</span></td>
+                  <td><div role="group" aria-label="{{weekLabel.p4}}" style="display: flex; gap: 5px; font: 500 9px 'JetBrains Mono', monospace; color: #737373"><sc-for list="{{week.p4}}" as="d" hint-placeholder-count="7"><span class="wk" tabindex="0" style="color: {{d.fg}}"><i style="width: 8px; height: 14px; border-radius: 2px; background: {{d.bg}}; box-shadow: {{d.ring}}"></i>{{d.l}}<span class="tip" role="tooltip">{{d.tip}}</span></span></sc-for></div></td>
+                  <td><span class="b" style="background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.3); color: #86efac">On track</span></td>
+                </tr>
+                <tr>
+                  <th scope="row" style="font-weight: 400; text-align: left"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 8px; background: rgba(167,139,250,.14); color: #a78bfa; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.flag}}"></path></svg></span><div><div style="font-weight: 600">GA Launch</div><div style="color: #a1a1a1; font-size: 12px">Bug fixes, review, announce</div></div></div></th>
+                  <td><div style="display: flex; align-items: center; gap: 8px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #16a34a; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">DO</span>Dan Okoro</div></td>
+                  <td><div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px"><span style="font-weight: 600; font-size: 13px">5%</span><span style="color: #a1a1a1">Due Jan 19</span></div><div style="height: 5px; border-radius: 3px; background: #262626"><div style="width: 5%; height: 100%; border-radius: 3px; background: #a78bfa"></div></div></td>
+                  <td><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 6px; background: #262626; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">3</span></td>
+                  <td><div role="group" aria-label="{{weekLabel.p5}}" style="display: flex; gap: 5px; font: 500 9px 'JetBrains Mono', monospace; color: #737373"><sc-for list="{{week.p5}}" as="d" hint-placeholder-count="7"><span class="wk" tabindex="0" style="color: {{d.fg}}"><i style="width: 8px; height: 14px; border-radius: 2px; background: {{d.bg}}; box-shadow: {{d.ring}}"></i>{{d.l}}<span class="tip" role="tooltip">{{d.tip}}</span></span></sc-for></div></td>
+                  <td><span class="b" style="background: rgba(167,139,250,.14); border-color: rgba(167,139,250,.35); color: #c4b5fd">Not started</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Action queue" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; position: relative">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; padding: 16px 16px 12px; border-bottom: 1px solid rgba(255,255,255,.08)">
+            <div><h2 style="margin: 0; font-size: 14px; font-weight: 600">Action Queue</h2><p style="margin: 2px 0 0; color: #a1a1a1; font-size: 13px">{{queueSub}}</p></div>
+            <button aria-label="Action queue options" onClick="{{toggleQMenu}}" style="width: 28px; height: 28px; border-radius: 6px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.more}}"></path></svg></button>
+          </div>
+          <sc-if value="{{qMenu}}" hint-placeholder-val="{{ false }}">
+            <div role="menu" aria-label="Action queue options" style="position: absolute; right: 12px; top: 48px; z-index: 5; width: 200px; padding: 4px; border-radius: 10px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 12px 32px rgba(0,0,0,.5)">
+              <div style="color: #737373; font-size: 11px; font-weight: 500; padding: 6px 8px 2px">Queue</div>
+              <button role="menuitem" onClick="{{resolveAll}}" disabled="{{noneOpen}}" style="width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; font-size: 13px; cursor: pointer; opacity: {{resolveOp}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M18 6L7 17l-5-5 M22 10l-7.5 7.5L13 16"></path></svg>Resolve All</button>
+              <button role="menuitem" onClick="{{reopenAll}}" disabled="{{noneDone}}" style="width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; font-size: 13px; cursor: pointer; opacity: {{reopenOp}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8 M3 3v5h5"></path></svg>Reopen All</button>
+              <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+              <div style="color: #737373; font-size: 11px; font-weight: 500; padding: 6px 8px 2px">View</div>
+              <button role="menuitemcheckbox" aria-checked="{{hideDoneAria}}" onClick="{{togHideDone}}" style="width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; font-size: 13px; cursor: pointer"><span style="width: 14px; display: flex; opacity: {{hideDoneCheck}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 6L9 17l-5-5"></path></svg></span>Hide Done</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 32px 16px; color: #a1a1a1; font-size: 13px; text-align: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; color: #22c55e"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 12l2 2 4-4"></path></svg>All clear before the beta review.<span style="color: #737373; font-size: 12px">Done items are hidden.</span></div></sc-if>
+          <sc-for list="{{queue}}" as="q" hint-placeholder-count="6">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,.06); opacity: {{q.op}}">
+              <span style="width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; color: {{q.color}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{q.icon}}"></path></svg></span>
+              <div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 13px">{{q.title}}</div><div style="color: #a1a1a1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{q.sub}}</div></div>
+              <button class="btn" onClick="{{q.act}}" style="height: 26px; font-size: 12px; padding: 0 8px; color: {{q.fg}}; border-color: {{q.bd}}; background: {{q.bg}}"><sc-if value="{{q.done}}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M20 6L9 17l-5-5"></path></svg></sc-if>{{q.label}}</button>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Launch runway" style="overflow: hidden; position: relative">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px; flex-wrap: wrap">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 14px; font-weight: 600">Launch Runway</h2><span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5"><i style="width: 6px; height: 6px; border-radius: 50%; background: #fafafa"></i>Tue 15 Dec</span></div>
+            <p style="margin: 2px 0 0; color: #a1a1a1; font-size: 13px">Days until each open task is due, against the work left on it</p>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center">
+            <div role="radiogroup" aria-label="Time left to" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 2px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.1); width: 168px">
+              <i aria-hidden="true" style="position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 6px; background: #262626; transform: {{thumbX}}; transition: transform .25s cubic-bezier(.2,.8,.2,1)"></i>
+              <button role="radio" aria-checked="{{dueAria}}" title="Time left to due date — D" onClick="{{setDue}}" style="position: relative; height: 26px; border: 0; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; background: transparent; color: {{dueFg}}">Due date</button>
+              <button role="radio" aria-checked="{{msAria}}" title="Time left to milestone — M" onClick="{{setMs}}" style="position: relative; height: 26px; border: 0; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; background: transparent; color: {{msFg}}">Milestone</button>
+            </div>
+            <button aria-label="Runway options" onClick="{{toggleRMenu}}" class="btn" style="width: 30px; padding: 0; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.more}}"></path></svg></button>
+          </div>
+        </div>
+        <sc-if value="{{rMenu}}" hint-placeholder-val="{{ false }}">
+          <div role="menu" style="position: absolute; right: 16px; top: 52px; z-index: 5; width: 180px; padding: 4px; border-radius: 10px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 12px 32px rgba(0,0,0,.5)">
+            <button role="menuitem" onClick="{{toggleRMenu}}" style="width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; font-size: 13px; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.download}}"></path></svg>Export CSV</button>
+            <button role="menuitem" onClick="{{toggleRMenu}}" style="width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; font-size: 13px; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.copy}}"></path></svg>Copy Summary</button>
+          </div>
+        </sc-if>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08)">
+          <div style="padding: 14px 16px; border-right: 1px solid rgba(255,255,255,.08)">
+            <div style="display: flex; justify-content: space-between; align-items: center; color: #a1a1a1; font-size: 12px">Blocked<span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5">5 not started</span></div>
+            <div style="font-size: 22px; font-weight: 600; margin-top: 4px">1 <span style="font-size: 13px; color: #a1a1a1; font-weight: 400">/ 15</span></div>
+            <div style="display: flex; gap: 12px; color: #a1a1a1; font-size: 12px; margin-top: 4px"><span style="display: flex; align-items: center; gap: 5px"><i style="width: 7px; height: 7px; border-radius: 50%; background: #eab308"></i>3 at risk</span><span style="display: flex; align-items: center; gap: 5px"><i style="width: 7px; height: 7px; border-radius: 50%; background: #22c55e"></i>6 on track</span></div>
+          </div>
+          <div style="padding: 14px 16px; border-right: 1px solid rgba(255,255,255,.08)">
+            <div style="display: flex; justify-content: space-between; align-items: center; color: #a1a1a1; font-size: 12px">Due First<span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5">1 today</span></div>
+            <div style="font-size: 22px; font-weight: 600; margin-top: 4px">Today</div>
+            <div style="color: #a1a1a1; font-size: 12px; margin-top: 4px"><span style="font-family: 'JetBrains Mono', monospace; color: #fafafa">Payment links</span> 94% done</div>
+          </div>
+          <div style="padding: 14px 16px; border-right: 1px solid rgba(255,255,255,.08)">
+            <div style="display: flex; justify-content: space-between; align-items: center; color: #a1a1a1; font-size: 12px">Work at Risk<span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5">4 tasks</span></div>
+            <div style="font-size: 22px; font-weight: 600; margin-top: 4px">19%</div>
+            <div style="color: #a1a1a1; font-size: 12px; margin-top: 4px">of the work left on 15 open tasks</div>
+          </div>
+          <div style="padding: 14px 16px">
+            <div style="display: flex; justify-content: space-between; align-items: center; color: #a1a1a1; font-size: 12px">Due by the Beta<span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5">20 days</span></div>
+            <div style="font-size: 22px; font-weight: 600; margin-top: 4px">73%</div>
+            <div style="height: 5px; border-radius: 3px; background: #262626; margin-top: 10px; max-width: 240px"><div style="width: 73%; height: 100%; border-radius: 3px; background: #22c55e"></div></div>
+          </div>
+        </div>
+        <div style="padding: 12px 16px 0; overflow-x: auto">
+          <div style="min-width: 760px">
+            <div style="display: flex; justify-content: space-between; align-items: center; color: #a1a1a1; font-size: 12px; gap: 12px">
+              <span style="width: 170px; text-align: right">Task, by work left</span>
+              <span style="display: flex; gap: 14px"><span style="display: flex; align-items: center; gap: 5px"><i style="width: 7px; height: 7px; border-radius: 50%; background: #f87171"></i>Blocked</span><span style="display: flex; align-items: center; gap: 5px"><i style="width: 7px; height: 7px; border-radius: 50%; background: #eab308"></i>At risk</span><span style="display: flex; align-items: center; gap: 5px"><i style="width: 7px; height: 7px; border-radius: 50%; background: #22c55e"></i>On track</span><span style="display: flex; align-items: center; gap: 5px"><i style="width: 7px; height: 7px; border-radius: 50%; background: #737373"></i>Not started</span></span>
+              <span style="width: 150px">{{rightHead}}</span>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: stretch">
+              <div style="width: 170px; flex: none; padding-top: 16px">
+                <sc-for list="{{tasks}}" as="t" hint-placeholder-count="15">
+                  <button class="tr" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="width: 100%; height: 32px; border: 0; background: transparent; cursor: pointer; text-align: right; font: 400 12px 'JetBrains Mono', monospace; color: {{t.color}}; font-weight: {{t.weight}}; opacity: {{t.op}}; transition: opacity .2s">{{t.name}} <span style="color: #737373">{{t.pct}}%</span></button>
+                </sc-for>
+              </div>
+              <div style="flex: 1; min-width: 200px; position: relative">
+                <svg viewBox="0 0 1000 512" preserveAspectRatio="none" role="img" aria-label="{{chartLabel}}" style="width: 100%; height: 512px; display: block; overflow: visible">
+                  <sc-for list="{{lines}}" as="ln" hint-placeholder-count="15">
+                    <g style="opacity: {{ln.op}}; transition: opacity .25s">
+                      <path d="{{ln.d}}" fill="none" stroke="{{ln.stroke}}" stroke-width="{{ln.w}}" stroke-opacity="{{ln.so}}" vector-effect="non-scaling-stroke" style="transition: d .45s cubic-bezier(.2,.8,.2,1)"></path>
+                      <circle r="3.5" fill="{{ln.stroke}}"><animateMotion dur="{{ln.dur}}" repeatCount="indefinite" path="{{ln.d}}"></animateMotion></circle>
+                    </g>
+                  </sc-for>
+                </svg>
+              </div>
+              <div style="width: 150px; flex: none; padding-top: 16px">
+                <sc-for list="{{right}}" as="r" hint-placeholder-count="15">
+                  <div style="height: 32px; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; opacity: {{r.op}}; transition: opacity .2s"><span style="width: 52px; text-align: right; color: {{r.text}}">{{r.label}}</span><span style="width: 64px; height: 5px; border-radius: 3px; background: #262626; overflow: hidden"><span style="display: block; height: 100%; width: {{r.w}}; background: {{r.color}}"></span></span></div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid rgba(255,255,255,.08); margin-top: 8px; font-size: 12px; flex-wrap: wrap; min-height: 49px">
+          <sc-if value="{{tracing}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">{{sel.name}}</span><span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5"><i style="width: 6px; height: 6px; border-radius: 50%; background: {{sel.dot}}"></i>{{sel.status}}</span></div>
+            <div style="display: flex; align-items: center; gap: 14px; color: #a1a1a1"><span>{{sel.tag}}</span><span>Done <b style="color: #fafafa">{{sel.done}}%</b></span><span><b style="color: #fafafa">{{sel.left}}</b></span>
+              <span style="display: flex; gap: 2px"><button aria-label="Trace previous task" title="Trace previous task — [" onClick="{{tracePrev}}" style="width: 24px; height: 24px; border: 0; border-radius: 6px; background: #262626; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M18 15l-6-6-6 6"></path></svg></button><button aria-label="Trace next task" title="Trace next task — ]" onClick="{{traceNext}}" style="width: 24px; height: 24px; border: 0; border-radius: 6px; background: #262626; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M6 9l6 6 6-6"></path></svg></button></span>
+              <button onClick="{{clearTrace}}" title="Clear trace — Esc" style="height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: #a1a1a1; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 4px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M18 6L6 18 M6 6l12 12"></path></svg>Clear</button></div>
+          </sc-if>
+          <sc-if value="{{notTracing}}" hint-placeholder-val="{{ true }}">
+            <span style="color: #a1a1a1">Pick a task to trace its line. <span style="color: #737373">Or press</span> <span class="kbd">]</span></span>
+            <button onClick="{{traceNext}}" class="btn" style="height: 26px; font-size: 12px">Trace first task</button>
+          </sc-if>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+
+
+
+
+  <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 60"><div style="position: sticky; top: 0; height: 100vh"><dc-import name="Settings" embedded="yes" section="{{settingsSec}}" dismiss="{{closeSettings}}" hint-size="100%,100%"></dc-import></div></div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(...a) { super(...a); this.state = { mode: 'due', trace: null, ai: false, qMenu: false, rMenu: false, done: {}, hideDone: false, pop: null, settings: null, theme: 'dark', toast: null, access: 'edit', accessOpen: false, viewOnly: false, copied: false }; }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  renderVals() {
+    const ic = {
+      home: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8 M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+      templates: 'M5 3h14a2 2 0 0 1 2 2v4H3V5a2 2 0 0 1 2-2z M3 13h8v8H5a2 2 0 0 1-2-2z M15 13h6v6a2 2 0 0 1-2 2h-4z',
+      shapes: 'M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z M3 14h7v7H3z M17.5 17.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0',
+      folder: 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+      doc: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M16 13H8 M16 17H8 M10 9H8',
+      help: 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01',
+      sparkles: 'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z M20 3v4 M22 5h-4',
+      share: 'M18 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M18 19m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M8.59 13.51l6.83 3.98 M15.41 6.51l-6.82 3.98',
+      download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3',
+      rocket: 'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0 M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5',
+      alert: 'M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3 M12 9v4 M12 17h.01',
+      calclock: 'M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5 M16 2v4 M8 2v4 M3 10h5 M17.5 17.5L16 16.3V14 M16 16m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0',
+      users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
+      activity: 'M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2',
+      up: 'M22 7l-8.5 8.5-5-5L2 17 M16 7h6v6',
+      down: 'M22 17l-8.5-8.5-5 5L2 7 M16 17h6v-6',
+      more: 'M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0',
+      receipt: 'M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z M16 8h-6 M16 12H8 M13 16H8',
+      wallet: 'M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1 M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4',
+      flask: 'M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2 M8.5 2h7 M7 16h10',
+      link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+      bell: 'M10.268 21a2 2 0 0 0 3.464 0 M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326',
+      flag: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z M4 22v-7',
+      alertc: 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M12 8v4 M12 16h.01',
+      msg: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+      mail: 'M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7 M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+      clip: 'M9 2h6v4H9z M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2 M9 14l2 2 4-4',
+      check: 'M20 6L9 17l-5-5',
+      copy: 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2',
+      newchat: 'M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7 M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z',
+      x: 'M18 6L6 18 M6 6l12 12',
+      arrowup: 'M5 12l7-7 7 7 M12 19V5'
+    };
+    const s = this.state;
+    const set = (o) => this.setState(o);
+    const toastFor = (t) => { clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 6000); return t; };
+    const S = { ns: ['Not started', '#737373', 2.5, 0.45], ar: ['At risk', '#eab308', 2, 0.9], ot: ['On track', '#22c55e', 1.5, 0.6], bl: ['Blocked', '#f87171', 2, 0.9] };
+    const T = [
+      ['Go or no go', 96, 'ns', 'Launch', 'Due in 34d', 'Mon 18 Jan'], ['Beta bugs', 95, 'ns', 'QA', 'Due in 29d', 'Wed 13 Jan'], ['GA announcement', 94, 'ns', 'Launch', 'Due in 35d', 'Tue 19 Jan'],
+      ['Template settings', 90, 'ns', 'Design', 'Due in 6d', 'Mon 21 Dec'], ['Creation time', 88, 'ns', 'Backend', 'Due in 18d', 'Sat 2 Jan'], ['Help articles', 40, 'ar', 'Content', 'Due in 20d', 'Mon 4 Jan'],
+      ['Diary study', 38, 'ar', 'Research', 'Due in 3d', 'Fri 18 Dec'], ['Payouts QA', 32, 'ar', 'QA', 'Due in 2d', 'Thu 17 Dec'], ['Finance console', 21, 'ot', 'Frontend', 'Due in 7d', 'Tue 22 Dec'],
+      ['Late-fee rules', 19, 'bl', 'Launch', 'Waiting on finance', '—'], ['Payout retries', 14, 'ot', 'Backend', 'Due in 4d', 'Sat 19 Dec'], ['PDF size', 12, 'ot', 'Mobile', 'Due in 4d', 'Sat 19 Dec'],
+      ['Reminder copy', 9, 'ot', 'Content', 'Due in 1d', 'Wed 16 Dec'], ['Beta invites', 8, 'ot', 'Launch', 'Due in 3d', 'Fri 18 Dec'], ['Payment links', 6, 'ot', 'Design', 'Due today', 'Tue 15 Dec']
+    ];
+    const dueY = [416, 384, 448, 256, 320, 352, 128, 96, 288, 480, 192, 224, 64, 160, 32];
+    const msY = [448, 416, 480, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384];
+    const tr = s.trace;
+    const tracing = tr !== null;
+    const lines = T.map((t, i) => {
+      const y0 = 32 + 32 * i, y1 = (s.mode === 'due' ? dueY : msY)[i];
+      const st = S[t[2]], hi = tr === i;
+      return { d: 'M0 ' + y0 + ' C 500 ' + y0 + ', 500 ' + y1 + ', 1000 ' + y1, stroke: hi ? '#fafafa' : st[1], w: hi ? 3 : st[2], so: hi ? 1 : st[3], op: tracing && !hi ? 0.12 : 1, dur: (3.2 + (i % 5) * 0.55) + 's' };
+    });
+    const tasks = T.map((t, i) => ({ name: t[0], pct: t[1], color: tr === i ? '#fafafa' : '#d4d4d4', weight: tr === i ? 700 : 400, op: tracing && tr !== i ? 0.4 : 1, pressed: tr === i ? 'true' : 'false', pick: () => set({ trace: tr === i ? null : i }) }));
+    const dueR = [['Today','ot',6,14],['1d','ot',9,12],['2d','ar',32,7],['3d','ar',38,6],['3d','ot',8,13],['4d','ot',14,10],['4d','ot',12,11],['6d','ns',90,3],['7d','ot',21,8],['18d','ns',88,4],['20d','ar',40,5],['29d','ns',95,1],['34d','ns',96,0],['35d','ns',94,2],['Waiting','bl',19,9]];
+    const msR = [['20d','ns',90,3],['20d','ns',88,4],['20d','ar',40,5],['20d','ar',38,6],['20d','ar',32,7],['20d','ot',21,8],['20d','bl',19,9],['20d','ot',14,10],['20d','ot',12,11],['20d','ot',9,12],['20d','ot',8,13],['20d','ot',6,14],['35d','ns',95,1],['35d','ns',96,0],['35d','ns',94,2]];
+    const right = (s.mode === 'due' ? dueR : msR).map((r) => ({ label: r[0], color: S[r[1]][1], text: '#fafafa', w: (100 - r[2]) + '%', op: tracing && r[3] !== tr ? 0.3 : 1 }));
+    const t = T[tracing ? tr : 14];
+    const sel = { name: t[0], status: S[t[2]][0], dot: S[t[2]][1], tag: t[3], done: 100 - t[1], left: s.mode === 'due' ? t[4] : (['Go or no go', 'Beta bugs', 'GA announcement'].includes(t[0]) ? 'GA in 35d' : 'Beta in 20d') };
+    const WEEK = ['Mon 14 Dec', 'Tue 15 Dec', 'Wed 16 Dec', 'Thu 17 Dec', 'Fri 18 Dec', 'Sat 19 Dec', 'Sun 20 Dec'];
+    const DUE = [{}, { 3: ['Test mobile money payouts on 2G networks', '#eab308'] }, { 4: ['Plan a beta diary study; invite 150 merchants', '#eab308'] }, { 1: ['Finish payment link designs', '#22c55e'] }, { 2: ['Write copy for each automatic reminder', '#22c55e'] }, {}];
+    const week = {}, weekLabel = {};
+    DUE.forEach((m, p) => {
+      week['p' + p] = 'MTWTFSS'.split('').map((l, d) => ({ l, fg: d === 1 ? '#fafafa' : '#737373', bg: m[d] ? m[d][1] : '#262626', ring: d === 1 && !m[d] ? '0 0 0 1px #737373' : 'none', tip: m[d] ? WEEK[d].slice(0, 10) + ' · ' + m[d][0] : (Object.keys(m).length ? WEEK[d] + ' · Nothing due' : 'Nothing due this week') }));
+      const k = Object.keys(m);
+      weekLabel['p' + p] = k.length ? 'Due this week: ' + k.map((d) => WEEK[d] + ', ' + m[d][0]).join('; ') : 'Nothing due this week';
+    });
+    const Q = [
+      ['1 blocked task', 'late-fee rules with finance', 'Nudge', 'Nudged', ic.alertc, '#f87171', 'Finance nudged', 'Kofi will hear back on late-fee rules'],
+      ['1 due today', 'payment link designs', 'Check', 'Checked', ic.calclock, '#eab308', 'Payment links checked', 'Yuki is on track for today'],
+      ['3 open questions', 'Smart Invoices Product Brief', 'Answer', 'Answered', ic.msg, '#a78bfa', 'Questions answered', '3 answers added to the Product Brief'],
+      ['Beta invite draft', '150 merchants, Lena with Priya', 'Approve', 'Approved', ic.mail, '#22c55e', 'Beta invite approved', 'Sends to 150 merchants on Mon 4 Jan'],
+      ['3 crit actions', 'Design Crit Meeting Notes', 'Assign', 'Assigned', ic.clip, '#e5e5e5', 'Crit actions assigned', 'Yuki, Sam and Ama each have one'],
+      ['4 checklist items', 'Smart Invoices Launch Plan', 'Review', 'Reviewed', ic.clip, '#22c55e', 'Checklist reviewed', '4 items marked in the Launch Plan']
+    ];
+    const openCount = Q.filter((q, i) => !s.done[i]).length;
+    const doneCount = Q.length - openCount;
+    const queue = Q.map((q, i) => ({ i, title: q[0], sub: q[1], done: !!s.done[i], label: s.done[i] ? q[3] : q[2], icon: q[4], color: q[5], op: s.done[i] ? 0.55 : 1,
+      fg: s.done[i] ? '#86efac' : '#fafafa', bd: s.done[i] ? 'rgba(34,197,94,.3)' : 'rgba(255,255,255,.12)', bg: s.done[i] ? 'rgba(34,197,94,.1)' : '#171717',
+      act: () => { const done = { ...s.done, [i]: !s.done[i] }; set({ done, toast: s.done[i] ? null : toastFor({ title: q[6], sub: q[7], undo: true, kind: 'q', i }) }); } })).filter((q) => !(s.hideDone && q.done));
+    const tg = (on) => on ? '#e5e5e5' : '#404040';
+    const pop = { help: s.pop === 'help', profile: s.pop === 'profile', share: s.pop === 'share' };
+    const tog = { help: () => set({ pop: pop.help ? null : 'help' }), profile: () => set({ pop: pop.profile ? null : 'profile' }), share: () => set({ pop: pop.share ? null : 'share', accessOpen: false }) };
+    const P = [['Profile', 'profile', 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M12 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0', '⇧⌘P'], ['Workspace', 'workspace', 'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z M10 6h4 M10 10h4 M10 14h4', ''], ['Team', 'team', ic.users, ''], ['Billing', 'billing', 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M2 10h20', ''], ['Preferences', 'preferences', 'M20 7h-9 M14 17H5 M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', '']];
+    const profileItems = P.map((p) => ({ name: p[0], icon: p[2], kb: p[3], open: () => set({ pop: null, settings: p[1] }) }));
+    const TH = [['System', 'system', 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M8 21h8 M12 17v4'], ['Light', 'light', 'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41'], ['Dark', 'dark', 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z']];
+    const themes = TH.map((x) => ({ name: x[0], icon: x[2], on: s.theme === x[1] ? 'true' : 'false', bg: s.theme === x[1] ? '#262626' : 'transparent', fg: s.theme === x[1] ? '#fafafa' : '#a1a1a1', pick: () => set({ theme: x[1] }) }));
+    const keys = [['Trace next task', ']'], ['Trace previous task', '['], ['Clear trace', 'Esc'], ['Time left to due date', 'D'], ['Time left to milestone', 'M']].map((k) => ({ name: k[0], key: k[1] }));
+    const accessOpts = [['edit', 'Can edit'], ['view', 'View only']].map((a) => ({ name: a[1], on: s.access === a[0] ? 'true' : 'false', check: s.access === a[0] ? 1 : 0, pick: () => set({ access: a[0], accessOpen: false }) }));
+    return {
+      ic, tasks, right, sel, queue, lines, week, weekLabel, pop, tog, profileItems, themes, keys, accessOpts,
+      queueSub: openCount ? openCount + ' open before the beta review' : 'Nothing open before the beta review',
+      queueEmpty: queue.length === 0,
+      chartLabel: s.mode === 'due' ? 'Slope chart linking each task’s work left to its days until due' : 'Slope chart linking each task’s work left to its days until its milestone',
+      rightHead: s.mode === 'due' ? 'Time left, to due date' : 'Time left, to milestone',
+      thumbX: s.mode === 'due' ? 'translateX(0)' : 'translateX(100%)', dueFg: s.mode === 'due' ? '#fafafa' : '#a1a1a1', msFg: s.mode === 'ms' ? '#fafafa' : '#a1a1a1',
+      dueAria: s.mode === 'due' ? 'true' : 'false', msAria: s.mode === 'ms' ? 'true' : 'false',
+      setDue: () => set({ mode: 'due' }), setMs: () => set({ mode: 'ms' }),
+      tracing, notTracing: !tracing,
+      traceNext: () => set({ trace: tracing ? (tr + 1) % T.length : 0 }), tracePrev: () => set({ trace: tracing ? (tr + T.length - 1) % T.length : T.length - 1 }), clearTrace: () => set({ trace: null }),
+      ai: s.ai, toggleAi: () => set({ ai: !s.ai, pop: null }), aiAria: s.ai ? 'true' : 'false', aiBtnBg: s.ai ? '#262626' : '#171717',
+      qMenu: s.qMenu, toggleQMenu: () => set({ qMenu: !s.qMenu, rMenu: false }),
+      rMenu: s.rMenu, toggleRMenu: () => set({ rMenu: !s.rMenu, qMenu: false }),
+      resolveAll: () => { if (!openCount) return; const done = {}; Q.forEach((q, i) => { done[i] = true; }); set({ done, qMenu: false, toast: toastFor({ title: 'Queue resolved', sub: openCount + ' actions marked done', undo: true, kind: 'all', prev: s.done }) }); },
+      reopenAll: () => { if (doneCount) set({ done: {}, qMenu: false }); },
+      noneOpen: openCount === 0, noneDone: doneCount === 0, resolveOp: openCount ? 1 : 0.4, reopenOp: doneCount ? 1 : 0.4,
+      togHideDone: () => set({ hideDone: !s.hideDone }), hideDoneCheck: s.hideDone ? 1 : 0, hideDoneAria: s.hideDone ? 'true' : 'false',
+      exportCsv: () => set({ pop: null, toast: toastFor({ title: 'Export queued', sub: 'Project Status CSV, 6 projects.', undo: false }) }),
+      hasToast: !!s.toast, toast: s.toast || { title: '', sub: '', undo: false },
+      toastUndo: () => { const st = this.state; const x = st.toast; clearTimeout(this.tt); if (!x) return; if (x.kind === 'q') this.setState({ done: { ...st.done, [x.i]: false }, toast: null }); else if (x.kind === 'all') this.setState({ done: x.prev, toast: null }); else this.setState({ toast: null }); },
+      toastClose: () => set({ toast: null }),
+      closePop: () => set({ pop: null }),
+      helpAria: pop.help ? 'true' : 'false', helpBg: pop.help ? '#262626' : 'transparent', profileAria: pop.profile ? 'true' : 'false', profileRing: pop.profile ? '0 0 0 2px #0a0a0a, 0 0 0 3px #a1a1a1' : 'none',
+      shareAria: pop.share ? 'true' : 'false',
+      copyLink: () => set({ copied: true }), copyIcon: s.copied ? ic.check : ic.copy,
+      togAccess: () => set({ accessOpen: !s.accessOpen }), accessOpen: s.accessOpen, accessAria: s.accessOpen ? 'true' : 'false', accessLabel: s.access === 'edit' ? 'Can edit' : 'View only',
+      togViewOnly: () => set({ viewOnly: !s.viewOnly }), viewOnlyBg: tg(s.viewOnly), viewOnlyKnob: s.viewOnly ? '16px' : '2px', viewOnlyAria: s.viewOnly ? 'true' : 'false',
+      settingsOpen: !!s.settings, settingsSec: s.settings || 'profile',
+      closeSettings: (r) => set({ settings: null, toast: r === 'saved' ? toastFor({ title: 'Settings saved', sub: 'Changes apply right away.', undo: false }) : s.toast })
+    };
+  }
+}
+</script>
+</body>
+</html>

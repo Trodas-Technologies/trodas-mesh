@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trodas Mesh · Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;color:inherit}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#a1a1a1}
+.nav:hover{background:#262626;color:#fafafa}
+.btn{height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#171717;color:#fafafa;font:500 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#262626}
+.btn:disabled{opacity:.5;cursor:default}
+.b{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border-radius:6px;font-size:11.5px;font-weight:500;border:1px solid;white-space:nowrap}
+.kc{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;background:#171717;border:0;text-align:left;cursor:grab;width:100%;transition:box-shadow .15s,opacity .15s,transform .15s;touch-action:none;user-select:none}
+.kc:hover{background:#1c1c1c}
+.kc:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+.fld{width:100%;height:34px;padding:0 10px;border-radius:8px;border:0;background:#0a0a0a;box-shadow:0 0 0 1px rgba(255,255,255,.14);font-size:13px;outline:0}
+.sel{display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer;font-weight:400}
+.sel:focus-visible,.fld:focus{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 0 3px rgba(255,255,255,.18)}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+.dt{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.pn{background:#171717;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.5)}
+.mi{width:100%;display:flex;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:#e5e5e5;font:13px Inter,sans-serif;cursor:pointer;text-align:left}
+.mi:hover{background:#262626}
+.sec{padding:6px 8px 4px;color:#737373;font-size:11.5px;font-weight:500}
+.kb{margin-left:auto;color:#737373;font-size:11px}
+.kbd{min-width:20px;height:20px;padding:0 5px;border-radius:4px;background:#262626;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08);font:500 11px/20px Inter;text-align:center;color:#d4d4d4}
+.tg{width:32px;height:18px;border-radius:9px;border:0;cursor:pointer;position:relative;flex:none}
+.hd{width:24px;height:24px;border:0;border-radius:6px;background:transparent;color:#737373;cursor:grab;display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
+.hd:hover{background:rgba(255,255,255,.08);color:#d4d4d4}
+.cd{height:30px;border:0;border-radius:6px;font:500 12px Inter,sans-serif;cursor:pointer;padding:0}
+.cd:hover{background:#262626}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" style="display: flex; min-height: 100vh; background: #0a0a0a; color: #fafafa; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; position: relative; cursor: {{rootCursor}}">
+  <nav aria-label="Sections" style="width: 48px; flex: none; border-right: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 4px">
+    <a href="Main.dc.html" aria-label="Trodas Mesh home" style="width: 30px; height: 30px; border-radius: 8px; background: #fafafa; color: #0a0a0a; display: flex; align-items: center; justify-content: center; margin-bottom: 14px">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round"><path d="M5 6h14M12 6v13M5 6l7 7 7-7"></path></svg>
+    </a>
+    <a href="Main.dc.html" class="nav" aria-label="Home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.home}}"></path></svg></a>
+    <a href="Templates.dc.html" class="nav" aria-label="Templates"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.templates}}"></path></svg></a>
+    <a href="Canvas.dc.html" class="nav" aria-label="Canvas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.shapes}}"></path></svg></a>
+    <div style="width: 20px; height: 1px; background: rgba(255,255,255,.12); margin: 6px 0"></div>
+    <a href="Projects.dc.html" class="nav" aria-label="Projects" aria-current="page" style="background: #262626; color: #fafafa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.folder}}"></path></svg></a>
+    <a href="Documents.dc.html" class="nav" aria-label="Documents"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.doc}}"></path></svg></a>
+    <div style="flex: 1"></div>
+    <button class="nav" aria-label="Keyboard shortcuts" aria-expanded="{{helpAria}}" onClick="{{tog.help}}" style="border: 0; background: {{helpBg}}; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ic.help}}"></path></svg></button>
+    <button aria-label="Open profile for Jordan Hale" aria-expanded="{{profileAria}}" onClick="{{tog.profile}}" style="box-shadow: {{profileRing}}; width: 28px; height: 28px; border-radius: 8px; border: 0; background: #9333ea; font-size: 11px; font-weight: 600; cursor: pointer; margin-top: 4px">JH</button>
+  </nav>
+
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+    <header style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,.1)">
+      <div style="flex: 1; display: flex; align-items: center; gap: 8px"><h1 style="margin: 0; font-size: 14px; font-weight: 600">Projects</h1><span style="color: #737373; font-size: 12px">· Q4 Launch Board · {{total}} tasks</span></div>
+      <button class="btn" aria-pressed="{{aiAria}}" onClick="{{toggleAi}}" style="background: {{aiBtnBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.sparkles}}"></path></svg>Ask AI</button>
+      <button class="btn" aria-expanded="{{shareAria}}" onClick="{{tog.share}}" style="background: {{shareBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.share}}"></path></svg>Share</button>
+      <button class="btn" onClick="{{newTask}}" style="background: #e5e5e5; color: #171717; border-color: #e5e5e5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M5 12h14 M12 5v14"></path></svg>New task</button>
+    </header>
+
+    <main style="padding: 16px; overflow-x: auto; padding-right: {{mainPadR}}">
+      <div style="display: flex; gap: 12px; align-items: flex-start; min-width: 1360px">
+        <sc-for list="{{cols}}" as="col" hint-placeholder-count="5">
+          <section aria-label="{{col.label}}" data-col="{{col.key}}" style="flex: 1 1 0; min-width: 260px; padding: 10px; border-radius: 14px; background: {{col.bg}}; box-shadow: {{col.shadow}}; opacity: {{col.op}}; display: flex; flex-direction: column; gap: 10px; transition: box-shadow .15s, opacity .15s">
+            <div style="display: flex; align-items: center; gap: 8px; padding: 2px 2px 0">
+              <h2 style="margin: 0; font-size: 13px; font-weight: 600">{{col.name}}</h2>
+              <span style="min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; background: rgba(255,255,255,.08); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{col.count}}</span>
+              <span style="flex: 1"></span>
+              <button class="hd" data-colh="{{col.key}}" aria-label="Move {{col.label}} column" aria-pressed="{{col.picked}}" onPointerDown="{{col.down}}" onKeyDown="{{col.key2}}" style="box-shadow: {{col.handleRing}}; color: {{col.handleFg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M9 5h.01 M9 12h.01 M9 19h.01 M15 5h.01 M15 12h.01 M15 19h.01"></path></svg></button>
+            </div>
+            <sc-for list="{{col.cards}}" as="c" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 10px">
+                <i aria-hidden="true" style="display: {{c.lineShow}}; height: 2px; border-radius: 1px; background: #a78bfa; margin: -6px 0 -4px"></i>
+                <button class="kc" data-card="{{c.id}}" aria-describedby="kb-hint" onPointerDown="{{c.down}}" onKeyDown="{{c.key}}" onKeyUp="{{c.keyUp}}" onClick="{{c.open}}" style="opacity: {{c.op}}; box-shadow: {{c.shadow}}; transform: {{c.lift}}">
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 11.5px; width: 100%">
+                    <span class="b" style="background: {{c.tagBg}}; border-color: {{c.tagLine}}; color: {{c.tagText}}">{{c.tag}}</span>
+                    <span style="display: flex; align-items: center; gap: 4px; color: #a1a1a1; min-width: 0; flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="{{c.linkIcon}}"></path></svg>{{c.link}}</span>
+                    <span style="display: flex; align-items: center; gap: 5px; font-weight: 500; white-space: nowrap"><i style="width: 6px; height: 6px; border-radius: 50%; background: {{c.dot}}"></i>{{c.health}}</span>
+                  </span>
+                  <span style="font-size: 14px; font-weight: 600; line-height: 1.35; text-decoration: {{c.strike}}; color: {{c.titleColor}}; text-decoration-color: #737373">{{c.title}}</span>
+                  <span style="display: flex; align-items: center; gap: 8px; width: 100%; font-size: 12px">
+                    <span style="width: 22px; height: 22px; border-radius: 50%; background: {{c.ownerColor}}; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">{{c.ini}}</span>
+                    <span style="flex: 1; min-width: 0; color: #d4d4d4; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">{{c.owner}}</span>
+                    <span style="display: flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px; color: #a1a1a1"><path d="{{ic.cal}}"></path></svg>{{c.due}}</span>
+                    <span style="display: flex; align-items: center; gap: 4px; font-weight: 600"><svg viewBox="0 0 20 20" aria-hidden="true" style="width: 16px; height: 16px; transform: rotate(-90deg)"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#333" stroke-width="2.5"></circle><circle cx="10" cy="10" r="7.5" fill="none" stroke="{{c.ring}}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="{{c.dash}}"></circle></svg>{{c.pct}}%</span>
+                  </span>
+                </button>
+              </div>
+            </sc-for>
+            <i aria-hidden="true" style="display: {{col.endLine}}; height: 2px; border-radius: 1px; background: #a78bfa; margin-top: -4px"></i>
+            <sc-if value="{{col.empty}}" hint-placeholder-val="{{ false }}">
+              <div style="height: 64px; border-radius: 10px; border: 1px dashed rgba(255,255,255,.14); color: #737373; font-size: 12px; display: flex; align-items: center; justify-content: center">Drop a card here</div>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+
+  <sc-if value="{{hasGhost}}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" class="pn" style="position: absolute; left: {{ghost.x}}; top: {{ghost.y}}; width: {{ghost.w}}; padding: 10px 12px; z-index: 60; pointer-events: none; transform: rotate(2deg); box-shadow: 0 0 0 2px #a78bfa, 0 18px 40px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 6px">
+      <span style="display: flex; align-items: center; gap: 6px"><span class="b" style="background: {{ghost.tagBg}}; border-color: {{ghost.tagLine}}; color: {{ghost.tagText}}">{{ghost.tag}}</span><span style="color: #a1a1a1; font-size: 11.5px">{{ghost.sub}}</span></span>
+      <span style="font-size: 14px; font-weight: 600">{{ghost.title}}</span>
+    </div>
+  </sc-if>
+  <span id="kb-hint" class="sr">Press Space to pick up the card, arrow keys to move it, Space to drop and Escape to cancel. Press Enter to open it.</span>
+  <div class="sr" aria-live="assertive">{{live}}</div>
+  <sc-if value="{{moving}}" hint-placeholder-val="{{ false }}">
+    <div class="pn" role="status" style="position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); padding: 8px 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; z-index: 30; white-space: nowrap">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a78bfa"><path d="M5 9l-3 3 3 3 M9 5l3-3 3 3 M15 19l-3 3-3-3 M19 9l3 3-3 3 M2 12h20 M12 2v20"></path></svg>
+      <span>{{moveText}}</span>
+      <span style="color: #737373; display: flex; align-items: center; gap: 4px"><span class="kbd">←</span><span class="kbd">→</span><span class="kbd">↑</span><span class="kbd">↓</span> move · <span class="kbd">Space</span> drop · <span class="kbd">Esc</span> cancel</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="pn" role="status" style="position: absolute; right: 16px; bottom: 16px; width: 320px; padding: 12px; display: flex; align-items: center; gap: 10px; z-index: 55">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: #22c55e"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 12l2 2 4-4"></path></svg>
+      <span style="flex: 1; min-width: 0; font-size: 13px"><b style="display: block; font-weight: 600">{{toast.title}}</b><span style="color: #a1a1a1; font-size: 12px">{{toast.sub}}</span></span>
+      <sc-if value="{{toast.undo}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{toastUndo}}" style="height: 26px; font-size: 12px; background: #e5e5e5; color: #171717">Undo</button></sc-if>
+      <button aria-label="Dismiss" onClick="{{toastClose}}" style="width: 22px; height: 22px; border: 0; background: transparent; color: #737373; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ai}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; top: 48px; right: 0; bottom: 0; width: 360px; max-width: 100%; z-index: 20">
+      <dc-import name="AskAi" scope="projects" embedded="yes" dismiss="{{toggleAi}}" hint-size="360px,100%"></dc-import>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{pop.share}}" hint-placeholder-val="{{ false }}">
+    <div class="pn" role="dialog" aria-label="Share Q4 Launch Board" style="position: absolute; right: 108px; top: 44px; width: 340px; padding: 14px; z-index: 40; display: flex; flex-direction: column; gap: 12px; font-size: 13px">
+      <div><div style="font-size: 14px; font-weight: 600">Share Q4 Launch Board</div><div style="color: #a1a1a1; margin-top: 2px">Anyone at Trodas Technologies with the link.</div></div>
+      <div style="display: flex; gap: 6px"><label style="flex: 1; min-width: 0; height: 32px; padding: 0 10px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); display: flex; align-items: center"><span class="sr">Board link</span><input readonly value="https://mesh.trodas.app/projects/q4-launch" style="width: 100%; border: 0; outline: 0; background: transparent; color: #d4d4d4; font-size: 12.5px"></label><button class="btn" aria-label="Copy link" onClick="{{copyLink}}" style="height: 32px; width: 32px; padding: 0; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{copyIcon}}"></path></svg></button></div>
+      <div style="display: flex; align-items: center; gap: 12px"><span style="flex: 1; font-weight: 500">Link access</span>
+        <span style="position: relative"><button onClick="{{togAccess}}" aria-haspopup="listbox" aria-expanded="{{accessAria}}" style="height: 30px; padding: 0 8px 0 10px; border: 0; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer">{{accessLabel}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; color: #a1a1a1"><path d="M6 9l6 6 6-6"></path></svg></button>
+          <sc-if value="{{accessOpen}}" hint-placeholder-val="{{ false }}"><div class="pn" role="listbox" aria-label="Link access" style="position: absolute; right: 0; top: 34px; width: 150px; padding: 4px; z-index: 2"><sc-for list="{{accessOpts}}" as="ao" hint-placeholder-count="2"><button class="mi" role="option" aria-selected="{{ao.on}}" onClick="{{ao.pick}}">{{ao.name}}<span style="margin-left: auto; display: flex; opacity: {{ao.check}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="M20 6L9 17l-5-5"></path></svg></span></button></sc-for></div></sc-if>
+        </span>
+      </div>
+      <button role="switch" aria-checked="{{previewAria}}" onClick="{{togPreview}}" style="display: flex; align-items: center; gap: 12px; border: 0; background: transparent; text-align: left; cursor: pointer; padding: 0"><span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 500">View only</span><span style="display: block; color: #a1a1a1; font-size: 12px">See the board as viewers do.</span></span><span class="tg" aria-hidden="true" style="background: {{previewBg}}"><i style="position: absolute; top: 2px; left: {{previewKnob}}; width: 14px; height: 14px; border-radius: 50%; background: #fafafa; transition: left .15s"></i></span></button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{pop.help}}" hint-placeholder-val="{{ false }}">
+    <div class="pn" role="dialog" aria-label="Board shortcuts" style="position: absolute; left: 52px; bottom: 44px; width: 270px; padding: 6px; z-index: 40; font-size: 13px">
+      <div class="sec">Board shortcuts</div>
+      <sc-for list="{{keys}}" as="k" hint-placeholder-count="8">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 8px"><span>{{k.name}}</span><span style="display: flex; gap: 3px"><sc-for list="{{k.keys}}" as="kk" hint-placeholder-count="1"><kbd class="kbd">{{kk}}</kbd></sc-for></span></div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{pop.profile}}" hint-placeholder-val="{{ false }}">
+    <div class="pn" role="menu" aria-label="Jordan Hale" style="position: absolute; left: 52px; bottom: 8px; width: 250px; padding: 4px; z-index: 40">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 8px"><span style="width: 32px; height: 32px; border-radius: 8px; background: #9333ea; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">JH</span><span style="min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600">Jordan Hale</span><span style="display: block; font-size: 12px; color: #a1a1a1">jordan.hale@trodas.app</span></span></div>
+      <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+      <sc-for list="{{profileItems}}" as="pi" hint-placeholder-count="5">
+        <button class="mi" role="menuitem" onClick="{{pi.open}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{pi.icon}}"></path></svg>{{pi.name}}<span class="kb">{{pi.kb}}</span></button>
+      </sc-for>
+      <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 8px; font-size: 13px"><span style="flex: 1">Theme</span>
+        <span role="radiogroup" aria-label="Theme" style="display: flex; padding: 2px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+          <sc-for list="{{themes}}" as="th" hint-placeholder-count="3"><button role="radio" aria-checked="{{th.on}}" aria-label="{{th.name}}" title="{{th.name}}" onClick="{{th.pick}}" style="width: 26px; height: 22px; border: 0; border-radius: 6px; background: {{th.bg}}; color: {{th.fg}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{th.icon}}"></path></svg></button></sc-for>
+        </span>
+      </div>
+      <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+      <button class="mi" role="menuitem" onClick="{{closePop}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"></path></svg>Sign Out</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 50; background: rgba(0,0,0,.55); backdrop-filter: blur(3px); display: flex; justify-content: flex-end; padding: 10px">
+      <button aria-label="Close" onClick="{{close}}" style="flex: 1; border: 0; background: transparent; cursor: default"></button>
+      <aside role="dialog" aria-label="{{sheetLabel}}" style="width: 460px; max-width: 100%; border-radius: 14px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 64px rgba(0,0,0,.6); display: flex; flex-direction: column">
+
+        <sc-if value="{{isView}}" hint-placeholder-val="{{ true }}">
+          <div style="padding: 18px 18px 14px; border-bottom: 1px solid rgba(255,255,255,.08); position: relative">
+            <h2 style="margin: 0 28px 4px 0; font-size: 16px; font-weight: 600">{{t.title}}</h2>
+            <p style="margin: 0 0 10px; color: #a1a1a1; font-size: 13px">{{t.colName}} · Q4 Launch Board</p>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5"><i style="width: 6px; height: 6px; border-radius: 50%; background: {{t.colDot}}"></i>{{t.colName}}</span>
+              <span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px; color: {{t.prioColor}}"><path d="{{ic.flag}}"></path></svg>{{t.priority}}</span>
+              <span class="b" style="background: #262626; border-color: rgba(255,255,255,.12); color: #e5e5e5"><i style="width: 6px; height: 6px; border-radius: 50%; background: {{t.dot}}"></i>{{t.health}}</span>
+            </div>
+            <button aria-label="Close" onClick="{{close}}" style="position: absolute; right: 12px; top: 14px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button>
+          </div>
+          <div style="flex: 1; overflow: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 18px">
+            <div><div style="color: #a1a1a1; font-size: 12px; font-weight: 500; margin-bottom: 6px">Description</div><p style="margin: 0; font-size: 14px; line-height: 1.55; color: {{t.descColor}}">{{t.descText}}</p></div>
+            <div style="border-top: 1px solid rgba(255,255,255,.08); padding-top: 14px; display: flex; flex-direction: column; gap: 12px">
+              <div style="color: #a1a1a1; font-size: 12px; font-weight: 500">Details</div>
+              <div class="dt"><span style="display: flex; align-items: center; gap: 8px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.tag}}"></path></svg>Tag</span><span><span class="b" style="background: {{t.tagBg}}; border-color: {{t.tagLine}}; color: {{t.tagText}}">{{t.tag}}</span></span></div>
+              <div class="dt"><span style="display: flex; align-items: center; gap: 8px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.user}}"></path></svg>Owner</span><span style="display: flex; align-items: center; gap: 8px; min-width: 0"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{t.ownerColor}}; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">{{t.ini}}</span><b style="font-weight: 600; white-space: nowrap">{{t.owner}}</b><span style="color: #a1a1a1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">· {{t.role}}</span></span></div>
+              <div class="dt"><span style="display: flex; align-items: center; gap: 8px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.cal}}"></path></svg>Due</span><span><b style="font-weight: 600">{{t.dueLong}}</b><sc-if value="{{t.hasRel}}" hint-placeholder-val="{{ true }}"><span style="color: #a1a1a1"> · {{t.inDays}}</span></sc-if></span></div>
+              <div class="dt"><span style="display: flex; align-items: center; gap: 8px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M12 14l4-4 M3.34 19a10 10 0 1 1 17.32 0"></path></svg>Completion</span><span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; height: 6px; border-radius: 3px; background: #262626"><span style="display: block; height: 100%; width: {{t.pctW}}; border-radius: 3px; background: {{t.ring}}"></span></span><b style="font-weight: 600">{{t.pct}}%</b></span></div>
+              <div class="dt"><span style="display: flex; align-items: center; gap: 8px; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.link}}"></path></svg>Linked</span>
+                <sc-if value="{{t.hasLink}}" hint-placeholder-val="{{ true }}"><a href="{{t.href}}" onPointerDown="{{t.linkGo}}" onMouseDown="{{t.linkGo}}" onClick="{{t.linkGo}}" style="display: flex; align-items: center; gap: 6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{t.linkIcon}}"></path></svg><b style="font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #525252">{{t.linkFull}}</b><span style="color: #a1a1a1">{{t.linkWhere}}</span></a></sc-if>
+                <sc-if value="{{t.noLink}}" hint-placeholder-val="{{ false }}"><span style="color: #a1a1a1">No link</span></sc-if>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid rgba(255,255,255,.08)">
+            <button class="btn" onClick="{{close}}">Close</button>
+            <button class="btn" onClick="{{edit}}" style="background: #e5e5e5; color: #171717"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z M15 5l4 4"></path></svg>Edit</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isForm}}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 18px 18px 14px; border-bottom: 1px solid rgba(255,255,255,.08); position: relative">
+            <h2 style="margin: 0 0 4px; font-size: 16px; font-weight: 600">{{formTitle}}</h2>
+            <p style="margin: 0; color: #a1a1a1; font-size: 13px">{{formSub}}</p>
+            <button aria-label="Close" onClick="{{close}}" style="position: absolute; right: 12px; top: 14px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; color: #a1a1a1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button>
+          </div>
+          <div style="flex: 1; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; position: relative">
+            <sc-if value="{{dd}}" hint-placeholder-val="{{ false }}"><button aria-label="Close list" tabindex="-1" onClick="{{closeDd}}" style="position: absolute; inset: 0; border: 0; background: transparent; z-index: 3; cursor: default"></button></sc-if>
+            <label class="lb"><span style="display: flex; justify-content: space-between">Title<span style="color: #737373; font-weight: 400; font-size: 12px">{{f.titleCount}}/80</span></span><input class="fld" maxlength="80" value="{{f.title}}" onInput="{{f.onTitle}}" placeholder="Draft the beta welcome email for merchants"></label>
+            <label class="lb">Description<span style="display: block; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.14); padding: 8px 10px"><textarea maxlength="280" value="{{f.desc}}" onInput="{{f.onDesc}}" placeholder="What done looks like, and anything blocking it." style="width: 100%; min-height: 64px; border: 0; outline: 0; resize: vertical; background: transparent; font-size: 13px; line-height: 1.5"></textarea><span style="display: block; color: #737373; font-weight: 400; font-size: 12px">{{f.descCount}}/280 characters</span></span></label>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px">
+              <sc-for list="{{fieldsA}}" as="fd" hint-placeholder-count="5">
+                <div class="lb" style="grid-column: {{fd.span}}; position: relative; z-index: {{fd.z}}"><span>{{fd.name}}</span>
+                  <button class="fld sel" aria-haspopup="listbox" aria-expanded="{{fd.aria}}" aria-label="{{fd.name}}: {{fd.cur.label}}" onClick="{{fd.toggle}}">
+                    <span style="{{fd.cur.lead}}">{{fd.cur.ini}}</span>
+                    <sc-if value="{{fd.cur.icon}}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: {{fd.cur.iconColor}}"><path d="{{fd.cur.icon}}"></path></svg></sc-if>
+                    <span style="{{fd.cur.labelStyle}}">{{fd.cur.label}}</span>
+                    <sc-if value="{{fd.cur.hasSub}}" hint-placeholder-val="{{ false }}"><span style="color: #737373; font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">· {{fd.cur.sub}}</span></sc-if>
+                    <span style="flex: 1"></span>
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #737373"><path d="{{ic.chev}}"></path></svg>
+                  </button>
+                  <sc-if value="{{fd.open}}" hint-placeholder-val="{{ false }}">
+                    <div class="pn" role="listbox" aria-label="{{fd.name}}" style="position: absolute; left: 0; right: 0; top: {{fd.top}}; bottom: {{fd.bottom}}; padding: 4px; z-index: 6; max-height: 300px; overflow: auto; font-weight: 400">
+                      <sc-for list="{{fd.groups}}" as="g" hint-placeholder-count="1">
+                        <div>
+                          <sc-if value="{{g.hasHead}}" hint-placeholder-val="{{ false }}"><div class="sec" style="border-top: 1px solid rgba(255,255,255,.08); margin-top: 4px; padding-top: 8px">{{g.head}}</div></sc-if>
+                          <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4">
+                            <button class="mi" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}" style="background: {{o.bg}}">
+                              <span style="{{o.lead}}">{{o.ini}}</span>
+                              <sc-if value="{{o.icon}}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: {{o.iconColor}}"><path d="{{o.icon}}"></path></svg></sc-if>
+                              <span style="min-width: 0; display: flex; flex-direction: column"><span style="{{o.labelStyle}}">{{o.label}}</span><sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ false }}"><span style="color: #737373; font-size: 11.5px">{{o.sub}}</span></sc-if></span>
+                              <span style="margin-left: auto; display: flex; opacity: {{o.check}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.check}}"></path></svg></span>
+                            </button>
+                          </sc-for>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+              <div class="lb" style="position: relative; z-index: {{calZ}}"><span>Due date</span>
+                <button class="fld sel" aria-haspopup="dialog" aria-expanded="{{calAria}}" onClick="{{togCal}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.cal}}"></path></svg><span style="flex: 1; color: {{f.dateColor}}">{{f.dateLabel}}</span></button>
+                <sc-if value="{{calOpen}}" hint-placeholder-val="{{ false }}">
+                  <div class="pn" role="dialog" aria-label="Choose a due date" style="position: absolute; left: 0; bottom: 42px; width: 264px; padding: 10px; z-index: 6; font-weight: 400">
+                    <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px"><button class="cd" aria-label="Previous month" onClick="{{calPrev}}" style="width: 28px; background: transparent; color: #d4d4d4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M15 18l-6-6 6-6"></path></svg></button><span style="flex: 1; text-align: center; font-size: 13px; font-weight: 600">{{calTitle}}</span><button class="cd" aria-label="Next month" onClick="{{calNext}}" style="width: 28px; background: transparent; color: #d4d4d4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M9 18l6-6-6-6"></path></svg></button></div>
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; color: #737373; font-size: 11px; text-align: center; margin-bottom: 2px"><sc-for list="{{wd}}" as="w" hint-placeholder-count="7"><span>{{w}}</span></sc-for></div>
+                    <sc-for list="{{weeks}}" as="wk" hint-placeholder-count="6">
+                      <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 2px"><sc-for list="{{wk.days}}" as="d" hint-placeholder-count="7"><button class="cd" aria-label="{{d.aria}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="background: {{d.bg}}; color: {{d.fg}}; box-shadow: {{d.ring}}">{{d.n}}</button></sc-for></div>
+                    </sc-for>
+                    <div style="display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.08)"><button class="btn" onClick="{{calToday}}" style="height: 26px; font-size: 12px">Today</button><button class="btn" onClick="{{calClear}}" style="height: 26px; font-size: 12px; border: 0; background: transparent; color: #a1a1a1">Clear</button></div>
+                  </div>
+                </sc-if>
+              </div>
+              <div class="lb"><span>Completion</span><span style="display: flex; align-items: center; height: 34px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.14); padding: 0 4px 0 10px; gap: 4px; font-weight: 400"><span style="flex: 1">{{f.pct}}</span><span style="color: #737373">%</span><button aria-label="Decrease completion" onClick="{{f.minus}}" style="width: 26px; height: 26px; border: 0; border-radius: 6px; background: transparent; cursor: pointer">−</button><button aria-label="Increase completion" onClick="{{f.plus}}" style="width: 26px; height: 26px; border: 0; border-radius: 6px; background: transparent; cursor: pointer">+</button></span></div>
+              <sc-for list="{{fieldsB}}" as="fd" hint-placeholder-count="1">
+                <div class="lb" style="grid-column: {{fd.span}}; position: relative; z-index: {{fd.z}}"><span>{{fd.name}}</span>
+                  <button class="fld sel" aria-haspopup="listbox" aria-expanded="{{fd.aria}}" aria-label="{{fd.name}}: {{fd.cur.label}}" onClick="{{fd.toggle}}">
+                    <span style="{{fd.cur.lead}}">{{fd.cur.ini}}</span>
+                    <sc-if value="{{fd.cur.icon}}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: {{fd.cur.iconColor}}"><path d="{{fd.cur.icon}}"></path></svg></sc-if>
+                    <span style="{{fd.cur.labelStyle}}">{{fd.cur.label}}</span>
+                    <sc-if value="{{fd.cur.hasSub}}" hint-placeholder-val="{{ false }}"><span style="color: #737373; font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">· {{fd.cur.sub}}</span></sc-if>
+                    <span style="flex: 1"></span>
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #737373"><path d="{{ic.chev}}"></path></svg>
+                  </button>
+                  <sc-if value="{{fd.open}}" hint-placeholder-val="{{ false }}">
+                    <div class="pn" role="listbox" aria-label="{{fd.name}}" style="position: absolute; left: 0; right: 0; top: {{fd.top}}; bottom: {{fd.bottom}}; padding: 4px; z-index: 6; max-height: 300px; overflow: auto; font-weight: 400">
+                      <sc-for list="{{fd.groups}}" as="g" hint-placeholder-count="1">
+                        <div>
+                          <sc-if value="{{g.hasHead}}" hint-placeholder-val="{{ false }}"><div class="sec" style="border-top: 1px solid rgba(255,255,255,.08); margin-top: 4px; padding-top: 8px">{{g.head}}</div></sc-if>
+                          <sc-for list="{{g.opts}}" as="o" hint-placeholder-count="4">
+                            <button class="mi" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}" style="background: {{o.bg}}">
+                              <span style="{{o.lead}}">{{o.ini}}</span>
+                              <sc-if value="{{o.icon}}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: {{o.iconColor}}"><path d="{{o.icon}}"></path></svg></sc-if>
+                              <span style="min-width: 0; display: flex; flex-direction: column"><span style="{{o.labelStyle}}">{{o.label}}</span><sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ false }}"><span style="color: #737373; font-size: 11.5px">{{o.sub}}</span></sc-if></span>
+                              <span style="margin-left: auto; display: flex; opacity: {{o.check}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.check}}"></path></svg></span>
+                            </button>
+                          </sc-for>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-top: 1px solid rgba(255,255,255,.08)">
+            <span style="flex: 1; color: #737373; font-size: 12px">{{saveNote}}</span>
+            <button class="btn" onClick="{{cancel}}">Cancel</button>
+            <button class="btn" disabled="{{saveOff}}" onClick="{{save}}" style="background: #e5e5e5; color: #171717">{{saveLabel}}</button>
+          </div>
+        </sc-if>
+      </aside>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{ false }}">
+    <dc-import name="Settings" embedded="yes" section="{{settingsSec}}" dismiss="{{closeSettings}}" hint-size="100%,100%"></dc-import>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+  constructor(...a) {
+    super(...a);
+    const T = [
+      ['backlog', 'Backend', 'Goals', 'Not started', 'Track invoice creation time for the 30% goal', 'sam', '2027-01-02', 12, 'Medium', 'Log how long each beta merchant takes to create an invoice today, so the 30% goal has a baseline before the beta opens.'],
+      ['backlog', 'Content', 'Launch plan', 'At risk', 'Write help articles for Smart Invoices', 'priya', '2027-01-04', 60, 'Medium', 'Six articles: create, send, remind, get paid, late fees and payouts. Two are waiting on the late-fee decision.'],
+      ['backlog', 'QA', 'Invoice Screen', 'Not started', 'Fix the top beta bugs before the GA build', 'ama', '2027-01-13', 5, 'High', 'Triage the beta bug list each Monday and fix the top ten before the GA build is cut.'],
+      ['backlog', 'Launch', 'Launch plan', 'Not started', 'Run the go or no go review for GA', 'dan', '2027-01-18', 4, 'High', 'Book the review with every lead, with the beta numbers and the open risks on one page.'],
+      ['backlog', 'Launch', 'Launch plan', 'Not started', 'Announce Smart Invoices GA to merchants', 'lena', '2027-01-19', 6, 'Medium', 'Email, in-app banner and a short video for every active merchant on GA day.'],
+      ['todo', 'QA', 'Invoice Screen', 'At risk', 'Test mobile money payouts on 2G networks', 'ama', '2026-12-17', 68, 'High', 'Run payouts on three carriers over 2G and log any that time out. Two of five test phones still fail.'],
+      ['todo', 'Research', 'Synthesis', 'At risk', 'Plan a beta diary study with 20 merchants', 'eli', '2026-12-18', 62, 'Medium', 'Pick 20 merchants across trades, write the prompts and book the kickoff calls.'],
+      ['todo', 'Design', 'Invoice Screen', 'Not started', 'Design the invoice template settings', 'yuki', '2026-12-21', 10, 'Medium', 'Logo, colours, payment terms and a footer note, all set once and reused on every invoice.'],
+      ['progress', 'Launch', 'Launch plan', 'On track', 'Invite 150 merchants to the Smart Invoices beta', 'lena', '2026-12-18', 92, 'High', 'The 150 merchants are in the beta cohort and the invite is drafted with Priya. Send it so every merchant has it well ahead of the Jan 4 start.'],
+      ['progress', 'Content', 'User Flow', 'On track', 'Write copy for each automatic reminder', 'priya', '2026-12-16', 91, 'Medium', 'Each reminder says why it was sent and when the next one goes, in one short line.'],
+      ['progress', 'Backend', 'User Flow', 'On track', 'Retry failed payouts automatically', 'sam', '2026-12-19', 86, 'High', 'Retry a failed payout three times over an hour, then tell the merchant what happened.'],
+      ['progress', 'Mobile', 'Open Questions', 'On track', 'Shrink the invoice PDF for low-data phones', 'nana', '2026-12-19', 88, 'Medium', 'Keep a one-page invoice under 200 KB without losing the logo or the line items.'],
+      ['progress', 'Frontend', 'User Flow', 'On track', 'Show merchant edits in the finance console', 'nana', '2026-12-22', 79, 'Medium', 'Finance sees every edit a merchant makes to an invoice, with who and when.'],
+      ['review', 'Design', 'Crit notes', 'On track', 'Finish payment link designs with copy-to-share', 'yuki', '2026-12-15', 94, 'High', 'Final crit changes are in. Check the share sheet on small phones, then hand off.'],
+      ['review', 'Launch', 'Open Questions', 'Blocked', 'Agree late-fee rules with finance', 'kofi', 'waiting', 81, 'Urgent', 'Finance wants the final say on late fees; product wants merchants to set them. Waiting on finance since Friday.'],
+      ['done', 'Research', 'Synthesis', 'On track', 'Interview merchants about how they bill today', 'eli', '2026-11-25', 100, 'Medium', 'Twelve interviews done and synthesised. Chasing payment is the top pain.'],
+      ['done', 'Launch', 'Product brief', 'On track', 'Write the Smart Invoices product brief', 'kofi', '2026-11-24', 100, 'High', 'Problem, goals, scope, metrics and risks, agreed with every team lead.']
+    ];
+    this.state = {
+      tasks: T.map((t, i) => ({ id: i, col: t[0], tag: t[1], link: t[2], health: t[3], title: t[4], owner: t[5], date: t[6], pct: t[7], priority: t[8], desc: t[9] })),
+      order: ['backlog', 'todo', 'progress', 'review', 'done'],
+      open: null, mode: 'view', form: null, orig: null, dd: null, cal: null,
+      drag: null, over: null, ghost: null, picked: null, live: '',
+      pop: null, ai: false, settings: null, theme: 'dark', access: 'edit', accessOpen: false, preview: false, copied: false, toast: null
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  renderVals() {
+    const ic = {
+      home: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8 M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+      templates: 'M5 3h14a2 2 0 0 1 2 2v4H3V5a2 2 0 0 1 2-2z M3 13h8v8H5a2 2 0 0 1-2-2z M15 13h6v6a2 2 0 0 1-2 2h-4z',
+      shapes: 'M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z M3 14h7v7H3z M17.5 17.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0',
+      folder: 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+      doc: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M16 13H8 M16 17H8 M10 9H8',
+      help: 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01',
+      sparkles: 'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z M20 3v4 M22 5h-4',
+      share: 'M18 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M18 19m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M8.59 13.51l6.83 3.98 M15.41 6.51l-6.82 3.98',
+      frame: 'M4 9h16 M4 15h16 M10 3L8 21 M16 3l-2 18',
+      cal: 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M16 2v4 M8 2v4 M3 10h18',
+      flag: 'M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z M4 22v-7',
+      tag: 'M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z M7.5 7.5h.01',
+      user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M12 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+      link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+      unlink: 'M18.84 12.25l1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71 M5.17 11.75l-1.71 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71 M8 2v3 M2 8h3 M16 22v-3 M22 16h-3',
+      check: 'M20 6L9 17l-5-5', chev: 'M6 9l6 6 6-6', copy: 'M8 8h12v12H8z M16 8V4H4v12h4'
+    };
+    const OW = { kofi: ['Kofi Boateng', 'KB', '#2563eb', 'Product lead'], ama: ['Ama Mensah', 'AM', '#db2777', 'QA lead'], lena: ['Lena Ortiz', 'LO', '#0891b2', 'Product marketing manager'], sam: ['Sam Patel', 'SP', '#ea580c', 'Backend engineer'],
+      yuki: ['Yuki Tanaka', 'YT', '#7c3aed', 'Product designer'], dan: ['Dan Okoro', 'DO', '#16a34a', 'Launch manager'], priya: ['Priya Nair', 'PN', '#ca8a04', 'Content designer'], eli: ['Eli Brooks', 'EB', '#0d9488', 'UX researcher'], nana: ['Nana Owusu', 'NO', '#dc2626', 'Frontend engineer'] };
+    const TAG = { Backend: ['rgba(59,130,246,.14)', 'rgba(59,130,246,.35)', '#93c5fd'], Content: ['rgba(234,179,8,.12)', 'rgba(234,179,8,.32)', '#fcd34d'], Design: ['rgba(167,139,250,.14)', 'rgba(167,139,250,.35)', '#c4b5fd'],
+      Frontend: ['rgba(99,102,241,.15)', 'rgba(99,102,241,.38)', '#a5b4fc'], Launch: ['rgba(244,63,94,.13)', 'rgba(244,63,94,.35)', '#fda4af'], Mobile: ['rgba(20,184,166,.13)', 'rgba(20,184,166,.35)', '#5eead4'],
+      QA: ['rgba(249,115,22,.13)', 'rgba(249,115,22,.35)', '#fdba74'], Research: ['rgba(34,197,94,.12)', 'rgba(34,197,94,.32)', '#86efac'] };
+    const HL = { 'Not started': '#737373', 'On track': '#22c55e', 'At risk': '#eab308', 'Blocked': '#f87171' };
+    const PR = { Urgent: '#f87171', High: '#fb923c', Medium: '#eab308', Low: '#a1a1a1' };
+    const DOCS = { 'Launch plan': 'Smart Invoices Launch Plan', 'Product brief': 'Smart Invoices Product Brief', 'Crit notes': 'Design Crit Meeting Notes', 'Synthesis': 'Merchant Research Synthesis', 'Retro': 'Sprint 14 Retrospective Summary' };
+    const FRAMES = ['Goals', 'User Flow', 'Invoice Screen', 'Open Questions', 'Decisions'];
+    const CM = { backlog: ['1. Backlog', 'Backlog', '#121212', 'rgba(255,255,255,.08)', '#737373'], todo: ['2. To Do', 'To Do', 'rgba(234,179,8,.05)', 'rgba(234,179,8,.25)', '#eab308'],
+      progress: ['3. In Progress', 'In Progress', '#141414', 'rgba(255,255,255,.12)', '#3b82f6'], review: ['4. In Review', 'In Review', 'rgba(167,139,250,.06)', 'rgba(167,139,250,.28)', '#a78bfa'], done: ['5. Done', 'Done', 'rgba(34,197,94,.05)', 'rgba(34,197,94,.25)', '#22c55e'] };
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const today = Date.UTC(2026, 11, 15);
+    const iso = (t) => new Date(t).toISOString().slice(0, 10);
+    const dueInfo = (d) => {
+      if (d === 'waiting') return { short: 'Waiting', long: 'Waiting on finance', rel: '' };
+      if (!d) return { short: 'No date', long: 'No due date', rel: '' };
+      const [y, m, dd] = d.split('-').map(Number); const t = Date.UTC(y, m - 1, dd); const diff = Math.round((t - today) / 864e5); const dt = new Date(t);
+      return { short: diff === 0 ? 'Today' : MON[m - 1] + ' ' + dd, long: DAY[dt.getUTCDay()] + ', ' + MON[m - 1] + ' ' + dd + ', ' + y, rel: diff === 0 ? 'today' : diff > 0 ? 'in ' + diff + (diff === 1 ? ' day' : ' days') : Math.abs(diff) + (diff === -1 ? ' day ago' : ' days ago') };
+    };
+    const s = this.state;
+    const set = (o) => this.setState(o);
+    const stop = (e) => { if (e) { if (e.preventDefault) e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); } };
+    const toastFor = (t) => { clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 6000); return t; };
+    const refocus = (e, sel) => { const root = e && e.currentTarget && e.currentTarget.getRootNode ? e.currentTarget.getRootNode() : null; if (!root) return; setTimeout(() => { const el = root.querySelector(sel); if (el) el.focus(); }, 40); };
+    const putTpl = (v) => { const rec = JSON.stringify({ v, t: Date.now() }); try { window.__trodasTpl = rec; } catch (e) {} ['sessionStorage', 'localStorage'].forEach((n) => { try { window[n].setItem('trodas.tpl', rec); } catch (e) {} }); };
+    const DK = { 'Launch plan': 'plan', 'Product brief': 'brief', 'Crit notes': 'crit', 'Synthesis': 'research', 'Retro': 'retro' };
+    const FK = { 'Goals': 'goals', 'User Flow': 'flow', 'Invoice Screen': 'screen', 'Open Questions': 'questions', 'Decisions': 'decisions' };
+    const linkInfo = (l) => { const isDoc = !!DOCS[l]; return { go: () => { if (isDoc && DK[l]) putTpl('open:' + DK[l]); else if (FK[l]) putTpl('frame:' + FK[l]); }, has: !!l, icon: !l ? ic.unlink : isDoc ? ic.doc : ic.frame, full: DOCS[l] || l || 'No link', where: isDoc ? 'Documents' : 'Canvas', href: isDoc ? 'Documents.dc.html' : 'Canvas.dc.html' }; };
+    const view = (t) => {
+      const o = OW[t.owner] || OW.kofi; const tg = TAG[t.tag] || TAG.Launch; const li = linkInfo(t.link); const di = dueInfo(t.date); const C = 2 * Math.PI * 7.5;
+      const done = t.col === 'done'; const ring = done ? '#22c55e' : HL[t.health];
+      return { id: t.id, title: t.title, tag: t.tag, tagBg: tg[0], tagLine: tg[1], tagText: tg[2], link: li.has ? (DOCS[t.link] ? DOCS[t.link] : t.link) : 'No link', linkIcon: li.icon, linkFull: li.full, linkWhere: li.where, href: li.href, linkGo: li.go, hasLink: li.has, noLink: !li.has,
+        health: t.health, dot: HL[t.health], owner: o[0], ini: o[1], ownerColor: o[2], role: o[3], due: di.short, dueLong: di.long, inDays: di.rel, hasRel: !!di.rel, pct: t.pct, pctW: t.pct + '%', ring,
+        dash: (C * t.pct / 100).toFixed(1) + ' ' + C.toFixed(1), priority: t.priority, prioColor: PR[t.priority], descText: t.desc || 'No description yet.', descColor: t.desc ? '#fafafa' : '#737373',
+        colName: CM[t.col][1], colDot: CM[t.col][4], strike: done ? 'line-through' : 'none', titleColor: done ? '#a1a1a1' : '#fafafa' };
+    };
+    // moving
+    const moveCard = (tasks, id, col, beforeId) => {
+      const t = tasks.find((x) => x.id === id); if (!t) return tasks;
+      const rest = tasks.filter((x) => x.id !== id); const moved = { ...t, col };
+      const i = beforeId == null ? -1 : rest.findIndex((x) => x.id === beforeId);
+      if (i < 0) rest.push(moved); else rest.splice(i, 0, moved);
+      return rest;
+    };
+    const inCol = (tasks, col) => tasks.filter((x) => x.col === col);
+    const where = (tasks, id) => { const t = tasks.find((x) => x.id === id); const list = inCol(tasks, t.col); return { t, list, i: list.findIndex((x) => x.id === id) }; };
+    const posText = (tasks, id) => { const w = where(tasks, id); return CM[w.t.col][1] + ', position ' + (w.i + 1) + ' of ' + w.list.length; };
+    const dragEnd = () => set({ drag: null, over: null, ghost: null });
+    const doDrop = (p) => {
+      const s = this.state; const d = p ? (p.type === 'card' ? { type: 'card', id: p.id } : { type: 'col', key: p.key }) : s.drag; const o = p ? p.over : s.over; if (!d || !o) return set({ drag: null, over: null, ghost: null });
+      if (d.type === 'card') {
+        const t = s.tasks.find((x) => x.id === d.id); const tasks = moveCard(s.tasks, d.id, o.col, o.before === d.id ? null : o.before);
+        set({ tasks, drag: null, over: null, ghost: null, live: 'Dropped ' + t.title + '. ' + posText(tasks, d.id) + '.' });
+      } else {
+        const ord = s.order.filter((k) => k !== d.key); const i = ord.indexOf(o.col); if (o.col === d.key || i < 0) return set({ drag: null, over: null, ghost: null });
+        const from = s.order.indexOf(d.key), to = s.order.indexOf(o.col); ord.splice(from < to ? i + 1 : i, 0, d.key);
+        set({ order: ord, drag: null, over: null, ghost: null, live: CM[d.key][1] + ' column moved to position ' + (ord.indexOf(d.key) + 1) + ' of 5.' });
+      }
+    };
+    const pk = s.picked;
+    const cols = s.order.map((key) => {
+      const meta = CM[key]; const list = inCol(s.tasks, key);
+      const overHere = s.drag && s.over && s.over.col === key;
+      const colDragging = s.drag && s.drag.type === 'col' && s.drag.key === key;
+      const colPicked = pk && pk.type === 'col' && pk.key === key;
+      const cards = list.map((t) => {
+        const v = view(t); const dragging = s.drag && s.drag.type === 'card' && s.drag.id === t.id; const picked = pk && pk.type === 'card' && pk.id === t.id;
+        return { ...v, op: dragging ? 0.35 : (t.col === 'done' ? 0.7 : 1),
+          shadow: picked ? '0 0 0 2px #a78bfa, 0 12px 28px rgba(0,0,0,.5)' : '0 0 0 1px rgba(255,255,255,.1)', lift: picked ? 'rotate(-1deg) scale(1.02)' : 'none',
+          lineShow: s.drag && s.drag.type === 'card' && s.over && s.over.col === key && s.over.before === t.id && s.drag.id !== t.id ? 'block' : 'none',
+          open: () => { if (s.picked || Date.now() - (this.sp || 0) < 500) return; set({ open: t.id, mode: 'view', pop: null }); },
+          down: (e) => { if (e.button !== 0 || s.picked) return; this.pd = { type: 'card', id: t.id, x: e.clientX, y: e.clientY, started: false }; },
+          keyUp: (e) => { if (e.key === ' ') e.preventDefault(); },
+          key: (e) => {
+            const k = e.key;
+            if (!s.picked) {
+              if (k === ' ') { e.preventDefault(); this.sp = Date.now(); set({ picked: { type: 'card', id: t.id, snap: s.tasks }, pop: null, live: 'Picked up ' + t.title + '. ' + posText(s.tasks, t.id) + '. Use the arrow keys to move it, Space to drop, Escape to cancel.' }); }
+              return;
+            }
+            if (s.picked.type !== 'card' || s.picked.id !== t.id) return;
+            if ([' ', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(k) < 0) return;
+            e.preventDefault(); this.sp = Date.now();
+            if (k === ' ' || k === 'Enter') return set({ picked: null, live: 'Dropped ' + t.title + '. ' + posText(s.tasks, t.id) + '.' });
+            if (k === 'Escape') { refocus(e, '[data-card="' + t.id + '"]'); return set({ tasks: s.picked.snap, picked: null, live: 'Move cancelled. ' + t.title + ' is back in ' + posText(s.picked.snap, t.id) + '.' }); }
+            const w = where(s.tasks, t.id); let tasks = s.tasks;
+            if (k === 'ArrowLeft' || k === 'ArrowRight') {
+              const ci = s.order.indexOf(t.col) + (k === 'ArrowLeft' ? -1 : 1); if (ci < 0 || ci >= s.order.length) return;
+              const nc = s.order[ci]; const target = inCol(s.tasks, nc); tasks = moveCard(s.tasks, t.id, nc, target[w.i] ? target[w.i].id : null);
+            } else if (k === 'ArrowUp') { if (w.i === 0) return; tasks = moveCard(s.tasks, t.id, t.col, w.list[w.i - 1].id); }
+            else { if (w.i >= w.list.length - 1) return; tasks = moveCard(s.tasks, t.id, t.col, w.list[w.i + 2] ? w.list[w.i + 2].id : null); }
+            refocus(e, '[data-card="' + t.id + '"]');
+            set({ tasks, live: t.title + ', ' + posText(tasks, t.id) + '.' });
+          } };
+      });
+      return { key, name: meta[0], label: meta[1], bg: meta[2], count: list.length, cards, empty: list.length === 0,
+        shadow: overHere ? '0 0 0 2px rgba(167,139,250,.7)' : (colPicked ? '0 0 0 2px #a78bfa' : '0 0 0 1px ' + meta[3]), op: colDragging ? 0.45 : 1,
+        endLine: s.drag && s.drag.type === 'card' && overHere && s.over.before == null && list.length ? 'block' : 'none',
+        picked: colPicked ? 'true' : 'false', handleRing: colPicked ? '0 0 0 2px #a78bfa' : 'none', handleFg: colPicked ? '#ede9fe' : '#737373',
+        down: (e) => { if (e.button !== 0 || s.picked) return; stop(e); this.pd = { type: 'col', key, x: e.clientX, y: e.clientY, started: false }; },
+        key2: (e) => {
+          const k = e.key;
+          if (!s.picked) { if (k === ' ' || k === 'Enter') { e.preventDefault(); set({ picked: { type: 'col', key, snap: s.order }, live: 'Picked up the ' + meta[1] + ' column, position ' + (s.order.indexOf(key) + 1) + ' of 5. Use left and right to move it, Space to drop, Escape to cancel.' }); } return; }
+          if (s.picked.type !== 'col' || s.picked.key !== key) return;
+          if ([' ', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight'].indexOf(k) < 0) return;
+          e.preventDefault();
+          if (k === ' ' || k === 'Enter') return set({ picked: null, live: meta[1] + ' column dropped at position ' + (s.order.indexOf(key) + 1) + ' of 5.' });
+          if (k === 'Escape') { refocus(e, '[data-colh="' + key + '"]'); return set({ order: s.picked.snap, picked: null, live: 'Move cancelled.' }); }
+          const i = s.order.indexOf(key); const j = i + (k === 'ArrowLeft' ? -1 : 1); if (j < 0 || j >= s.order.length) return;
+          const ord = s.order.slice(); ord.splice(i, 1); ord.splice(j, 0, key); refocus(e, '[data-colh="' + key + '"]');
+          set({ order: ord, live: meta[1] + ' column, position ' + (j + 1) + ' of 5.' });
+        } };
+    });
+    const onMove = (e) => {
+      const p = this.pd; if (!p) return;
+      if (!p.started) { if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 6) return; p.started = true; }
+      const root = e.currentTarget; const rn = root.getRootNode ? root.getRootNode() : document; const fp = rn.elementFromPoint ? rn : document;
+      const el = fp.elementFromPoint(e.clientX, e.clientY); let colEl = el && el.closest ? el.closest('[data-col]') : null; if (!colEl && fp.querySelectorAll) { const cs = fp.querySelectorAll('[data-col]'); for (let i = 0; i < cs.length; i++) { const cr = cs[i].getBoundingClientRect(); if (e.clientX >= cr.left && e.clientX <= cr.right && e.clientY >= cr.top) { colEl = cs[i]; break; } } } const cardEl = el && el.closest ? el.closest('[data-card]') : null;
+      let over = null;
+      if (colEl) {
+        const col = colEl.getAttribute('data-col');
+        if (p.type === 'card' && cardEl) { const id = Number(cardEl.getAttribute('data-card')); const rr = cardEl.getBoundingClientRect(); const list = inCol(s.tasks, col).filter((x) => x.id !== p.id); const i = list.findIndex((x) => x.id === id);
+          over = { col, before: e.clientY < rr.top + rr.height / 2 ? id : (list[i + 1] ? list[i + 1].id : null) }; }
+        else over = { col, before: null };
+      }
+      p.over = over; const r = root.getBoundingClientRect(); const k = root.offsetWidth / (r.width || 1);
+      set({ drag: p.type === 'card' ? { type: 'card', id: p.id } : { type: 'col', key: p.key }, over, ghost: { x: (e.clientX - r.left) * k + 12, y: (e.clientY - r.top) * k + 8 }, pop: null });
+    };
+    const onUp = () => { const p = this.pd; this.pd = null; if (!p || !p.started) return; this.sp = Date.now(); doDrop(p); };
+    const onLeave = () => { if (this.pd) { this.pd = null; set({ drag: null, over: null, ghost: null }); } };
+    let ghost = null;
+    if (s.drag && s.ghost) {
+      if (s.drag.type === 'card') { const t = s.tasks.find((x) => x.id === s.drag.id); const g = TAG[t.tag] || TAG.Launch; ghost = { title: t.title, tag: t.tag, tagBg: g[0], tagLine: g[1], tagText: g[2], sub: s.over ? 'Drop in ' + CM[s.over.col][1] : 'Drop on a column', w: '260px' }; }
+      else ghost = { title: CM[s.drag.key][1] + ' column', tag: CM[s.drag.key][0].split('.')[0], tagBg: '#262626', tagLine: 'rgba(255,255,255,.12)', tagText: '#e5e5e5', sub: s.over ? 'Move before ' + CM[s.over.col][1] : 'Drop on a column', w: '220px' };
+      ghost.x = s.ghost.x + 'px'; ghost.y = s.ghost.y + 'px';
+    }
+    let moveText = '';
+    if (pk && pk.type === 'card') { const w = where(s.tasks, pk.id); moveText = 'Moving “' + w.t.title + '” · ' + CM[w.t.col][1] + ' · ' + (w.i + 1) + ' of ' + w.list.length; }
+    if (pk && pk.type === 'col') moveText = 'Moving the ' + CM[pk.key][1] + ' column · ' + (s.order.indexOf(pk.key) + 1) + ' of 5';
+    // sheet + form
+    const cur = s.tasks.find((t) => t.id === s.open);
+    const blank = { title: '', tag: 'Research', link: '', health: 'Not started', col: 'backlog', owner: 'kofi', date: '', pct: 0, priority: 'Medium', desc: '' };
+    const fv = s.form || blank;
+    const isNew = s.mode === 'new';
+    const setF = (o) => set({ form: { ...fv, ...o }, dd: null });
+    const upd = (k) => (e) => set({ form: { ...fv, [k]: e.target.value } });
+    const strip = (x) => x ? JSON.stringify([x.title, x.desc, x.col, x.tag, x.priority, x.health, x.owner, x.date, x.pct, x.link]) : '';
+    const changed = isNew ? !!fv.title.trim() : strip(fv) !== strip(s.orig);
+    const di = dueInfo(fv.date);
+    const f = { ...fv, titleCount: fv.title.length, descCount: fv.desc.length, dateLabel: fv.date === 'waiting' ? 'Waiting on finance' : (fv.date ? di.long : 'Pick a date'), dateColor: fv.date ? '#fafafa' : '#737373',
+      onTitle: upd('title'), onDesc: upd('desc'),
+      minus: () => set({ form: { ...fv, pct: Math.max(0, fv.pct - 5) } }), plus: () => set({ form: { ...fv, pct: Math.min(100, fv.pct + 5) } }) };
+    const lead = { dot: (c) => 'display: block; width: 8px; height: 8px; border-radius: 50%; flex: none; background: ' + c, none: 'display: none', avatar: (c) => 'width: 20px; height: 20px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 8.5px; font-weight: 600; color: #fff; background: ' + c };
+    const chip = (k) => { const g = TAG[k]; return 'display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 6px; font-size: 11.5px; font-weight: 500; border: 1px solid ' + g[1] + '; background: ' + g[0] + '; color: ' + g[2]; };
+    const opt = (o) => ({ lead: o.lead || lead.none, ini: o.ini || '', icon: o.icon || '', iconColor: o.iconColor || '#a1a1a1', label: o.label, labelStyle: o.labelStyle || '', sub: o.sub || '', hasSub: !!o.sub, value: o.value });
+    const FD = {
+      col: ['Status', ['backlog', 'todo', 'progress', 'review', 'done'].map((k) => opt({ value: k, label: CM[k][1], lead: lead.dot(CM[k][4]) }))],
+      tag: ['Tag', Object.keys(TAG).map((k) => opt({ value: k, label: k, labelStyle: chip(k) }))],
+      priority: ['Priority', ['Urgent', 'High', 'Medium', 'Low'].map((k) => opt({ value: k, label: k, icon: ic.flag, iconColor: PR[k] }))],
+      health: ['Health', Object.keys(HL).map((k) => opt({ value: k, label: k, lead: lead.dot(HL[k]) }))],
+      owner: ['Owner', Object.keys(OW).map((k) => opt({ value: k, label: OW[k][0], sub: OW[k][3], lead: lead.avatar(OW[k][2]), ini: OW[k][1] }))]
+    };
+    const LINK = [{ head: '', opts: [opt({ value: '', label: 'No link', icon: ic.unlink })] }, { head: 'Launch Map', opts: FRAMES.map((k) => opt({ value: k, label: k, icon: ic.frame })) }, { head: 'Documents', opts: Object.keys(DOCS).map((k) => opt({ value: k, label: DOCS[k], icon: ic.doc })) }];
+    const mkField = (key, name, groups, span, up) => {
+      const all = groups.reduce((a, g) => a.concat(g.opts), []); const curO = all.find((o) => o.value === fv[key]) || all[0]; const open = s.dd === key;
+      return { key, name, span, open, aria: open ? 'true' : 'false', z: open ? 8 : 1, top: up ? 'auto' : '62px', bottom: up ? '42px' : 'auto', cur: curO,
+        toggle: () => set({ dd: open ? null : key, cal: null }),
+        groups: groups.map((g) => ({ head: g.head, hasHead: !!g.head, opts: g.opts.map((o) => ({ ...o, on: o.value === fv[key] ? 'true' : 'false', check: o.value === fv[key] ? 1 : 0, bg: o.value === fv[key] ? '#262626' : 'transparent', pick: () => setF({ [key]: o.value }) })) })) };
+    };
+    const fieldsA = [mkField('col', 'Status', [{ head: '', opts: FD.col[1] }], 'span 1'), mkField('tag', 'Tag', [{ head: '', opts: FD.tag[1] }], 'span 1'), mkField('priority', 'Priority', [{ head: '', opts: FD.priority[1] }], 'span 1'), mkField('health', 'Health', [{ head: '', opts: FD.health[1] }], 'span 1'), mkField('owner', 'Owner', [{ head: '', opts: FD.owner[1] }], '1 / -1')];
+    const fieldsB = [mkField('link', 'Linked to', LINK, '1 / -1', true)];
+    // calendar
+    const base = s.cal || (() => { const d = fv.date && fv.date !== 'waiting' ? fv.date.split('-').map(Number) : [2026, 12]; return { y: d[0], m: d[1] - 1 }; })();
+    const first = Date.UTC(base.y, base.m, 1); const start = first - new Date(first).getUTCDay() * 864e5;
+    const weeks = [0, 1, 2, 3, 4, 5].map((w) => ({ days: [0, 1, 2, 3, 4, 5, 6].map((d) => { const t = start + (w * 7 + d) * 864e5; const dt = new Date(t); const v = iso(t); const on = fv.date === v; const inM = dt.getUTCMonth() === base.m;
+      return { n: dt.getUTCDate(), aria: DAY[dt.getUTCDay()] + ', ' + MON[dt.getUTCMonth()] + ' ' + dt.getUTCDate() + ', ' + dt.getUTCFullYear(), on: on ? 'true' : 'false', bg: on ? '#e5e5e5' : 'transparent', fg: on ? '#171717' : (inM ? '#e5e5e5' : '#525252'), ring: t === today && !on ? 'inset 0 0 0 1px rgba(255,255,255,.35)' : 'none', pick: () => set({ form: { ...fv, date: v }, cal: null }) }; }) }));
+    const calOpen = !!s.cal;
+    const save = () => {
+      if (!changed) return;
+      if (isNew) { const id = s.tasks.length ? Math.max(...s.tasks.map((t) => t.id)) + 1 : 0; set({ tasks: [...s.tasks, { ...fv, id }], mode: 'view', form: null, orig: null, open: id, dd: null, cal: null, toast: toastFor({ title: 'Task created', sub: fv.title + ' · ' + CM[fv.col][1], undo: true, undoId: id }) }); }
+      else set({ tasks: s.tasks.map((t) => (t.id === fv.id ? { ...fv } : t)), mode: 'view', form: null, orig: null, dd: null, cal: null, toast: toastFor({ title: 'Task saved', sub: fv.title, undo: false }) });
+    };
+    // chrome
+    const pop = { help: s.pop === 'help', profile: s.pop === 'profile', share: s.pop === 'share' };
+    const tg = (k) => () => set({ pop: s.pop === k ? null : k, accessOpen: false });
+    const KEYS = [['Open card', ['Enter']], ['Pick up card or column', ['Space']], ['Move right', ['→']], ['Move left', ['←']], ['Move card down', ['↓']], ['Move card up', ['↑']], ['Drop', ['Space']], ['Cancel move', ['Esc']]];
+    const PI = [['Profile', 'profile', 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M12 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0', '⇧⌘P'], ['Workspace', 'workspace', 'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z M10 6h4 M10 10h4 M10 14h4', ''], ['Team', 'team', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75', ''], ['Billing', 'billing', 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M2 10h20', ''], ['Preferences', 'preferences', 'M20 7h-9 M14 17H5 M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', '']];
+    const TH = [['System', 'system', 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M8 21h8 M12 17v4'], ['Light', 'light', 'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41'], ['Dark', 'dark', 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z']];
+    return {
+      ic, cols, total: s.tasks.length, onMove, onUp, onLeave, hasGhost: !!ghost, ghost: ghost || { title: '', tag: '', tagBg: '', tagLine: '', tagText: '', sub: '', x: '0', y: '0', w: '0' }, rootCursor: s.drag ? 'grabbing' : 'auto', live: s.live, moving: !!pk, moveText,
+      sheetOpen: s.open !== null || isNew, isView: s.mode === 'view' && !!cur, isForm: s.mode === 'edit' || isNew, sheetLabel: isNew ? 'New task' : (s.mode === 'edit' ? 'Edit task' : (cur ? cur.title : 'Task')),
+      t: cur ? view(cur) : view(s.tasks[0]), f, fieldsA, fieldsB, dd: !!s.dd || calOpen, closeDd: () => set({ dd: null, cal: null }),
+      calOpen, calAria: calOpen ? 'true' : 'false', calZ: calOpen ? 8 : 1, togCal: () => set({ cal: calOpen ? null : base, dd: null }), calTitle: MONL[base.m] + ' ' + base.y, wd: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], weeks,
+      calPrev: () => set({ cal: base.m === 0 ? { y: base.y - 1, m: 11 } : { y: base.y, m: base.m - 1 } }), calNext: () => set({ cal: base.m === 11 ? { y: base.y + 1, m: 0 } : { y: base.y, m: base.m + 1 } }),
+      calToday: () => set({ form: { ...fv, date: iso(today) }, cal: null }), calClear: () => set({ form: { ...fv, date: '' }, cal: null }),
+      formTitle: isNew ? 'New task' : 'Edit task', formSub: isNew ? 'Add a task to the Smart Invoices launch.' : 'Change the task and save it to the board.', saveLabel: isNew ? 'Create task' : 'Save changes',
+      saveOff: !changed, saveNote: isNew ? (changed ? '' : 'Add a title to create the task.') : (changed ? 'Unsaved changes' : 'No changes yet'),
+      close: () => set({ open: null, mode: 'view', form: null, orig: null, dd: null, cal: null }),
+      edit: () => set({ mode: 'edit', form: { ...cur }, orig: { ...cur }, dd: null, cal: null }),
+      newTask: () => set({ open: null, mode: 'new', form: { ...blank }, orig: null, pop: null, dd: null, cal: null }),
+      cancel: () => set(isNew ? { mode: 'view', form: null, open: null, dd: null, cal: null } : { mode: 'view', form: null, orig: null, dd: null, cal: null }),
+      save,
+      pop, tog: { help: tg('help'), profile: tg('profile'), share: tg('share') }, closePop: () => set({ pop: null }),
+      keys: KEYS.map((k) => ({ name: k[0], keys: k[1] })),
+      helpAria: pop.help ? 'true' : 'false', helpBg: pop.help ? '#262626' : 'transparent', profileAria: pop.profile ? 'true' : 'false', profileRing: pop.profile ? '0 0 0 2px #0a0a0a, 0 0 0 3px #a1a1a1' : 'none',
+      shareAria: pop.share ? 'true' : 'false', shareBg: pop.share ? '#262626' : '#171717',
+      profileItems: PI.map((p) => ({ name: p[0], icon: p[2], kb: p[3], open: () => set({ pop: null, settings: p[1] }) })),
+      themes: TH.map((x) => ({ name: x[0], icon: x[2], on: s.theme === x[1] ? 'true' : 'false', bg: s.theme === x[1] ? '#262626' : 'transparent', fg: s.theme === x[1] ? '#fafafa' : '#a1a1a1', pick: () => set({ theme: x[1] }) })),
+      settingsOpen: !!s.settings, settingsSec: s.settings || 'profile', closeSettings: (r) => set({ settings: null, toast: r === 'saved' ? toastFor({ title: 'Settings saved', sub: 'Changes apply right away.', undo: false }) : s.toast }),
+      ai: s.ai, toggleAi: () => set({ ai: !s.ai, pop: null }), aiAria: s.ai ? 'true' : 'false', aiBtnBg: s.ai ? '#262626' : '#171717', mainPadR: s.ai ? '376px' : '16px',
+      copyLink: () => set({ copied: true }), copyIcon: s.copied ? ic.check : ic.copy, togAccess: () => set({ accessOpen: !s.accessOpen }), accessOpen: s.accessOpen, accessAria: s.accessOpen ? 'true' : 'false', accessLabel: s.access === 'edit' ? 'Can edit' : 'View only',
+      accessOpts: [['edit', 'Can edit'], ['view', 'View only']].map((a) => ({ name: a[1], on: s.access === a[0] ? 'true' : 'false', check: s.access === a[0] ? 1 : 0, pick: () => set({ access: a[0], accessOpen: false }) })),
+      previewAria: s.preview ? 'true' : 'false', togPreview: () => set({ preview: !s.preview }), previewBg: s.preview ? '#22c55e' : '#404040', previewKnob: s.preview ? '16px' : '2px',
+      hasToast: !!s.toast, toast: s.toast || { title: '', sub: '', undo: false }, toastClose: () => set({ toast: null }),
+      toastUndo: () => { const t = s.toast || {}; if (t.undoId != null) set({ tasks: s.tasks.filter((x) => x.id !== t.undoId), open: null, toast: null }); else set({ toast: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

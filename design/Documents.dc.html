@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trodas Mesh · Documents</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+*{box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:inherit;color:inherit}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#a1a1a1}
+.nav:hover,.ib:hover{background:#262626;color:#fafafa}
+.btn{height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#171717;color:#fafafa;font:500 13px Inter,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#262626}
+.ib{width:28px;height:28px;border:0;border-radius:7px;background:transparent;color:#d4d4d4;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:disabled{color:#525252;cursor:default;background:transparent}
+.pn{background:#171717;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 12px 32px rgba(0,0,0,.5)}
+.mi{width:100%;display:flex;align-items:center;gap:8px;padding:6px 8px;border:0;border-radius:6px;background:transparent;font:13px Inter,sans-serif;text-align:left;cursor:pointer;color:#e5e5e5}
+.mi:hover{background:#262626}
+.mi:disabled{opacity:.45;cursor:default;background:transparent}
+.sec{color:#737373;font-size:11.5px;font-weight:500;padding:6px 8px 4px}
+.kb{margin-left:auto;color:#737373;font-size:11px;padding-left:10px}
+.ovl,.ovl>div{pointer-events:none}
+.ovl>div>*{pointer-events:auto}
+.kbd{min-width:20px;height:20px;padding:0 5px;border-radius:4px;background:#262626;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08);font:500 11px/20px Inter;text-align:center;color:#d4d4d4}
+.tg{width:32px;height:18px;border-radius:9px;border:0;cursor:pointer;position:relative;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.blk{position:relative}
+.gut{opacity:0;transition:opacity .12s}
+.blk:hover>.gut,.blk:focus-within>.gut,.gut.on{opacity:1}
+.gb{width:24px;height:24px;border:0;border-radius:6px;background:transparent;color:#737373;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.gb:hover,.gb:focus-visible{background:rgba(255,255,255,.08);color:#d4d4d4}
+[contenteditable="true"]{caret-color:#fafafa}
+[data-ce] ::selection,[data-ce]::selection,[data-title]::selection{background:rgba(96,165,250,.35)}
+.tbb{height:28px;min-width:28px;border:0;border-radius:6px;background:transparent;color:#d4d4d4;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0 6px;font:500 13px Inter,sans-serif}
+.tbb:hover{background:#262626;color:#fafafa}
+.tocb{display:block;width:100%;border:0;background:transparent;color:#d4d4d4;padding:3px 0;text-align:left;cursor:pointer;font:inherit}
+.tocb:hover{color:#fafafa;text-decoration:underline;text-underline-offset:3px}
+.rail .rx{display:none}
+.rail:hover .rx,.rail:focus-within .rx{display:block}
+.rail:hover .dash,.rail:focus-within .dash{display:none}
+</style>
+</helmet>
+<div style="display: flex; min-height: 100vh; background: #0a0a0a; color: #fafafa; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; position: relative">
+  <nav aria-label="Sections" style="width: 48px; flex: none; border-right: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 4px; position: sticky; top: 0; height: 100vh">
+    <a href="Main.dc.html" aria-label="Trodas Mesh home" style="width: 30px; height: 30px; border-radius: 8px; background: #fafafa; color: #0a0a0a; display: flex; align-items: center; justify-content: center; margin-bottom: 14px">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round"><path d="M5 6h14M12 6v13M5 6l7 7 7-7"></path></svg>
+    </a>
+    <a href="Main.dc.html" class="nav" aria-label="Home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.home}}"></path></svg></a>
+    <a href="Templates.dc.html" class="nav" aria-label="Templates"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.templates}}"></path></svg></a>
+    <a href="Canvas.dc.html" class="nav" aria-label="Canvas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.shapes}}"></path></svg></a>
+    <div style="width: 20px; height: 1px; background: rgba(255,255,255,.12); margin: 6px 0"></div>
+    <a href="Projects.dc.html" class="nav" aria-label="Projects"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.folder}}"></path></svg></a>
+    <a href="Documents.dc.html" class="nav" aria-label="Documents" aria-current="page" style="background: #262626; color: #fafafa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.doc}}"></path></svg></a>
+    <div style="flex: 1"></div>
+    <button class="nav" aria-label="Doc shortcuts" aria-expanded="{{helpAria}}" onClick="{{tog.help}}" style="border: 0; background: {{helpBg}}; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.help}}"></path></svg></button>
+    <button aria-label="Open profile for Jordan Hale" aria-expanded="{{profileAria}}" onClick="{{tog.profile}}" style="box-shadow: {{profileRing}}; width: 28px; height: 28px; border-radius: 8px; border: 0; background: #9333ea; font-size: 11px; font-weight: 600; cursor: pointer; margin-top: 4px">JH</button>
+  </nav>
+
+  <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding-right: {{mainPad}}">
+    <header style="height: 48px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 16px; border-bottom: 1px solid rgba(255,255,255,.1); position: sticky; top: 0; background: #0a0a0a; z-index: 10">
+      <div style="flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0"><h1 style="margin: 0; font-size: 14px; font-weight: 600">Documents</h1><span style="color: #737373; font-size: 12px">· {{savedLabel}}</span></div>
+      <sc-if value="{{hasHere}}" hint-placeholder-val="{{ true }}">
+        <button aria-label="{{hereLabel}}" aria-expanded="{{peopleAria}}" onClick="{{tog.people}}" style="display: flex; padding: 3px 4px; border: 0; border-radius: 8px; background: transparent; cursor: pointer">
+          <sc-for list="{{heads}}" as="hd" hint-placeholder-count="4"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; background: {{hd.c}}; box-shadow: 0 0 0 2px #0a0a0a; font-size: 9px; font-weight: 600; color: #fff; display: flex; align-items: center; justify-content: center; margin-right: -6px">{{hd.ini}}</span></sc-for>
+          <span style="width: 6px"></span>
+        </button>
+      </sc-if>
+      <button class="btn" aria-expanded="{{aiAria}}" onClick="{{toggleAi}}" style="background: {{aiBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.sparkles}}"></path></svg>Ask AI</button>
+      <button class="btn" aria-expanded="{{shareAria}}" onClick="{{tog.share}}" style="background: {{shareBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.share}}"></path></svg>Share</button>
+      <div role="group" aria-label="Mode" style="display: flex; padding: 2px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.12)">
+        <button class="ib" aria-label="Edit" aria-pressed="{{editOn}}" onClick="{{setEdit}}" style="width: 26px; height: 26px; background: {{editBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z M15 5l4 4"></path></svg></button>
+        <button class="ib" aria-label="View" aria-pressed="{{viewOn}}" onClick="{{setView}}" style="width: 26px; height: 26px; background: {{viewBg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0 M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg></button>
+      </div>
+      <div role="group" aria-label="History" style="display: flex">
+        <button class="ib" aria-label="Undo" title="Undo · Ctrl Z" disabled="{{undoOff}}" onClick="{{undo}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M9 14L4 9l5-5 M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
+        <button class="ib" aria-label="Redo" title="Redo · Ctrl Shift Z" disabled="{{redoOff}}" onClick="{{redo}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M15 14l5-5-5-5 M20 9H9.5a5.5 5.5 0 0 0 0 11H13"></path></svg></button>
+      </div>
+      <span style="width: 1px; height: 18px; background: rgba(255,255,255,.12)"></span>
+      <button class="ib" aria-label="Doc options" aria-expanded="{{menuAria}}" onClick="{{togMenu}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0 M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0"></path></svg></button>
+    </header>
+
+    <div style="flex: 1; display: flex; position: relative">
+      <main style="flex: 1; min-width: 0; padding: 32px 24px 220px 80px">
+        <article aria-label="{{doc.title}}" onPointerUp="{{onUp}}" onKeyUp="{{onUp}}" style="max-width: {{maxW}}; margin: 0 auto; font-size: {{fontSize}}; line-height: 1.65; color: #e5e5e5; position: relative">
+
+          <sc-if value="{{titleA}}" hint-placeholder-val="{{ true }}">
+            <div style="position: relative; margin: 0 0 18px">
+              <sc-if value="{{titleEmpty}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; font-size: 1.85em; line-height: 1.2; font-weight: 700; color: #404040; pointer-events: none">Untitled</span></sc-if>
+              <h1 data-title="1" role="heading" aria-level="1" contenteditable="{{ceOn}}" spellcheck="false" onBlur="{{titleBlur}}" onKeyDown="{{titleKey}}" onInput="{{titleInput}}" style="margin: 0; font-size: 1.85em; line-height: 1.2; color: #fafafa; font-weight: 700; outline: 0; white-space: pre-wrap; min-height: 1.2em; display: block">{{doc.title}}</h1>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{titleB}}" hint-placeholder-val="{{ false }}">
+            <div style="position: relative; margin: 0 0 18px">
+              <sc-if value="{{titleEmpty}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; font-size: 1.85em; line-height: 1.2; font-weight: 700; color: #404040; pointer-events: none">Untitled</span></sc-if>
+              <div data-title="1" role="heading" aria-level="1" contenteditable="{{ceOn}}" spellcheck="false" onBlur="{{titleBlur}}" onKeyDown="{{titleKey}}" onInput="{{titleInput}}" style="margin: 0; font-size: 1.85em; line-height: 1.2; color: #fafafa; font-weight: 700; outline: 0; white-space: pre-wrap; min-height: 1.2em; display: block">{{doc.title}}</div>
+            </div>
+          </sc-if>
+          <sc-for list="{{blocks}}" as="b" hint-placeholder-count="12">
+            <div class="blk" data-bid="{{b.id}}" style="{{b.wrap}}">
+              <sc-if value="{{b.gut}}" hint-placeholder-val="{{ true }}">
+                <div class="gut {{b.gutOn}}" data-keep="1" style="position: absolute; left: -56px; top: {{b.gutTop}}; display: flex; gap: 2px; font-size: 14px; line-height: 1">
+                  <button class="gb" aria-label="Add a block below" title="Add a block below" onMouseDown="{{keep}}" onClick="{{b.plus}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 15px; height: 15px"><path d="{{ic.plus}}"></path></svg></button>
+                  <button class="gb" aria-label="Block actions" title="Block actions · Ctrl /" aria-haspopup="menu" aria-expanded="{{b.menuAria}}" onMouseDown="{{keep}}" onClick="{{b.openMenu}}" onKeyDown="{{b.hkey}}" style="cursor: grab"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 15px; height: 15px"><path d="{{ic.grip}}"></path></svg></button>
+                </div>
+              </sc-if>
+
+          <sc-if value="{{b.textA}}" hint-placeholder-val="{{ true }}">
+            <div style="{{b.row}}">
+              <sc-if value="{{b.bullet}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 16px; flex: none; text-align: center; color: #a1a1a1">•</span></sc-if>
+              <sc-if value="{{b.numbered}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="min-width: 16px; flex: none; color: #a1a1a1; font-variant-numeric: tabular-nums">{{b.num}}</span></sc-if>
+              <sc-if value="{{b.todo}}" hint-placeholder-val="{{ false }}"><input type="checkbox" aria-label="{{b.plainText}}" checked="{{b.done}}" disabled="{{b.locked}}" onChange="{{b.flip}}" style="margin: 0.36em 0 0; width: 15px; height: 15px; flex: none; accent-color: #e5e5e5; cursor: pointer"></sc-if>
+              <div style="position: relative; flex: 1; min-width: 0">
+                <sc-if value="{{b.showPh}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; color: #525252; pointer-events: none; white-space: nowrap; overflow: hidden; max-width: 100%">{{b.ph}}</span></sc-if>
+                <div data-ce="{{b.id}}" data-g="{{b.gk}}" contenteditable="{{b.ce}}" spellcheck="false" role="{{b.role}}" aria-level="{{b.level}}" onInput="{{b.input}}" onKeyDown="{{b.key}}" onFocus="{{b.focus}}" onBlur="{{b.blur}}" style="display: block; margin: 0; {{b.css}}"><sc-for list="{{b.spans}}" as="sp" hint-placeholder-count="2"><sc-if value="{{sp.link}}" hint-placeholder-val="{{ false }}"><a href="{{sp.href}}" target="{{sp.target}}" data-s="{{sp.i}}" style="{{sp.css}}">{{sp.t}}</a></sc-if><sc-if value="{{sp.plain}}" hint-placeholder-val="{{ true }}"><span data-s="{{sp.i}}" contenteditable="{{sp.ce}}" style="{{sp.css}}">{{sp.t}}</span></sc-if></sc-for></div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{b.textB}}" hint-placeholder-val="{{ false }}">
+            <div style="{{b.row}}">
+              <sc-if value="{{b.bullet}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 16px; flex: none; text-align: center; color: #a1a1a1">•</span></sc-if>
+              <sc-if value="{{b.numbered}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="min-width: 16px; flex: none; color: #a1a1a1; font-variant-numeric: tabular-nums">{{b.num}}</span></sc-if>
+              <sc-if value="{{b.todo}}" hint-placeholder-val="{{ false }}"><input type="checkbox" aria-label="{{b.plainText}}" checked="{{b.done}}" disabled="{{b.locked}}" onChange="{{b.flip}}" style="margin: 0.36em 0 0; width: 15px; height: 15px; flex: none; accent-color: #e5e5e5; cursor: pointer"></sc-if>
+              <div style="position: relative; flex: 1; min-width: 0">
+                <sc-if value="{{b.showPh}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 0; top: 0; color: #525252; pointer-events: none; white-space: nowrap; overflow: hidden; max-width: 100%">{{b.ph}}</span></sc-if>
+                <section data-ce="{{b.id}}" data-g="{{b.gk}}" contenteditable="{{b.ce}}" spellcheck="false" role="{{b.role}}" aria-level="{{b.level}}" onInput="{{b.input}}" onKeyDown="{{b.key}}" onFocus="{{b.focus}}" onBlur="{{b.blur}}" style="display: block; margin: 0; {{b.css}}"><sc-for list="{{b.spans}}" as="sp" hint-placeholder-count="2"><sc-if value="{{sp.link}}" hint-placeholder-val="{{ false }}"><a href="{{sp.href}}" target="{{sp.target}}" data-s="{{sp.i}}" style="{{sp.css}}">{{sp.t}}</a></sc-if><sc-if value="{{sp.plain}}" hint-placeholder-val="{{ true }}"><span data-s="{{sp.i}}" contenteditable="{{sp.ce}}" style="{{sp.css}}">{{sp.t}}</span></sc-if></sc-for></section>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{b.codeA}}" hint-placeholder-val="{{ false }}">
+            <div style="position: relative">
+              <sc-if value="{{b.showPh}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 16px; top: 14px; color: #525252; pointer-events: none; font: 400 12.5px/1.6 'JetBrains Mono', monospace">{{b.ph}}</span></sc-if>
+              <pre data-ce="{{b.id}}" data-g="{{b.gk}}" data-code="1" contenteditable="{{b.ce}}" spellcheck="false" aria-label="Code block" onInput="{{b.input}}" onKeyDown="{{b.key}}" onFocus="{{b.focus}}" onBlur="{{b.blur}}" style="margin: 0; min-height: 48px; padding: 14px 16px; border-radius: 10px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.08); font: 400 12.5px/1.6 'JetBrains Mono', monospace; color: #d4d4d4; overflow-x: auto; white-space: pre; outline: 0"><sc-for list="{{b.tokens}}" as="tk" hint-placeholder-count="3"><span style="color: {{tk.c}}">{{tk.t}}</span></sc-for></pre>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{b.codeB}}" hint-placeholder-val="{{ false }}">
+            <div style="position: relative">
+              <sc-if value="{{b.showPh}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 16px; top: 14px; color: #525252; pointer-events: none; font: 400 12.5px/1.6 'JetBrains Mono', monospace">{{b.ph}}</span></sc-if>
+              <div data-ce="{{b.id}}" data-g="{{b.gk}}" data-code="1" contenteditable="{{b.ce}}" spellcheck="false" aria-label="Code block" onInput="{{b.input}}" onKeyDown="{{b.key}}" onFocus="{{b.focus}}" onBlur="{{b.blur}}" style="margin: 0; min-height: 48px; padding: 14px 16px; border-radius: 10px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.08); font: 400 12.5px/1.6 'JetBrains Mono', monospace; color: #d4d4d4; overflow-x: auto; white-space: pre; outline: 0"><sc-for list="{{b.tokens}}" as="tk" hint-placeholder-count="3"><span style="color: {{tk.c}}">{{tk.t}}</span></sc-for></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{b.tableA}}" hint-placeholder-val="{{ false }}">
+            <div style="overflow-x: auto; padding: 1px">
+              <div role="table" aria-label="Table" style="display: grid; grid-template-columns: {{b.cols}}; min-width: 460px; font-size: 0.93em; line-height: 1.45; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); overflow: hidden">
+                <sc-for list="{{b.rows}}" as="r" hint-placeholder-count="3"><div role="row" style="display: contents"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><div role="{{c.role}}" contenteditable="{{c.ce}}" spellcheck="false" onBlur="{{c.commit}}" style="display: block; margin: 0; padding: 8px 12px; min-height: 37px; border-right: {{c.br}}; border-bottom: {{c.bb}}; background: {{c.bg}}; font-weight: {{c.fw}}; outline: 0">{{c.t}}</div></sc-for></div></sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{b.tableB}}" hint-placeholder-val="{{ false }}">
+            <div style="overflow-x: auto; padding: 1px">
+              <div role="table" aria-label="Table" style="display: grid; grid-template-columns: {{b.cols}}; min-width: 460px; font-size: 0.93em; line-height: 1.45; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); overflow: hidden">
+                <sc-for list="{{b.rows}}" as="r" hint-placeholder-count="3"><div role="row" style="display: contents"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><section role="{{c.role}}" contenteditable="{{c.ce}}" spellcheck="false" onBlur="{{c.commit}}" style="display: block; margin: 0; padding: 8px 12px; min-height: 37px; border-right: {{c.br}}; border-bottom: {{c.bb}}; background: {{c.bg}}; font-weight: {{c.fw}}; outline: 0">{{c.t}}</section></sc-for></div></sc-for>
+              </div>
+            </div>
+          </sc-if>
+              <sc-if value="{{b.hr}}" hint-placeholder-val="{{ false }}"><hr style="border: 0; height: 1px; background: rgba(255,255,255,.14); margin: 0"></sc-if>
+              <sc-if value="{{b.toc}}" hint-placeholder-val="{{ false }}">
+                <nav aria-label="Contents" style="font-size: 0.86em; line-height: 1.4; padding: 2px 0">
+                  <div style="color: #a1a1a1; font-size: 0.92em; margin-bottom: 6px">Contents</div>
+                  <sc-for list="{{toc}}" as="tc" hint-placeholder-count="10"><button class="tocb" onClick="{{tc.go}}" style="padding-left: {{tc.pad}}">{{tc.name}}</button></sc-for>
+                </nav>
+              </sc-if>
+
+          <sc-if value="{{b.menu}}" hint-placeholder-val="{{ false }}">
+            <div class="pn" role="menu" aria-label="Block actions" data-keep="1" onMouseDown="{{keep}}" style="position: absolute; left: -54px; top: calc({{b.gutTop}} + 28px); width: 236px; padding: 4px; z-index: 35; font-size: 13px; line-height: 1.3; font-weight: 400; color: #e5e5e5">
+              <div class="sec">{{b.label}}</div>
+              <div style="position: relative">
+                <button class="mi" role="menuitem" aria-haspopup="menu" aria-expanded="{{b.turnAria}}" disabled="{{b.noTurn}}" onClick="{{b.togTurn}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.turn}}"></path></svg>Turn Into<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; margin-left: auto; color: #737373"><path d="{{ic.chev}}"></path></svg></button>
+                <sc-if value="{{b.turnOpen}}" hint-placeholder-val="{{ false }}">
+                  <div class="pn" role="menu" aria-label="Turn into" style="position: absolute; left: calc(100% + 8px); top: -4px; width: 210px; padding: 4px; z-index: 2">
+                    <sc-for list="{{b.turns}}" as="tu" hint-placeholder-count="9"><button class="mi" role="menuitemradio" aria-checked="{{tu.on}}" onClick="{{tu.pick}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{tu.icon}}"></path></svg>{{tu.name}}<span style="margin-left: auto; display: flex; opacity: {{tu.check}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.check}}"></path></svg></span></button></sc-for>
+                  </div>
+                </sc-if>
+              </div>
+              <button class="mi" role="menuitem" onClick="{{b.dup}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.dup}}"></path></svg>Duplicate<span class="kb">Ctrl+D</span></button>
+              <button class="mi" role="menuitem" disabled="{{b.upOff}}" onClick="{{b.up}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.up}}"></path></svg>Move Up<span class="kb">Ctrl+Shift+↑</span></button>
+              <button class="mi" role="menuitem" disabled="{{b.downOff}}" onClick="{{b.down}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.dn}}"></path></svg>Move Down<span class="kb">Ctrl+Shift+↓</span></button>
+              <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+              <button class="mi" role="menuitem" onClick="{{b.del}}" style="color: #fca5a5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.trash}}"></path></svg>Delete</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{b.slash}}" hint-placeholder-val="{{ false }}">
+            <div class="pn" role="listbox" aria-label="Insert block" data-keep="1" onMouseDown="{{keep}}" style="position: absolute; left: 0; top: 100%; margin-top: 4px; width: 330px; max-height: 380px; overflow: auto; padding: 4px; z-index: 36; font-size: 13px; line-height: 1.3; font-weight: 400; color: #e5e5e5; text-align: left">
+              <sc-for list="{{slashGroups}}" as="sg" hint-placeholder-count="2">
+                <div class="sec">{{sg.name}}</div>
+                <sc-for list="{{sg.items}}" as="it" hint-placeholder-count="5"><button class="mi" role="option" aria-selected="{{it.on}}" onClick="{{it.pick}}" style="background: {{it.bg}}; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 7px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; flex: none; color: #d4d4d4"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 15px; height: 15px"><path d="{{it.icon}}"></path></svg></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 500">{{it.name}}</span><span style="display: block; color: #a1a1a1; font-size: 12px">{{it.desc}}</span></span><span style="color: #737373; font: 500 11px 'JetBrains Mono', monospace">{{it.hint}}</span></button></sc-for>
+              </sc-for>
+              <sc-if value="{{b.slashNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 8px; color: #a1a1a1">No blocks match “{{b.slashQ}}”.</div></sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{b.men}}" hint-placeholder-val="{{ false }}">
+            <div class="pn" role="listbox" aria-label="People" data-keep="1" onMouseDown="{{keep}}" style="position: absolute; left: 0; top: 100%; margin-top: 4px; width: 290px; max-height: 340px; overflow: auto; padding: 4px; z-index: 36; font-size: 13px; line-height: 1.3; font-weight: 400; color: #e5e5e5; text-align: left">
+              <div class="sec">People</div>
+              <sc-for list="{{people}}" as="pp" hint-placeholder-count="9"><button class="mi" role="option" aria-selected="{{pp.on}}" onClick="{{pp.pick}}" style="background: {{pp.bg}}; gap: 10px"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: {{pp.c}}; font-size: 10px; font-weight: 600; color: #fff; display: flex; align-items: center; justify-content: center; flex: none">{{pp.ini}}</span><span style="min-width: 0"><span style="display: block; font-weight: 500">{{pp.name}}</span><span style="display: block; color: #a1a1a1; font-size: 12px">{{pp.role}}</span></span></button></sc-for>
+              <sc-if value="{{b.menNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 8px; color: #a1a1a1">No teammate matches that name.</div></sc-if>
+            </div>
+          </sc-if>
+            </div>
+          </sc-for>
+
+          <sc-if value="{{tb}}" hint-placeholder-val="{{ false }}">
+            <div class="pn" role="toolbar" aria-label="Format text" data-keep="1" onMouseDown="{{keep}}" style="position: absolute; left: {{tbX}}; top: {{tbY}}; display: flex; align-items: center; gap: 2px; padding: 4px; z-index: 40; font-size: 13px; line-height: 1.3; font-weight: 400; color: #e5e5e5; white-space: nowrap">
+              <span style="position: relative; display: flex">
+                <button class="tbb" aria-label="Turn into" aria-haspopup="menu" aria-expanded="{{tbTurnAria}}" onClick="{{tbTog.turn}}" style="padding: 0 6px 0 8px">{{tbTurnLabel}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; color: #a1a1a1"><path d="{{ic.down}}"></path></svg></button>
+                <sc-if value="{{tbTurnOpen}}" hint-placeholder-val="{{ false }}">
+                  <div class="pn" role="menu" aria-label="Turn into" style="position: absolute; left: 0; top: 34px; width: 230px; padding: 4px">
+                    <div class="sec">Turn Into</div>
+                    <sc-for list="{{tbTurns}}" as="tt" hint-placeholder-count="4"><button class="mi" role="menuitemradio" aria-checked="{{tt.on}}" onClick="{{tt.pick}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{tt.icon}}"></path></svg>{{tt.name}}<span class="kb">{{tt.kb}}</span><span style="display: flex; opacity: {{tt.check}}; margin-left: 6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.check}}"></path></svg></span></button></sc-for>
+                  </div>
+                </sc-if>
+              </span>
+              <span style="width: 1px; height: 18px; background: rgba(255,255,255,.1); margin: 0 3px"></span>
+              <button class="tbb" aria-label="Bold" title="Bold · Ctrl B" aria-pressed="{{mB.on}}" onClick="{{mB.go}}" style="background: {{mB.bg}}; color: {{mB.fg}}; font-weight: 700">B</button>
+              <button class="tbb" aria-label="Italic" title="Italic · Ctrl I" aria-pressed="{{mI.on}}" onClick="{{mI.go}}" style="background: {{mI.bg}}; color: {{mI.fg}}; font: italic 500 14px Georgia, serif">I</button>
+              <button class="tbb" aria-label="Underline" title="Underline · Ctrl U" aria-pressed="{{mU.on}}" onClick="{{mU.go}}" style="background: {{mU.bg}}; color: {{mU.fg}}; text-decoration: underline; text-underline-offset: 3px">U</button>
+              <button class="tbb" aria-label="Strikethrough" title="Strikethrough" aria-pressed="{{mS.on}}" onClick="{{mS.go}}" style="background: {{mS.bg}}; color: {{mS.fg}}; text-decoration: line-through">S</button>
+              <button class="tbb" aria-label="Inline code" title="Inline code · Ctrl E" aria-pressed="{{mC.on}}" onClick="{{mC.go}}" style="background: {{mC.bg}}; color: {{mC.fg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.code}}"></path></svg></button>
+              <span style="width: 1px; height: 18px; background: rgba(255,255,255,.1); margin: 0 3px"></span>
+              <span style="position: relative; display: flex">
+                <button class="tbb" aria-label="Alignment" aria-haspopup="menu" aria-expanded="{{tbAlignAria}}" onClick="{{tbTog.align}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{alignIcon}}"></path></svg><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px; color: #a1a1a1"><path d="{{ic.down}}"></path></svg></button>
+                <sc-if value="{{tbAlignOpen}}" hint-placeholder-val="{{ false }}">
+                  <div class="pn" role="menu" aria-label="Alignment" style="position: absolute; left: 0; top: 34px; width: 236px; padding: 4px">
+                    <sc-for list="{{aligns}}" as="al" hint-placeholder-count="4"><button class="mi" role="menuitemradio" aria-checked="{{al.on}}" onClick="{{al.pick}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{al.icon}}"></path></svg>{{al.name}}<span class="kb">{{al.kb}}</span><span style="display: flex; opacity: {{al.check}}; margin-left: 6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.check}}"></path></svg></span></button></sc-for>
+                  </div>
+                </sc-if>
+              </span>
+              <span style="position: relative; display: flex">
+                <button class="tbb" aria-label="Highlight" aria-haspopup="dialog" aria-expanded="{{tbHlAria}}" onClick="{{tbTog.hl}}" style="flex-direction: column; gap: 1px; padding: 0 7px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.marker}}"></path></svg><i style="display: block; width: 14px; height: 2px; border-radius: 1px; background: {{hlBar}}"></i></button>
+                <sc-if value="{{tbHlOpen}}" hint-placeholder-val="{{ false }}">
+                  <div class="pn" role="dialog" aria-label="Highlight colour" style="position: absolute; left: 0; top: 34px; padding: 8px; display: flex; flex-direction: column; gap: 8px; width: 180px">
+                    <div style="display: flex; gap: 6px"><sc-for list="{{hls}}" as="hl" hint-placeholder-count="5"><button aria-label="{{hl.name}}" title="{{hl.name}}" aria-pressed="{{hl.on}}" onClick="{{hl.pick}}" style="width: 24px; height: 24px; border-radius: 6px; border: 0; background: {{hl.bg}}; box-shadow: {{hl.ring}}; cursor: pointer"></button></sc-for></div>
+                    <button class="mi" onClick="{{hlClear}}" style="padding: 5px 6px; font-size: 12.5px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; color: #a1a1a1"><path d="M18 6L6 18 M6 6l12 12"></path></svg>Remove highlight</button>
+                  </div>
+                </sc-if>
+              </span>
+              <span style="position: relative; display: flex">
+                <button class="tbb" aria-label="Link" title="Link · Ctrl K" aria-haspopup="dialog" aria-expanded="{{tbLinkAria}}" onClick="{{tbTog.link}}" style="background: {{linkOn}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.link}}"></path></svg></button>
+                <sc-if value="{{tbLinkOpen}}" hint-placeholder-val="{{ false }}">
+                  <div class="pn" role="dialog" aria-label="Link" style="position: absolute; right: 0; top: 34px; padding: 8px; display: flex; gap: 6px; width: 320px">
+                    <label style="flex: 1; min-width: 0"><span class="sr">Link address</span><input value="{{linkVal}}" onInput="{{onLink}}" onKeyDown="{{linkKey}}" placeholder="Paste a link" style="width: 100%; height: 30px; padding: 0 8px; border-radius: 7px; border: 0; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.14); font-size: 12.5px; outline: 0"></label>
+                    <button class="btn" onClick="{{linkApply}}" style="background: #e5e5e5; color: #171717">Apply</button>
+                    <button class="btn" aria-label="Remove link" onClick="{{linkRemove}}" style="width: 30px; padding: 0; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.trash}}"></path></svg></button>
+                  </div>
+                </sc-if>
+              </span>
+            </div>
+          </sc-if>
+        </article>
+      </main>
+
+      <aside class="rail" aria-label="Outline" style="position: sticky; top: 48px; align-self: flex-start; width: 48px; flex: none; padding: 26px 16px 0 0; display: flex; flex-direction: column; align-items: flex-end">
+        <div class="dash" aria-hidden="true" style="display: flex; flex-direction: column; align-items: flex-end; gap: 7px; padding: 4px 0">
+          <sc-for list="{{rail}}" as="rl" hint-placeholder-count="12"><i style="display: block; height: 2px; border-radius: 1px; width: {{rl.w}}; background: {{rl.c}}"></i></sc-for>
+        </div>
+        <nav class="rx pn" aria-label="On this page" style="width: 220px; padding: 6px; font-size: 12.5px; margin-right: -4px">
+          <div class="sec">On this page</div>
+          <sc-for list="{{toc}}" as="tc" hint-placeholder-count="10"><button class="mi" aria-current="{{tc.on}}" onClick="{{tc.go}}" style="padding-left: {{tc.pad2}}; color: {{tc.color}}; background: {{tc.bg}}; font-size: 12.5px">{{tc.name}}</button></sc-for>
+        </nav>
+      </aside>
+    </div>
+  </div>
+
+  <div class="ovl" style="position: absolute; inset: 0; z-index: 40">
+    <div style="position: sticky; top: 0; height: 100vh">
+      <sc-if value="{{ai}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; top: 48px; right: 0; bottom: 0; width: 360px; max-width: 100%; z-index: 20">
+          <dc-import name="AskAi" scope="documents" embedded="yes" dismiss="{{toggleAi}}" hint-size="360px,100%"></dc-import>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{pop.people}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="dialog" aria-label="{{hereTitle}}" style="position: absolute; right: 250px; top: 44px; width: 300px; padding: 4px; z-index: 40; font-size: 13px">
+          <div class="sec">{{hereTitle}}</div>
+          <sc-for list="{{here}}" as="hr" hint-placeholder-count="4"><button class="mi" onClick="{{hr.go}}" style="gap: 10px"><span aria-hidden="true" style="position: relative; width: 26px; height: 26px; border-radius: 50%; background: {{hr.c}}; font-size: 10px; font-weight: 600; color: #fff; display: flex; align-items: center; justify-content: center; flex: none">{{hr.ini}}<i style="position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: 50%; background: {{hr.dot}}; box-shadow: 0 0 0 2px #171717"></i></span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 500">{{hr.name}}</span><span style="display: block; color: #a1a1a1; font-size: 12px">{{hr.status}} · {{hr.sec}}</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; color: #737373"><path d="{{ic.chev}}"></path></svg></button></sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{pop.share}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="dialog" aria-label="Share Doc" style="position: absolute; right: 108px; top: 44px; width: 340px; padding: 14px; z-index: 40; display: flex; flex-direction: column; gap: 12px; font-size: 13px">
+          <div><div style="font-size: 14px; font-weight: 600">Share Doc</div><div style="color: #a1a1a1; margin-top: 2px">Anyone at Trodas Technologies with the link.</div></div>
+          <div style="display: flex; gap: 6px"><label style="flex: 1; min-width: 0; height: 32px; padding: 0 10px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); display: flex; align-items: center"><span class="sr">Doc link</span><input readonly value="{{shareLink}}" style="width: 100%; border: 0; outline: 0; background: transparent; color: #d4d4d4; font-size: 12.5px"></label><button class="btn" aria-label="Copy link" onClick="{{copyLink}}" style="height: 32px; width: 32px; padding: 0; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{copyIcon}}"></path></svg></button></div>
+          <div style="display: flex; align-items: center; gap: 12px"><span style="flex: 1; font-weight: 500">Link access</span>
+            <span style="position: relative"><button onClick="{{togAccess}}" aria-haspopup="listbox" aria-expanded="{{accessAria}}" style="height: 30px; padding: 0 8px 0 10px; border: 0; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer">{{accessLabel}}<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; color: #a1a1a1"><path d="{{ic.down}}"></path></svg></button>
+              <sc-if value="{{accessOpen}}" hint-placeholder-val="{{ false }}"><div class="pn" role="listbox" aria-label="Link access" style="position: absolute; right: 0; top: 34px; width: 150px; padding: 4px; z-index: 2"><sc-for list="{{accessOpts}}" as="ao" hint-placeholder-count="2"><button class="mi" role="option" aria-selected="{{ao.on}}" onClick="{{ao.pick}}">{{ao.name}}<span style="margin-left: auto; display: flex; opacity: {{ao.check}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.check}}"></path></svg></span></button></sc-for></div></sc-if>
+            </span>
+          </div>
+          <button role="switch" aria-checked="{{previewAria}}" onClick="{{togPreview}}" style="display: flex; align-items: center; gap: 12px; border: 0; background: transparent; text-align: left; cursor: pointer; padding: 0"><span style="flex: 1"><span style="display: block; font-size: 13px; font-weight: 500">View only</span><span style="display: block; color: #a1a1a1; font-size: 12px">See the doc as viewers do.</span></span><span class="tg" aria-hidden="true" style="background: {{previewBg}}"><i style="position: absolute; top: 2px; left: {{previewKnob}}; width: 14px; height: 14px; border-radius: 50%; background: #fafafa; transition: left .15s"></i></span></button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="menu" aria-label="Doc options" style="position: absolute; right: 10px; top: 44px; width: 230px; padding: 4px; z-index: 40">
+          <div class="sec">Doc</div>
+          <button class="mi" role="menuitem" aria-haspopup="menu" aria-expanded="{{openSub}}" onClick="{{togOpenSub}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.folder}}"></path></svg>Open Doc<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; margin-left: auto; color: #737373"><path d="{{ic.chev}}"></path></svg></button>
+          <button class="mi" role="menuitem" onClick="{{newDoc}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.doc}}"></path></svg>New Doc</button>
+          <button class="mi" role="menuitem" aria-haspopup="menu" aria-expanded="{{tplSub}}" onClick="{{togTplSub}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.templates}}"></path></svg>New from Template<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px; margin-left: auto; color: #737373"><path d="{{ic.chev}}"></path></svg></button>
+          <button class="mi" role="menuitem" onClick="{{rename}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>Rename</button>
+          <button class="mi" role="menuitem" onClick="{{dupDoc}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.copy}}"></path></svg>Duplicate</button>
+          <button class="mi" role="menuitem" onClick="{{copyLinkDoc}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.link}}"></path></svg>Copy Link</button>
+          <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+          <div class="sec">Display</div>
+          <button class="mi" role="menuitemcheckbox" aria-checked="{{wideOn}}" onClick="{{togWide}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="M8 3H5a2 2 0 0 0-2 2v3 M21 8V5a2 2 0 0 0-2-2h-3 M3 16v3a2 2 0 0 0 2 2h3 M16 21h3a2 2 0 0 0 2-2v-3"></path></svg>Full Width<span style="margin-left: auto; display: flex; opacity: {{wideCheck}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.check}}"></path></svg></span></button>
+          <button class="mi" role="menuitemcheckbox" aria-checked="{{smallOn}}" onClick="{{togSmall}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="M4 7V4h16v3 M9 20h6 M12 4v16"></path></svg>Small Text<span style="margin-left: auto; display: flex; opacity: {{smallCheck}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.check}}"></path></svg></span></button>
+          <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+          <div class="sec">Copy</div>
+          <button class="mi" role="menuitem" onClick="{{copyHtml}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="M16 18l6-6-6-6 M8 6l-6 6 6 6"></path></svg>Copy HTML</button>
+          <button class="mi" role="menuitem" onClick="{{copyText}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.copy}}"></path></svg>Copy Text</button>
+          <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+          <button class="mi" role="menuitem" onClick="{{askClear}}" style="color: #fca5a5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"></path></svg>Clear Doc</button>
+          <button class="mi" role="menuitem" onClick="{{askDelete}}" style="color: #fca5a5"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="{{ic.trash}}"></path></svg>Delete Doc</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{openSub}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="menu" aria-label="Open doc" style="position: absolute; right: 246px; top: 66px; width: 270px; padding: 4px; z-index: 41">
+          <sc-for list="{{docs}}" as="dd" hint-placeholder-count="5">
+            <button class="mi" role="menuitemradio" aria-checked="{{dd.on}}" onClick="{{dd.open}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.doc}}"></path></svg><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{dd.title}}</span><span style="display: block; color: #737373; font-size: 11.5px">{{dd.when}}</span></span><span style="display: flex; opacity: {{dd.check}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{ic.check}}"></path></svg></span></button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{tplSub}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="menu" aria-label="New from template" style="position: absolute; right: 246px; top: 122px; width: 230px; padding: 4px; z-index: 41">
+          <sc-for list="{{docTemplates}}" as="dt" hint-placeholder-count="4">
+            <button class="mi" role="menuitem" onClick="{{dt.use}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.doc}}"></path></svg>{{dt.name}}</button>
+          </sc-for>
+          <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+          <a class="mi" role="menuitem" href="Templates.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{ic.templates}}"></path></svg>Browse Templates</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{pop.help}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="dialog" aria-label="Doc shortcuts" style="position: absolute; left: 52px; bottom: 44px; width: 280px; padding: 6px; z-index: 40; font-size: 13px">
+          <div class="sec">Doc shortcuts</div>
+          <sc-for list="{{keys}}" as="k" hint-placeholder-count="9">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 8px"><span>{{k.name}}</span><span style="display: flex; gap: 3px"><sc-for list="{{k.keys}}" as="kk" hint-placeholder-count="1"><kbd class="kbd">{{kk}}</kbd></sc-for></span></div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{pop.profile}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="menu" aria-label="Jordan Hale" style="position: absolute; left: 52px; bottom: 8px; width: 250px; padding: 4px; z-index: 40">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px"><span style="width: 32px; height: 32px; border-radius: 8px; background: #9333ea; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">JH</span><span style="min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600">Jordan Hale</span><span style="display: block; font-size: 12px; color: #a1a1a1">jordan.hale@trodas.app</span></span></div>
+          <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+          <sc-for list="{{profileItems}}" as="pi" hint-placeholder-count="5">
+            <button class="mi" role="menuitem" onClick="{{pi.open}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="{{pi.icon}}"></path></svg>{{pi.name}}<span class="kb">{{pi.kb}}</span></button>
+          </sc-for>
+          <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+          <div style="display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 8px; font-size: 13px"><span style="flex: 1">Theme</span>
+            <span role="radiogroup" aria-label="Theme" style="display: flex; padding: 2px; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.1)">
+              <sc-for list="{{themes}}" as="th" hint-placeholder-count="3"><button role="radio" aria-checked="{{th.on}}" aria-label="{{th.name}}" title="{{th.name}}" onClick="{{th.pick}}" style="width: 26px; height: 22px; border: 0; border-radius: 6px; background: {{th.bg}}; color: {{th.fg}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 13px; height: 13px"><path d="{{th.icon}}"></path></svg></button></sc-for>
+            </span>
+          </div>
+          <div style="height: 1px; background: rgba(255,255,255,.08); margin: 4px 0"></div>
+          <button class="mi" role="menuitem" onClick="{{closePop}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"></path></svg>Sign Out</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{confirm}}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; inset: 0; background: rgba(0,0,0,.6); z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 160px 16px 16px">
+          <div class="pn" role="alertdialog" aria-label="{{confirmTitle}}" style="width: 400px; max-width: 100%; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+            <h2 style="margin: 0; font-size: 16px">{{confirmTitle}}</h2>
+            <p style="margin: 0; color: #a1a1a1; font-size: 13px">{{confirmBody}}</p>
+            <div style="display: flex; justify-content: flex-end; gap: 8px"><button class="btn" onClick="{{cancelConfirm}}">Cancel</button><button class="btn" onClick="{{doConfirm}}" style="background: #dc2626; border-color: #dc2626">{{confirmLabel}}</button></div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+        <div class="pn" role="status" style="position: absolute; right: 16px; bottom: 16px; width: 320px; padding: 12px; display: flex; align-items: center; gap: 10px; z-index: 55">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: #22c55e"><path d="M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9 12l2 2 4-4"></path></svg>
+          <span style="flex: 1; min-width: 0; font-size: 13px"><b style="display: block; font-weight: 600">{{toast.title}}</b><span style="color: #a1a1a1; font-size: 12px">{{toast.sub}}</span></span>
+          <sc-if value="{{hasUndo}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{toastUndo}}" style="height: 26px; font-size: 12px; background: #e5e5e5; color: #171717">Undo</button></sc-if>
+          <button aria-label="Dismiss" onClick="{{toastClose}}" style="width: 22px; height: 22px; border: 0; background: transparent; color: #737373; cursor: pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Settings" embedded="yes" section="{{settingsSec}}" dismiss="{{closeSettings}}" hint-size="100%,100%"></dc-import>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(...a) {
+    super(...a);
+    this.n = 100;
+    this.D = this.data();
+    const docs = {};
+    this.D.order.forEach((k) => { const d = this.D.docs[k]; docs[k] = { id: d.id, title: d.title, when: d.when, people: d.people, blocks: d.blocks.map((b) => this.mk(b)) }; });
+    this.state = { mode: 'edit', cur: 'brief', docs, order: this.D.order.slice(), seq: 6, epoch: 0, tg: 0, menu: false, sub: null, wide: false, small: false, pop: null, bm: null, turn: false, slash: null, men: null, sel: null, tbPop: null, link: '', hist: [], fut: [], typed: {}, titleTyped: null, confirm: null, toast: null, settings: null, ai: false, access: 'edit', copied: false, theme: 'dark', curH: null };
+  }
+
+  takeTpl() {
+    const pre = ["doc:","open:"];
+    const look = (rec) => { try { const o = JSON.parse(rec); if (o && typeof o.v === 'string' && pre.some((p) => o.v.indexOf(p) === 0) && Date.now() - o.t < 15000 && o.t !== this.lastTpl) return o; } catch (e) {} return null; };
+    let found = null;
+    try { const o = look(window.__trodasTpl); if (o) { found = o; window.__trodasTpl = null; } } catch (e) {}
+    ['sessionStorage', 'localStorage'].forEach((n) => { try { const o = look(window[n].getItem('trodas.tpl')); if (o) { found = found || o; window[n].removeItem('trodas.tpl'); } } catch (e) {} });
+    if (!found) return null; this.lastTpl = found.t; return found.v;
+  }
+  componentDidMount() {
+    this.checkTpl(); this.tplIv = setInterval(() => this.checkTpl(), 300);
+    this.onSt = () => this.checkTpl(); try { window.addEventListener('storage', this.onSt); } catch (e) {}
+  }
+  componentWillUnmount() { clearInterval(this.tplIv); try { window.removeEventListener('storage', this.onSt); } catch (e) {} }
+  checkTpl() {
+    const v = this.takeTpl(); if (v && v.indexOf('open:') === 0) { const k = v.slice(5); if (this.state.docs[k] && k !== this.state.cur) this.openDoc(k); return; }
+    if (!v || v.indexOf('doc:') !== 0) return;
+    const k = v.slice(4); const t = k === 'blank' ? ['Untitled', [['p', '']]] : this.D.tpl[k]; if (!t) return;
+    this.newDoc(t[0], t[1]);
+  }
+
+  data() {
+    const people = {
+      kofi: ['Kofi Boateng', 'KB', '#2563eb', 'Product lead'], ama: ['Ama Mensah', 'AM', '#db2777', 'QA lead'], lena: ['Lena Ortiz', 'LO', '#0891b2', 'Product marketing manager'],
+      sam: ['Sam Patel', 'SP', '#ea580c', 'Backend engineer'], yuki: ['Yuki Tanaka', 'YT', '#7c3aed', 'Product designer'], dan: ['Dan Okoro', 'DO', '#16a34a', 'Launch manager'],
+      priya: ['Priya Nair', 'PN', '#ca8a04', 'Content designer'], eli: ['Eli Brooks', 'EB', '#0d9488', 'UX researcher'], nana: ['Nana Owusu', 'NO', '#dc2626', 'Frontend engineer']
+    };
+    const names = Object.keys(people).map((k) => people[k][0]);
+    const docs = {
+      brief: { id: 'DOC-1', title: 'Smart Invoices Product Brief', when: '25 min ago',
+        people: [['kofi', 1, 'Rollout'], ['yuki', 0, 'Success Metrics'], ['eli', 0, 'Open Questions'], ['priya', 0, 'Risks']],
+        blocks: [
+          ['p', 'Smart Invoices lets a merchant create, send and track invoices in the Trodas Pay app. @Kofi Boateng owns this brief; post questions in `#smart-invoices`.'],
+          ['toc'],
+          ['h2', 'Problem'],
+          ['p', 'Merchants write invoices by hand or in a spreadsheet, then chase each one by phone. When a customer pays late, nobody knows until the end of the month, and cash runs short.'],
+          ['p', 'What one merchant told @Eli Brooks in the interviews:'],
+          ['quote', 'I spend Friday afternoons calling people who owe me. I would rather be fixing cars.'],
+          ['h2', 'Goals'],
+          ['ul', 'Cut invoice creation time per merchant by **30%**.'],
+          ['ul', 'Have **60% of active merchants** using Smart Invoices within 30 days of general availability.'],
+          ['h2', 'Scope'],
+          ['h3', 'In Scope'],
+          ['ul', 'Create an invoice from saved items and customers.'], ['ul', 'Send by link, SMS or email.'], ['ul', 'Automatic reminders before and after the due date.'], ['ul', 'Mobile money and card payouts.'], ['ul', 'A PDF that opens on low-data phones.'],
+          ['h3', 'Out of Scope'],
+          ['ul', 'Recurring subscriptions.'], ['ul', 'Invoices in more than one currency.'],
+          ['h2', 'Success Metrics'],
+          ['p', 'Creation time is measured per merchant, against the time the same merchant takes to write an invoice today.'],
+          ['table', [['Metric', 'Target', 'Measured'], ['Invoice creation time per merchant', '30% less', 'Over the beta'], ['Active merchants using Smart Invoices', '60%', '30 days after GA'], ['Beta merchants', '150', 'From Mon 4 Jan']], '2fr 1fr 1.2fr'],
+          ['h2', 'Timeline'],
+          ['ul', 'Beta to 150 merchants: **Mon 4 Jan 2027**'], ['ul', 'General availability: **Tue 19 Jan 2027**'],
+          ['h2', 'Decisions'],
+          ['p', 'Both are dated on the [Launch Map](Canvas.dc.html) with the notes behind them.'],
+          ['ol', 'Line items reorder by drag.'], ['ol', 'Mobile money payouts ship in v1.'],
+          ['h2', 'Risks'],
+          ['ul', '**PDF size on low-data phones:** an invoice with a logo can take a minute to open on 2G.'],
+          ['ul', '**Merchants distrusting auto-reminders:** research says a reminder without a reason gets switched off.'],
+          ['ul', '**Finance overrides on late fees:** when finance changes a fee a merchant set, whose change wins is still open.'],
+          ['p', 'All three are open, and each needs a call before the beta on 4 Jan.'],
+          ['h2', 'Rollout'],
+          ['p', 'Smart Invoices ships behind the `smart_invoices` flag. @Ama Mensah owns it; ask her before changing the cohort.'],
+          ['code', '{\n  "flag": "smart_invoices",\n  "beta": { "merchants": 150, "opens": "2027-01-04" },\n  "generalAvailability": "2027-01-19"\n}'],
+          ['h2', 'Open Questions'],
+          ['todo', 'Agree the goals and the draft scope with every team lead', true],
+          ['todo', 'Agree how creation time is measured with @Sam Patel', false],
+          ['todo', 'Set the PDF size limit for low-data phones with @Ama Mensah and @Nana Owusu', false],
+          ['todo', 'Decide how a reminder tells the merchant why, with @Priya Nair', false],
+          ['todo', 'Agree whose change wins on a late-fee override with finance', false]
+        ] },
+      crit: { id: 'DOC-2', title: 'Design Crit Meeting Notes', when: '3 h ago',
+        people: [['yuki', 1, 'Notes'], ['nana', 0, 'Action Items'], ['priya', 0, 'Decisions']],
+        blocks: [
+          ['p', 'Mon 14 Dec 2026 · @Yuki Tanaka, @Kofi Boateng, @Nana Owusu, @Priya Nair, @Eli Brooks'],
+          ['h2', 'Agenda'],
+          ['ol', 'Payment link share sheet'], ['ol', 'Invoice list on small phones'], ['ol', 'Tax step in the invoice builder'],
+          ['h2', 'Notes'],
+          ['h3', 'Payment link'],
+          ['p', 'The share sheet works, but copy-to-share sits below the fold on small phones. The screens are on the [Launch Map](Canvas.dc.html), in the Invoice Screen frame.'],
+          ['h3', 'Invoice list'],
+          ['p', '==Overdue totals need more weight than the paid total.== Paid invoices fold to the end of the list.'],
+          ['h3', 'Tax step'],
+          ['p', 'The tax step reads as optional; it is not. @Priya Nair will rewrite the heading.'],
+          ['h2', 'Decisions'],
+          ['ul', 'Copy-to-share moves above the fold.'], ['ul', 'Paid invoices fold into a **Paid** group at the end of the list.'],
+          ['h2', 'Action Items'],
+          ['todo', '@Yuki Tanaka moves copy-to-share above the fold in `#design-crit`', false],
+          ['todo', '@Priya Nair rewrites the tax step heading', false],
+          ['todo', '@Nana Owusu tests the invoice list on a 5-inch phone', true]
+        ] },
+      research: { id: 'DOC-3', title: 'Merchant Research Synthesis', when: 'Yesterday',
+        people: [['eli', 1, 'Findings'], ['lena', 0, 'Quotes']],
+        blocks: [
+          ['p', 'Twelve interviews with merchants in retail, repairs and catering, run by @Eli Brooks in November.'],
+          ['h2', 'Findings'],
+          ['p', 'Chasing payment is the top pain, ahead of writing the invoice.'],
+          ['table', [['Finding', 'Merchants'], ['Call customers to chase payment', '9 of 12'], ['Prefer mobile money to card', '7 of 12'], ['Turned off reminders they did not understand', '3 of 12']], '2fr 1fr'],
+          ['h2', 'Quotes'],
+          ['quote', 'I spend Friday afternoons calling people who owe me.'],
+          ['quote', 'If the app says why it sent a reminder, I will leave it on.'],
+          ['h2', 'What It Means'],
+          ['ul', 'Reminders must say **why** they were sent.'], ['ul', 'Mobile money ships in v1, not later.'],
+          ['h2', 'Next Steps'],
+          ['todo', 'Plan the beta diary study with 20 merchants, with @Lena Ortiz', false],
+          ['todo', 'Share the findings at the Thursday product review', true]
+        ] },
+      retro: { id: 'DOC-4', title: 'Sprint 14 Retrospective Summary', when: '6 days ago',
+        people: [['dan', 1, 'Actions'], ['kofi', 0, 'Lessons']],
+        blocks: [
+          ['p', 'Sprint 14 ran from 30 Nov to 11 Dec. Seven people joined the retro, run by @Dan Okoro.'],
+          ['h2', 'Went Well'],
+          ['ul', 'Payout retries landed two days early.'], ['ul', 'The invoice PDF dropped from **640 KB** to **210 KB**.'],
+          ['h2', 'To Improve'],
+          ['ul', 'Late-fee rules needed finance in the room from day one.'], ['ul', 'Reviews waited a day for QA sign-off.'],
+          ['h2', 'Lessons'],
+          ['quote', 'Design crits on Mondays kept handoffs short.'],
+          ['h2', 'Actions'],
+          ['todo', '@Kofi Boateng books finance for the late-fee call', false],
+          ['todo', '@Dan Okoro adds a beta readiness check to standup', true],
+          ['todo', '@Ama Mensah pairs with backend on payout QA', false]
+        ] },
+      plan: { id: 'DOC-5', title: 'Smart Invoices Launch Plan', when: '8 Dec',
+        people: [['dan', 1, 'Milestones'], ['lena', 0, 'Checklist'], ['ama', 0, 'Risks']],
+        blocks: [
+          ['p', 'Everything between today and GA on **Tue 19 Jan 2027**, owned by @Dan Okoro. Tasks live on the [Q4 Launch Board](Projects.dc.html).'],
+          ['toc'],
+          ['h2', 'Milestones'],
+          ['table', [['Milestone', 'Date', 'Owner'], ['Beta opens to 150 merchants', 'Mon 4 Jan', 'Lena Ortiz'], ['Go or no go review', 'Mon 18 Jan', 'Dan Okoro'], ['General availability', 'Tue 19 Jan', 'Dan Okoro']], '2fr 1fr 1fr'],
+          ['h2', 'Checklist'],
+          ['todo', 'Help articles published', false], ['todo', 'Beta invites sent', false], ['todo', 'Payouts tested on 2G networks', false], ['todo', 'Announcement email approved', false], ['todo', 'Late-fee rules agreed with finance', false],
+          ['h2', 'Risks'],
+          ['ul', 'Finance has not signed off the late-fee rules. ==This blocks the invoice builder.=='],
+          ['hr'],
+          ['p', 'Questions go to `#smart-invoices-launch`.']
+        ] }
+    };
+    const tpl = {
+      meeting: ['Untitled Meeting Notes', [['p', '', 'Date · Type @ to mention someone'], ['h2', 'Agenda'], ['ol', '', 'First topic'], ['h2', 'Notes'], ['p', '', 'What was said, and by whom'], ['h2', 'Decisions'], ['ul', '', 'What the group agreed'], ['h2', 'Action Items'], ['todo', '', false, 'Owner and next step']]],
+      brief: ['Untitled Product Brief', [['p', '', 'One line on what this is, and who owns it'], ['h2', 'Problem'], ['p', '', 'Who has the problem, and what it costs them'], ['h2', 'Goals'], ['ul', '', 'A goal you can measure'], ['h2', 'Scope'], ['ul', '', 'What is in, and what is out'], ['h2', 'Success Metrics'], ['table', [['Metric', 'Target', 'Measured'], ['', '', '']], '2fr 1fr 1.2fr'], ['h2', 'Open Questions'], ['todo', '', false, 'A question that needs an owner']]],
+      research: ['Untitled Research Synthesis', [['p', '', 'Who you talked to, and when'], ['h2', 'Findings'], ['ul', '', 'What you heard, and how often'], ['h2', 'Quotes'], ['quote', '', 'A line in their words'], ['h2', 'Next Steps'], ['todo', '', false, 'What happens next']]],
+      retro: ['Untitled Retrospective Summary', [['p', '', 'Sprint dates, and who joined'], ['h2', 'Went Well'], ['ul', '', 'Something to keep'], ['h2', 'To Improve'], ['ul', '', 'Something to change'], ['h2', 'Actions'], ['todo', '', false, 'Owner and next step']]]
+    };
+    return { people, names, docs, tpl, order: ['brief', 'crit', 'research', 'retro', 'plan'] };
+  }
+
+  mk(sp) {
+    const t = sp[0], id = 'b' + (this.n++);
+    if (t === 'table') return { id, type: t, g: 0, rows: sp[1].map((r) => r.slice()), cols: sp[2] || '' };
+    if (t === 'code') return { id, type: t, g: 0, code: sp[1] || '' };
+    if (t === 'hr' || t === 'toc') return { id, type: t, g: 0 };
+    const ph = t === 'todo' ? (sp[3] || '') : (sp[2] || '');
+    return { id, type: t, g: 0, spans: this.parse(sp[1] || ''), done: t === 'todo' && sp[2] === true, ph, align: 'left' };
+  }
+
+  parse(md) {
+    const names = this.D.names;
+    const re = new RegExp('(\\*\\*[^*]+\\*\\*|`[^`]+`|==[^=]+==|\\[[^\\]]+\\]\\([^)]+\\)|@(?:' + names.join('|') + '))', 'g');
+    return md.split(re).filter((x) => x).map((x) => {
+      if (x.length > 4 && x.slice(0, 2) === '**' && x.slice(-2) === '**') return { t: x.slice(2, -2), b: 1 };
+      if (x.length > 2 && x[0] === '`' && x.slice(-1) === '`') return { t: x.slice(1, -1), c: 1 };
+      if (x.length > 4 && x.slice(0, 2) === '==' && x.slice(-2) === '==') return { t: x.slice(2, -2), h: 'yellow' };
+      const lk = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(x);
+      if (lk) return { t: lk[1], k: lk[2] };
+      if (x[0] === '@' && names.indexOf(x.slice(1)) >= 0) return { t: x, m: 1 };
+      return { t: x };
+    });
+  }
+
+  key(sp) { return [sp.b ? 1 : 0, sp.i ? 1 : 0, sp.u ? 1 : 0, sp.s ? 1 : 0, sp.c ? 1 : 0, sp.h || '', sp.k || '', sp.m ? 1 : 0].join('|'); }
+  merge(sps) { const out = []; sps.forEach((sp) => { if (!sp.t) return; const l = out[out.length - 1]; if (l && !l.m && !sp.m && this.key(l) === this.key(sp)) l.t += sp.t; else out.push({ ...sp }); }); return out; }
+  plain(sps) { return (sps || []).map((x) => x.t).join(''); }
+  cut(sps, a, z) {
+    const pre = [], mid = [], post = []; let p = 0;
+    (sps || []).forEach((sp) => {
+      const L = sp.t.length, s0 = p, s1 = p + L; p = s1;
+      [[s0, Math.min(s1, a), pre], [Math.max(s0, a), Math.min(s1, z), mid], [Math.max(s0, z), s1, post]].forEach((q) => { if (q[1] > q[0]) q[2].push({ ...sp, t: sp.t.slice(q[0] - s0, q[1] - s0) }); });
+    });
+    return [pre, mid, post];
+  }
+
+  gs() { const r = this.root; const s = r && r.getSelection ? r.getSelection() : null; return s && s.rangeCount ? s : window.getSelection(); }
+  el(n) { return n && n.nodeType === 3 ? n.parentElement : n; }
+  off(ce, node, o) { const r = document.createRange(); r.selectNodeContents(ce); try { r.setEnd(node, o); } catch (e) { return 0; } return r.toString().length; }
+  findRoot() {
+    const walk = (r, d) => { if (!r || d > 6) return null; try { if (r.querySelector('[data-title]')) return r; const els = r.querySelectorAll('*'); for (let i = 0; i < els.length; i++) { if (els[i].shadowRoot) { const x = walk(els[i].shadowRoot, d + 1); if (x) return x; } } } catch (e) {} return null; };
+    const r = walk(document, 0); if (r) this.root = r; return r;
+  }
+  q(sel) { const r = this.root || this.findRoot(); return r && r.querySelector ? r.querySelector(sel) : null; }
+  later(fn) { let n = 0; const tick = () => { if (fn() || ++n > 10) return; setTimeout(tick, 30); }; setTimeout(tick, 0); }
+  setRange(ce, a, z) {
+    const w = document.createTreeWalker(ce, NodeFilter.SHOW_TEXT); let p = 0, n, sN = null, sO = 0, eN = null, eO = 0, last = null;
+    while ((n = w.nextNode())) { const L = n.data.length; if (!sN && a < p + L) { sN = n; sO = a - p; } if (!eN && z < p + L) { eN = n; eO = z - p; } p += L; last = n; }
+    const r = document.createRange();
+    if (sN) r.setStart(sN, sO); else if (last) r.setStart(last, last.data.length); else r.setStart(ce, 0);
+    if (eN) r.setEnd(eN, eO); else if (last) r.setEnd(last, last.data.length); else r.setEnd(ce, 0);
+    const s = this.gs(); if (s) { s.removeAllRanges(); s.addRange(r); }
+  }
+  caret(id, gk, a, z) {
+    this.later(() => {
+      const st = this.state; const bk = (st.docs[st.cur] || { blocks: [] }).blocks.find((x) => x.id === id); if (!bk) return false; const ce = this.q('[data-ce="' + id + '"][data-g="' + (bk.g || 0) + '.' + st.epoch + '"]'); if (!ce) return false;
+      ce.focus({ preventScroll: false }); this.active = id;
+      if (a != null) this.setRange(ce, a, z == null ? a : z);
+      return true;
+    });
+  }
+  readSel(ce) {
+    const s = this.gs(); if (!s || !s.rangeCount) return null; const r = s.getRangeAt(0);
+    if (!ce.contains(r.startContainer)) return null;
+    const a = this.off(ce, r.startContainer, r.startOffset); const z = ce.contains(r.endContainer) ? this.off(ce, r.endContainer, r.endOffset) : ce.textContent.length;
+    return { a, z };
+  }
+  ser(ce, old) {
+    const out = [];
+    const walk = (n) => n.childNodes.forEach((c) => {
+      if (c.nodeType === 3) {
+        const t = c.data.replace(/​/g, ''); if (!t) return;
+        const h = c.parentElement ? c.parentElement.closest('[data-s]') : null; const src = h && ce.contains(h) ? old[+h.getAttribute('data-s')] : null;
+        const sp = src ? { ...src, t } : { t }; if (sp.m && src && t !== src.t) delete sp.m; out.push(sp);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+    });
+    walk(ce);
+    return this.merge(out);
+  }
+  snap(st, k) { const d = st.docs[k || st.cur]; return { cur: k || st.cur, title: d.title, blocks: JSON.parse(JSON.stringify(d.blocks)) }; }
+  flushInto(st) {
+    const id = this.active; if (!id) return null;
+    const ce = this.q('[data-ce="' + id + '"]'); if (!ce) return null;
+    const doc = st.docs[st.cur]; const i = doc.blocks.findIndex((b) => b.id === id); if (i < 0) return null;
+    const b = doc.blocks[i]; let nb;
+    if (b.type === 'code') { const t = ce.textContent; if (t === b.code) return null; nb = { ...b, code: t, g: b.g + 1 }; }
+    else { const sp = this.ser(ce, b.spans || []); if (JSON.stringify(sp) === JSON.stringify(b.spans)) return null; nb = { ...b, spans: sp, g: b.g + 1 }; }
+    const blocks = doc.blocks.slice(); blocks[i] = nb;
+    return { docs: { ...st.docs, [st.cur]: { ...doc, blocks } }, hist: [...st.hist, this.snap(st)], fut: [], typed: {} };
+  }
+  edit(fn, extra) {
+    let st = this.state; const f = this.flushInto(st); if (f) st = { ...st, ...f };
+    const doc = st.docs[st.cur];
+    const blocks = doc.blocks.map((b) => ({ ...b }));
+    const res = fn(blocks, doc);
+    const prevG = {}; this.state.docs[this.state.cur].blocks.forEach((b) => { prevG[b.id] = b.g || 0; });
+    (res || blocks).forEach((b) => { if (prevG[b.id] !== undefined && b.g !== prevG[b.id] && (b.g - prevG[b.id]) % 2 === 0) b.g++; });
+    if (res === false) { if (f) this.setState(f); if (extra) this.setState(extra); return false; }
+    this.setState({ ...(extra || {}), docs: { ...st.docs, [st.cur]: { ...doc, blocks: res || blocks } }, hist: [...st.hist, this.snap(st)], fut: [], typed: {} });
+    return true;
+  }
+  toastFor(t) { clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 6000); return t; }
+
+  undo(extra) {
+    let st = this.state; const f = this.flushInto(st); if (f) st = { ...st, ...f };
+    const hist = st.hist.slice(); let h = hist.pop(); while (h && !st.docs[h.cur]) h = hist.pop();
+    if (!h) { this.setState({ ...(f || {}), ...(extra || {}) }); return; }
+    const now = this.snap(st, h.cur);
+    this.active = null;
+    this.setState({ ...(extra || {}), docs: { ...st.docs, [h.cur]: { ...st.docs[h.cur], title: h.title, blocks: h.blocks } }, cur: h.cur, hist, fut: [...st.fut, now], epoch: st.epoch + 1, tg: st.tg + 1, sel: null, bm: null, slash: null, men: null, typed: {}, titleTyped: null });
+  }
+  redo() {
+    const st = this.state; const fut = st.fut.slice(); let h = fut.pop(); while (h && !st.docs[h.cur]) h = fut.pop();
+    if (!h) return;
+    const now = this.snap(st, h.cur);
+    this.active = null;
+    this.setState({ docs: { ...st.docs, [h.cur]: { ...st.docs[h.cur], title: h.title, blocks: h.blocks } }, cur: h.cur, hist: [...st.hist, now], fut, epoch: st.epoch + 1, tg: st.tg + 1, sel: null, bm: null, slash: null, men: null, typed: {}, titleTyped: null });
+  }
+
+  isText(t) { return ['p', 'h1', 'h2', 'h3', 'ul', 'ol', 'todo', 'quote'].indexOf(t) >= 0; }
+  blank(t) { return this.mk(t === 'table' ? ['table', [['Column', 'Column', 'Column'], ['', '', ''], ['', '', '']]] : [t, '']); }
+
+  convert(id, t, clear, a, z) {
+    const ep = this.state.epoch; let tid = id, tgk = null, pos = a == null ? 0 : a, end = z == null ? pos : z;
+    this.edit((bl) => {
+      const i = bl.findIndex((x) => x.id === id); if (i < 0) return false; const b = bl[i];
+      if (t === 'hr' || t === 'table' || t === 'toc') {
+        const nb = this.blank(t); bl.splice(i, 1, nb);
+        let nx = bl[i + 1]; if (!nx || !(this.isText(nx.type) || nx.type === 'code')) { nx = this.blank('p'); bl.splice(i + 1, 0, nx); }
+        tid = nx.id; tgk = nx.g + '.' + ep; pos = 0; end = 0; return;
+      }
+      const txt = b.type === 'code' ? (b.code || '') : this.plain(b.spans);
+      if (t === 'code') b.code = clear ? '' : txt;
+      else if (b.type === 'code' || !b.spans) b.spans = clear || !txt ? [] : [{ t: txt }];
+      else if (clear) b.spans = [];
+      if (t === 'todo' && b.type !== 'todo') b.done = false;
+      b.type = t; b.g = (b.g || 0) + 1; tgk = b.g + '.' + ep;
+    }, { bm: null, turn: false, tbPop: null, slash: null, men: null });
+    if (tgk) this.caret(tid, tgk, pos, end);
+  }
+  align(id, v) { this.edit((bl) => { const b = bl.find((x) => x.id === id); if (!b || !b.spans) return false; b.align = v; }, { tbPop: null }); }
+  blockOp(id, op) {
+    const ep = this.state.epoch; let foc = null;
+    const ok = this.edit((bl) => {
+      const i = bl.findIndex((x) => x.id === id); if (i < 0) return false; const b = bl[i];
+      if (op === 'dup') { const c = JSON.parse(JSON.stringify(b)); c.id = 'b' + (this.n++); c.g = 0; bl.splice(i + 1, 0, c); foc = c; }
+      if (op === 'up') { if (i === 0) return false; b.g++; bl[i - 1].g++; bl[i] = bl[i - 1]; bl[i - 1] = b; foc = b; }
+      if (op === 'down') { if (i === bl.length - 1) return false; b.g++; bl[i + 1].g++; bl[i] = bl[i + 1]; bl[i + 1] = b; foc = b; }
+      if (op === 'del') { bl.splice(i, 1); if (!bl.length) bl.push(this.blank('p')); }
+    }, { bm: null, turn: false, sel: null });
+    if (ok && op === 'del') this.setState({ toast: this.toastFor({ title: 'Block deleted', sub: 'Undo puts it back.', undo: 'hist' }) });
+    if (ok && foc && (this.isText(foc.type) || foc.type === 'code')) this.caret(foc.id, foc.g + '.' + ep, null);
+  }
+  plus(id) {
+    const ep = this.state.epoch; let nb = null;
+    this.edit((bl) => { const i = bl.findIndex((x) => x.id === id); nb = this.blank('p'); nb.spans = [{ t: '/' }]; bl.splice(i + 1, 0, nb); }, { bm: null, sel: null, men: null });
+    this.setState({ slash: { id: nb.id, q: '', si: 0 } });
+    this.caret(nb.id, '0.' + ep, 1);
+  }
+  slashItems(q) {
+    const all = this.SL || []; q = (q || '').toLowerCase().trim();
+    return all.filter((x) => !q || x.name.toLowerCase().indexOf(q) >= 0 || x.t.indexOf(q) === 0 || (x.alias || '').indexOf(q) >= 0);
+  }
+  peopleFor(q) { const P = this.D.people; q = (q || '').toLowerCase(); return Object.keys(P).filter((k) => !q || P[k][0].toLowerCase().split(' ').some((w) => w.indexOf(q) === 0)).map((k) => ({ k, p: P[k] })); }
+  pickSlash(id, t) {
+    const ep = this.state.epoch; let tid = null, tgk = null;
+    this.edit((bl) => {
+      const i = bl.findIndex((x) => x.id === id); if (i < 0) return false; const b = bl[i];
+      const txt = this.plain(b.spans); const m = /^\/\S*/.exec(txt); const L = m ? m[0].length : 0;
+      const rest = this.merge(this.cut(b.spans, 0, L)[2]); const empty = !this.plain(rest).trim();
+      if (t === 'hr' || t === 'table' || t === 'toc') {
+        const nb = this.blank(t);
+        if (empty) bl.splice(i, 1, nb); else { b.spans = rest; b.g++; bl.splice(i + 1, 0, nb); }
+        const j = bl.indexOf(nb); let nx = bl[j + 1];
+        if (!nx || !(this.isText(nx.type) || nx.type === 'code')) { nx = this.blank('p'); bl.splice(j + 1, 0, nx); }
+        tid = nx.id; tgk = nx.g + '.' + ep; return;
+      }
+      if (empty) { b.type = t; b.spans = []; if (t === 'code') b.code = ''; if (t === 'todo') b.done = false; b.g++; tid = b.id; tgk = b.g + '.' + ep; }
+      else { b.spans = rest; b.g++; const nb = this.blank(t); bl.splice(i + 1, 0, nb); tid = nb.id; tgk = '0.' + ep; }
+    }, { slash: null });
+    if (tid) this.caret(tid, tgk, 0);
+  }
+  pickPerson(id, key) {
+    const M = this.state.men; if (!M) return; const p = this.D.people[key]; const ep = this.state.epoch; let gk = null, pos = 0;
+    this.edit((bl) => {
+      const b = bl.find((x) => x.id === id); if (!b) return false;
+      const start = Math.max(0, M.off - M.q.length - 1); const parts = this.cut(b.spans, start, M.off);
+      b.spans = this.merge([...parts[0], { t: '@' + p[0], m: 1 }, { t: ' ' }, ...parts[2]]); b.g++; gk = b.g + '.' + ep; pos = start + p[0].length + 2;
+    }, { men: null });
+    if (gk) this.caret(id, gk, pos);
+  }
+  fmt(mark, val, r) {
+    const st = this.state; const S = r ? { ...(st.sel || {}), id: this.active, a: r.a, z: r.z } : st.sel; if (!S || !S.id) return;
+    const ep = st.epoch; let gk = null, a = S.a, z = S.z;
+    this.edit((bl) => {
+      const b = bl.find((x) => x.id === S.id); if (!b || !b.spans) return false;
+      let p = 0; b.spans.forEach((sp) => { const s0 = p, s1 = p + sp.t.length; p = s1; if (sp.m && s0 < z && s1 > a) { a = Math.min(a, s0); z = Math.max(z, s1); } });
+      const parts = this.cut(b.spans, a, z); const mid = parts[1];
+      if (mark === 'h') mid.forEach((sp) => { if (val) sp.h = val; else delete sp.h; });
+      else if (mark === 'k') mid.forEach((sp) => { if (val) sp.k = val; else delete sp.k; });
+      else { const on = mid.length && mid.every((sp) => sp[mark]); mid.forEach((sp) => { if (on) delete sp[mark]; else sp[mark] = 1; }); }
+      b.spans = this.merge([...parts[0], ...mid, ...parts[2]]); b.g++; gk = b.g + '.' + ep;
+    }, { tbPop: null });
+    if (gk) { this.setState({ sel: { ...S, a, z } }); this.caret(S.id, gk, a, z); }
+  }
+  split(id, ce) {
+    const r = this.readSel(ce); const L = ce.textContent.length; const a = r ? r.a : L, z = r ? r.z : L; const ep = this.state.epoch;
+    let tid = null, tgk = null;
+    this.edit((bl) => {
+      const i = bl.findIndex((x) => x.id === id); const b = bl[i];
+      const list = ['ul', 'ol', 'todo'].indexOf(b.type) >= 0;
+      if (list && !this.plain(b.spans).trim()) { b.type = 'p'; b.g++; tid = b.id; tgk = b.g + '.' + ep; return; }
+      const parts = this.cut(b.spans, a, z); b.spans = this.merge(parts[0]); b.g++;
+      const nb = { id: 'b' + (this.n++), type: list ? b.type : 'p', g: 0, spans: this.merge(parts[2]), done: false, ph: '', align: b.align || 'left' };
+      bl.splice(i + 1, 0, nb); tid = nb.id; tgk = '0.' + ep;
+    }, { slash: null, men: null, sel: null });
+    if (tid) this.caret(tid, tgk, 0);
+  }
+  joinPrev(id) {
+    const ep = this.state.epoch; let tid = null, tgk = null, pos = 0;
+    this.edit((bl) => {
+      const i = bl.findIndex((x) => x.id === id); const b = bl[i];
+      if (b.type !== 'p') { b.type = 'p'; b.g++; tid = b.id; tgk = b.g + '.' + ep; return; }
+      const pv = bl[i - 1]; if (!pv) return false;
+      if (this.isText(pv.type)) { pos = this.plain(pv.spans).length; pv.spans = this.merge([...pv.spans, ...b.spans]); pv.g++; bl.splice(i, 1); tid = pv.id; tgk = pv.g + '.' + ep; return; }
+      if (!this.plain(b.spans)) { bl.splice(i, 1); return; }
+      return false;
+    }, { slash: null, men: null, sel: null });
+    if (tid) this.caret(tid, tgk, pos);
+  }
+  hop(id, dir) {
+    const bl = this.state.docs[this.state.cur].blocks; let i = bl.findIndex((x) => x.id === id) + dir;
+    while (bl[i] && !(this.isText(bl[i].type) || bl[i].type === 'code')) i += dir;
+    if (!bl[i]) return false;
+    const ce = this.q('[data-ce="' + bl[i].id + '"]'); if (!ce) return false;
+    ce.focus(); this.active = bl[i].id; const L = ce.textContent.length; this.setRange(ce, dir < 0 ? L : 0, dir < 0 ? L : 0); return true;
+  }
+
+  onInput(e, id) {
+    const ce = e.currentTarget; this.root = ce.getRootNode(); this.active = id;
+    const st = this.state; const b = st.docs[st.cur].blocks.find((x) => x.id === id); if (!b) return;
+    const txt = ce.textContent.replace(/​/g, '');
+    if (b.type !== 'code') {
+      const md = /^(#{1,3}|[-*]|1\.|\[ ?\]|>)\s$/.exec(txt) || (/^(```|---)$/.test(txt) ? [txt, txt] : null);
+      const MAP = { '#': 'h1', '##': 'h2', '###': 'h3', '-': 'ul', '*': 'ul', '1.': 'ol', '[]': 'todo', '[ ]': 'todo', '>': 'quote', '```': 'code', '---': 'hr' };
+      if (md && MAP[md[1]]) { this.convert(id, MAP[md[1]], true); return; }
+    }
+    const s = this.gs(); let off = txt.length;
+    if (s && s.rangeCount) { const r = s.getRangeAt(0); if (ce.contains(r.startContainer)) off = this.off(ce, r.startContainer, r.startOffset); }
+    const ch = {};
+    if (b.type !== 'code' && /^\/[\w ]*$/.test(txt)) ch.slash = { id, q: txt.slice(1), si: 0 };
+    else if (st.slash && st.slash.id === id) ch.slash = null;
+    const mm = b.type !== 'code' ? /(^|\s)@([A-Za-z]*)$/.exec(txt.slice(0, off)) : null;
+    if (mm) ch.men = { id, q: mm[2], off, si: 0 }; else if (st.men && st.men.id === id) ch.men = null;
+    const has = txt.length > 0; if (st.typed[id] !== has) ch.typed = { ...st.typed, [id]: has };
+    if (st.sel) ch.sel = null;
+    if (Object.keys(ch).length) this.setState(ch);
+  }
+  onKey(e, id) {
+    const st = this.state; const ce = e.currentTarget; this.root = ce.getRootNode(); this.active = id;
+    const k = e.key, kl = (k || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    const which = st.slash && st.slash.id === id ? 'slash' : (st.men && st.men.id === id ? 'men' : null);
+    if (which) {
+      const list = which === 'slash' ? this.slashItems(st.slash.q) : this.peopleFor(st.men.q); const cur = st[which];
+      if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); const n = list.length || 1; this.setState({ [which]: { ...cur, si: (cur.si + (k === 'ArrowDown' ? 1 : n - 1)) % n } }); return; }
+      if ((k === 'Enter' || k === 'Tab') && list.length) { e.preventDefault(); const it = list[Math.min(cur.si, list.length - 1)]; if (which === 'slash') this.pickSlash(id, it.t); else this.pickPerson(id, it.k); return; }
+      if (k === 'Escape') { e.preventDefault(); this.setState({ [which]: null }); return; }
+    }
+    if (mod && kl === 'z') { e.preventDefault(); if (e.shiftKey) this.redo(); else this.undo(); return; }
+    if (mod && kl === 'y') { e.preventDefault(); this.redo(); return; }
+    const dg = /^Digit([0-3])$/.exec(e.code || '');
+    if (mod && e.altKey && dg) { e.preventDefault(); const r = this.readSel(ce); this.convert(id, ['p', 'h1', 'h2', 'h3'][+dg[1]], false, r ? r.a : 0, r ? r.z : 0); return; }
+    if (mod && e.shiftKey && ['l', 'e', 'r', 'j'].indexOf(kl) >= 0) { e.preventDefault(); this.align(id, { l: 'left', e: 'center', r: 'right', j: 'justify' }[kl]); return; }
+    if (mod && !e.shiftKey && !e.altKey && ['b', 'i', 'u', 'e', 'k'].indexOf(kl) >= 0) {
+      e.preventDefault(); const r = this.readSel(ce); if (!r || r.a === r.z) return;
+      if (kl === 'k') { this.setState({ sel: { ...(st.sel || { x: 0, y: 0 }), id, a: r.a, z: r.z }, tbPop: 'link', link: 'https://' }); return; }
+      this.fmt({ b: 'b', i: 'i', u: 'u', e: 'c' }[kl], null, r); return;
+    }
+    if (mod && e.shiftKey && (k === 'ArrowUp' || k === 'ArrowDown')) { e.preventDefault(); this.blockOp(id, k === 'ArrowUp' ? 'up' : 'down'); return; }
+    if (mod && kl === 'd') { e.preventDefault(); this.blockOp(id, 'dup'); return; }
+    if (mod && k === '/') { e.preventDefault(); this.setState({ bm: id, turn: false, slash: null, men: null }); return; }
+    const b = st.docs[st.cur].blocks.find((x) => x.id === id); if (!b) return;
+    if (k === 'Enter') { e.preventDefault(); if (b.type === 'code' || e.shiftKey) { document.execCommand('insertText', false, '\n'); return; } this.split(id, ce); return; }
+    if (k === 'Backspace') { const r = this.readSel(ce); if (r && r.a === 0 && r.z === 0 && b.type !== 'code') { e.preventDefault(); this.joinPrev(id); } return; }
+    if (k === 'ArrowUp' || k === 'ArrowDown') { const r = this.readSel(ce); const L = ce.textContent.length; if (r && r.a === r.z && ((k === 'ArrowUp' && r.a === 0) || (k === 'ArrowDown' && r.a === L))) { if (this.hop(id, k === 'ArrowUp' ? -1 : 1)) e.preventDefault(); } return; }
+    if (k === 'Escape') { ce.blur(); }
+  }
+  onBlur(e, id) {
+    if (this.active !== id) return;
+    const f = this.flushInto(this.state); this.active = null; if (f) this.setState(f);
+  }
+  cell(id, ri, ci, e) {
+    const t = e.currentTarget.textContent.trim();
+    const b = this.state.docs[this.state.cur].blocks.find((x) => x.id === id); if (!b || b.rows[ri][ci] === t) return;
+    this.edit((bl) => { const x = bl.find((y) => y.id === id); x.rows = x.rows.map((r) => r.slice()); x.rows[ri][ci] = t; x.g++; });
+  }
+  onUp(e) {
+    this.root = e.currentTarget.getRootNode(); const t = e.target;
+    if (t && t.closest && t.closest('[data-keep]')) return;
+    const st = this.state; const ch = {};
+    if (st.bm) { ch.bm = null; ch.turn = false; } if (st.pop) ch.pop = null; if (st.menu) { ch.menu = false; ch.sub = null; }
+    let sel = null; const s = this.gs();
+    if (st.mode !== 'view' && s && s.rangeCount && !s.isCollapsed) {
+      const r = s.getRangeAt(0); const se = this.el(r.startContainer); const ce = se && se.closest ? se.closest('[data-ce]') : null;
+      if (ce && !ce.hasAttribute('data-code')) {
+        const a = this.off(ce, r.startContainer, r.startOffset); const z = ce.contains(r.endContainer) ? this.off(ce, r.endContainer, r.endOffset) : ce.textContent.length;
+        if (z > a) { const rc = r.getBoundingClientRect(), ar = e.currentTarget.getBoundingClientRect(), k = e.currentTarget.offsetWidth / (ar.width || 1); sel = { id: ce.getAttribute('data-ce'), a, z, x: Math.max(0, Math.min((rc.left - ar.left) * k, e.currentTarget.offsetWidth - 430)), y: (rc.top - ar.top) * k }; }
+      }
+    }
+    if (JSON.stringify(sel) !== JSON.stringify(st.sel)) { ch.sel = sel; ch.tbPop = null; }
+    if (Object.keys(ch).length) this.setState(ch);
+  }
+  titleCommit(e) {
+    const t = e.currentTarget.textContent.replace(/\s+/g, ' ').trim(); const st = this.state; const d = st.docs[st.cur];
+    if (t === d.title) { if (st.titleTyped !== null) this.setState({ titleTyped: null }); return; }
+    this.setState({ docs: { ...st.docs, [st.cur]: { ...d, title: t } }, hist: [...st.hist, this.snap(st)], fut: [], tg: st.tg + 1, titleTyped: null });
+  }
+  selectTitle() {
+    this.later(() => { const h = this.q('[data-title]'); if (!h) return false; h.focus(); const r = document.createRange(); r.selectNodeContents(h); const s = this.gs(); if (s) { s.removeAllRanges(); s.addRange(r); } return true; });
+  }
+  newDoc(title, specs, toast) {
+    const st = this.state; const f = this.flushInto(st); const base = f ? { ...st, ...f } : st;
+    const k = 'd' + st.seq; const blocks = specs.map((b) => this.mk(b));
+    this.active = null;
+    this.setState({ ...(f || {}), docs: { ...base.docs, [k]: { id: 'DOC-' + st.seq, title, when: 'Just now', people: [], blocks } }, order: [...st.order, k], cur: k, seq: st.seq + 1, menu: false, sub: null, epoch: st.epoch + 1, tg: st.tg + 1, sel: null, bm: null, slash: null, men: null, mode: 'edit', toast: toast ? this.toastFor(toast) : st.toast });
+    this.selectTitle();
+  }
+  openDoc(k) {
+    const st = this.state; const f = this.flushInto(st); this.active = null;
+    this.setState({ ...(f || {}), cur: k, menu: false, sub: null, epoch: st.epoch + 1, tg: st.tg + 1, sel: null, bm: null, slash: null, men: null, curH: null, typed: {}, titleTyped: null });
+  }
+  go(id) {
+    this.later(() => { const el = this.q('[data-bid="' + id + '"]'); if (!el) return false; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; });
+    this.setState({ curH: id, pop: null });
+  }
+  copy(text) { try { if (navigator.clipboard) navigator.clipboard.writeText(text); } catch (e) { /* clipboard may be blocked in a frame */ } }
+  asText(doc) {
+    return [doc.title, ...doc.blocks.map((b) => b.type === 'code' ? b.code : b.type === 'table' ? b.rows.map((r) => r.join('\t')).join('\n') : b.type === 'hr' ? '---' : b.type === 'toc' ? '' : (b.type === 'ul' ? '- ' : b.type === 'todo' ? (b.done ? '[x] ' : '[ ] ') : '') + this.plain(b.spans))].filter((x) => x !== '').join('\n\n');
+  }
+
+  renderVals() {
+    const s = this.state, D = this.D, P = D.people, set = (o) => this.setState(o);
+    const ic = {
+      home: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8 M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+      templates: 'M5 3h14a2 2 0 0 1 2 2v4H3V5a2 2 0 0 1 2-2z M3 13h8v8H5a2 2 0 0 1-2-2z M15 13h6v6a2 2 0 0 1-2 2h-4z',
+      shapes: 'M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z M3 14h7v7H3z M17.5 17.5m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0',
+      folder: 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z',
+      doc: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M16 13H8 M16 17H8 M10 9H8',
+      help: 'M12 12m-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01',
+      sparkles: 'M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z M20 3v4 M22 5h-4',
+      share: 'M18 5m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M18 19m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M8.59 13.51l6.83 3.98 M15.41 6.51l-6.82 3.98',
+      copy: 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2',
+      code: 'M16 18l6-6-6-6 M8 6l-6 6 6 6', check: 'M20 6L9 17l-5-5', chev: 'M9 18l6-6-6-6', down: 'M6 9l6 6 6-6',
+      link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+      plus: 'M5 12h14 M12 5v14', grip: 'M9 5h.01 M9 12h.01 M9 19h.01 M15 5h.01 M15 12h.01 M15 19h.01',
+      turn: 'M17 2.1l4 4-4 4 M3 12.2v-2a4 4 0 0 1 4-4h12.8 M7 21.9l-4-4 4-4 M21 11.8v2a4 4 0 0 1-4 4H4.2',
+      dup: 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2',
+      up: 'M12 19V5 M5 12l7-7 7 7', dn: 'M12 5v14 M19 12l-7 7-7-7', trash: 'M3 6h18 M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6 M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2',
+      marker: 'M9 11l-6 6v3h9l3-3 M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4'
+    };
+    const TY = {
+      p: ['Text', 'Plain paragraph', '', 'M4 7V4h16v3 M9 20h6 M12 4v16'],
+      h1: ['Heading 1', 'Large section heading', '#', 'M4 12h8 M4 18V6 M12 18V6 M17 12l3-2v8'],
+      h2: ['Heading 2', 'Medium section heading', '##', 'M4 12h8 M4 18V6 M12 18V6 M21 18h-4c0-4 4-3 4-6 0-1.5-2-2.5-4-1'],
+      h3: ['Heading 3', 'Small section heading', '###', 'M4 12h8 M4 18V6 M12 18V6 M17.5 10.5c1.7-1 3.5 0 3.5 1.5a2 2 0 0 1-2 2 M17 17.5c2 1.5 4 .3 4-1.5a2 2 0 0 0-2-2'],
+      ul: ['Bullet List', 'Unordered points', '-', 'M3 12h.01 M3 18h.01 M3 6h.01 M8 12h13 M8 18h13 M8 6h13'],
+      ol: ['Numbered List', 'Ordered steps', '1.', 'M10 12h11 M10 18h11 M10 6h11 M4 10h2 M4 6h1v4 M6 18H4c0-1 2-2 2-3s-1-1.5-2-1'],
+      todo: ['To-do List', 'Track tasks with checkboxes', '[ ]', 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 12l2 2 4-4'],
+      quote: ['Quote', 'Set a passage apart', '>', 'M17 6H3 M21 12H8 M21 18H8 M3 12v6'],
+      code: ['Code Block', 'Monospaced snippet or command', '```', 'M16 18l6-6-6-6 M8 6l-6 6 6 6'],
+      hr: ['Divider', 'A line between sections', '---', 'M5 12h14'],
+      table: ['Table', 'Rows and columns with a header', '', 'M12 3v18 M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 9h18 M3 15h18'],
+      toc: ['Contents', 'Jump links to every heading', '', 'M3 6h18 M7 12h14 M11 18h10']
+    };
+    this.SL = ['p', 'h1', 'h2', 'h3', 'ul', 'ol', 'todo', 'quote', 'code', 'hr', 'table', 'toc'].map((t) => ({ t, name: TY[t][0], alias: t === 'p' ? 'paragraph' : (t === 'hr' ? 'line' : (t === 'toc' ? 'toc' : '')) }));
+    const HL = { yellow: ['Yellow', 'rgba(234,179,8,.32)', '#eab308'], green: ['Green', 'rgba(34,197,94,.28)', '#22c55e'], blue: ['Blue', 'rgba(59,130,246,.32)', '#3b82f6'], pink: ['Pink', 'rgba(236,72,153,.3)', '#ec4899'], purple: ['Purple', 'rgba(168,85,247,.32)', '#a855f7'] };
+    const doc = s.docs[s.cur] || { id: '', title: '', when: '', people: [], blocks: [] };
+    const view = s.mode === 'view', editing = !view;
+    const base = s.small ? 14 : 15.5;
+    const spanCss = (sp) => {
+      const d = []; if (sp.u) d.push('underline'); if (sp.s) d.push('line-through'); if (sp.k && !sp.u) d.push('underline');
+      let c = '';
+      if (sp.b) c += 'font-weight: 650; color: #fafafa; ';
+      if (sp.i) c += 'font-style: italic; ';
+      if (d.length) c += 'text-decoration: ' + d.join(' ') + '; text-underline-offset: 3px; ';
+      if (sp.k) c += 'text-decoration-color: #737373; color: #fafafa; cursor: pointer; ';
+      if (sp.c) c += 'font-family: \'JetBrains Mono\', monospace; font-size: .86em; padding: 1px 5px; border-radius: 5px; background: #262626; ';
+      if (sp.m) c += 'padding: 1px 5px; border-radius: 5px; background: rgba(255,255,255,.09); font-weight: 500; color: #fafafa; white-space: nowrap; ';
+      if (sp.h && HL[sp.h]) c += 'background: ' + HL[sp.h][1] + '; border-radius: 3px; padding: 1px 0; color: #fafafa; ';
+      return c;
+    };
+    const ROW = {
+      p: [1, 400, '#e5e5e5', 1.65, '0 0 12px'], h1: [1.6, 700, '#fafafa', 1.25, '30px 0 12px'], h2: [1.3, 700, '#fafafa', 1.3, '28px 0 10px'], h3: [1.08, 600, '#fafafa', 1.5, '18px 0 8px'],
+      ul: [1, 400, '#e5e5e5', 1.65, '0 0 6px'], ol: [1, 400, '#e5e5e5', 1.65, '0 0 6px'], todo: [1, 400, '#e5e5e5', 1.65, '0 0 6px'], quote: [1, 400, '#a1a1a1', 1.65, '0 0 12px']
+    };
+    const PH = { p: 'Type / for blocks, @ to mention', h1: 'Heading 1', h2: 'Heading 2', h3: 'Heading 3', ul: 'List', ol: 'List', todo: 'To-do', quote: 'Quote', code: 'Code' };
+    const heads = doc.blocks.filter((b) => ['h1', 'h2', 'h3'].indexOf(b.type) >= 0);
+    const curH = s.curH && heads.some((h) => h.id === s.curH) ? s.curH : (heads[0] ? heads[0].id : null);
+    const toc = heads.map((h) => ({ name: this.plain(h.spans) || 'Untitled heading', pad: ({ h1: 0, h2: 0, h3: 14 })[h.type] + 'px', pad2: ({ h1: 8, h2: 8, h3: 22 })[h.type] + 'px', go: () => this.go(h.id), color: h.id === curH ? '#fafafa' : '#a1a1a1', bg: h.id === curH ? '#262626' : 'transparent', on: h.id === curH ? 'true' : 'false' }));
+    const rail = [{ w: '22px', c: '#a1a1a1' }].concat(heads.map((h) => ({ w: ({ h1: 18, h2: 16, h3: 11 })[h.type] + 'px', c: h.id === curH ? '#fafafa' : '#525252' })));
+    const SS = s.slash; const slashList = SS ? this.slashItems(SS.q) : [];
+    const slashSi = SS ? Math.min(SS.si, Math.max(0, slashList.length - 1)) : 0;
+    const slashGroups = [['Basic Blocks', ['p', 'h1', 'h2', 'h3', 'ul', 'ol', 'todo', 'quote', 'code', 'hr']], ['Advanced', ['table', 'toc']]].map((g) => ({
+      name: g[0], items: slashList.filter((x) => g[1].indexOf(x.t) >= 0).map((x) => { const on = slashList.indexOf(x) === slashSi; return { name: x.name, desc: TY[x.t][1], hint: TY[x.t][2], icon: TY[x.t][3], on: on ? 'true' : 'false', bg: on ? '#262626' : 'transparent', pick: () => this.pickSlash(SS.id, x.t) }; })
+    })).filter((g) => g.items.length);
+    const MM = s.men; const menList = MM ? this.peopleFor(MM.q) : [];
+    const menSi = MM ? Math.min(MM.si, Math.max(0, menList.length - 1)) : 0;
+    const people = menList.map((x, i) => ({ name: x.p[0], ini: x.p[1], c: x.p[2], role: x.p[3], on: i === menSi ? 'true' : 'false', bg: i === menSi ? '#262626' : 'transparent', pick: () => this.pickPerson(MM.id, x.k) }));
+    const keep = (e) => { const t = e.target; if (!(t && t.closest && t.closest('input,textarea'))) e.preventDefault(); };
+    let num = 0; const last = doc.blocks.length - 1;
+    const blocks = doc.blocks.map((b, i) => {
+      const par = ((b.g || 0) + s.epoch) % 2 === 0; const isT = this.isText(b.type);
+      num = b.type === 'ol' ? num + 1 : 0;
+      const R = ROW[b.type] || ROW.p; const fs = base * R[0];
+      const txt = isT ? this.plain(b.spans) : (b.type === 'code' ? b.code : '');
+      const has = s.typed[b.id] !== undefined ? s.typed[b.id] : txt.length > 0;
+      const gutTop = isT ? Math.round((fs * R[3] - 24) / 2) : ({ code: 9, table: 7, toc: 0, hr: -12 })[b.type];
+      const turnable = isT || b.type === 'code';
+      let tokens = [];
+      if (b.type === 'code') {
+        const code = b.code || ''; const re = /("(?:[^"\\]|\\.)*")(\s*:)?|(\b\d+(?:\.\d+)?\b)|\b(true|false|null)\b/g; let lst = 0, m;
+        while ((m = re.exec(code))) { if (m.index > lst) tokens.push({ t: code.slice(lst, m.index), c: '#d4d4d4' }); if (m[1]) { tokens.push({ t: m[1], c: m[2] ? '#93c5fd' : '#86efac' }); if (m[2]) tokens.push({ t: m[2], c: '#d4d4d4' }); } else if (m[3]) tokens.push({ t: m[3], c: '#fcd34d' }); else tokens.push({ t: m[4], c: '#f0abfc' }); lst = re.lastIndex; }
+        if (lst < code.length) tokens.push({ t: code.slice(lst), c: '#d4d4d4' });
+      }
+      const rows = b.type === 'table' ? b.rows.map((r, ri) => ({ cells: r.map((c, ci) => ({ t: c, role: ri === 0 ? 'columnheader' : 'cell', ce: editing ? 'true' : 'false', bg: ri === 0 ? '#171717' : 'transparent', fw: ri === 0 ? 600 : 400, br: ci < r.length - 1 ? '1px solid rgba(255,255,255,.1)' : '0', bb: ri < b.rows.length - 1 ? '1px solid rgba(255,255,255,.1)' : '0', commit: (e) => this.cell(b.id, ri, ci, e) })) })) : [];
+      const quote = b.type === 'quote';
+      return {
+        id: b.id, gk: (b.g || 0) + '.' + s.epoch, label: TY[b.type][0],
+        textA: isT && par, textB: isT && !par, codeA: b.type === 'code' && par, codeB: b.type === 'code' && !par,
+        hr: b.type === 'hr', tableA: b.type === 'table' && par, tableB: b.type === 'table' && !par, toc: b.type === 'toc',
+        wrap: 'margin: ' + (isT ? R[4] : (b.type === 'hr' ? '22px 0' : '4px 0 14px')),
+        row: 'display: flex; align-items: flex-start; gap: 8px; font-size: ' + fs + 'px; line-height: ' + R[3] + '; font-weight: ' + R[1] + '; color: ' + R[2] + (quote ? '; border-left: 3px solid #404040; padding: 2px 0 2px 14px' : ''),
+        css: 'flex: 1; min-width: 0; outline: 0; white-space: pre-wrap; word-break: break-word; text-align: ' + (b.align || 'left') + '; min-height: ' + R[3] + 'em' + (b.done ? '; color: #737373; text-decoration: line-through' : ''),
+        role: ['h1', 'h2', 'h3'].indexOf(b.type) >= 0 ? 'heading' : 'paragraph', level: ({ h1: '2', h2: '3', h3: '4' })[b.type] || '',
+        spans: (b.spans || []).map((sp, j) => ({ i: j, t: sp.t, css: spanCss(sp), link: !!sp.k, plain: !sp.k, href: sp.k || '', target: sp.k && /^https?:/.test(sp.k) ? '_blank' : '_self', ce: sp.m ? 'false' : 'inherit' })),
+        bullet: b.type === 'ul', numbered: b.type === 'ol', num: num + '.', todo: b.type === 'todo', done: !!b.done, locked: view, plainText: txt || 'To-do',
+        flip: () => this.edit((bl) => { const x = bl.find((y) => y.id === b.id); x.done = !x.done; }),
+        showPh: (isT || b.type === 'code') && !has && (editing || !!b.ph), ph: b.ph || PH[b.type] || '',
+        ce: editing ? 'true' : 'false', tokens, rows, cols: b.cols || ('repeat(' + (b.rows ? b.rows[0].length : 3) + ', minmax(0, 1fr))'),
+        input: (e) => this.onInput(e, b.id), key: (e) => this.onKey(e, b.id), blur: (e) => this.onBlur(e, b.id),
+        focus: (e) => { this.root = e.currentTarget.getRootNode(); this.active = b.id; },
+        gut: editing, gutTop: gutTop + 'px', gutOn: s.bm === b.id ? 'on' : '',
+        plus: () => this.plus(b.id), openMenu: (e) => { this.root = e.currentTarget.getRootNode(); set({ bm: s.bm === b.id ? null : b.id, turn: false, slash: null, men: null, sel: null }); },
+        hkey: (e) => { const k = e.key, mod = e.ctrlKey || e.metaKey; this.root = e.currentTarget.getRootNode(); if (mod && (k === 'd' || k === 'D')) { e.preventDefault(); this.blockOp(b.id, 'dup'); } else if (mod && e.shiftKey && (k === 'ArrowUp' || k === 'ArrowDown')) { e.preventDefault(); this.blockOp(b.id, k === 'ArrowUp' ? 'up' : 'down'); } else if (mod && k === '/') { e.preventDefault(); set({ bm: b.id, turn: false }); } else if (k === 'Escape') set({ bm: null, turn: false }); },
+        menuAria: s.bm === b.id ? 'true' : 'false', menu: s.bm === b.id, turnOpen: s.bm === b.id && s.turn, turnAria: s.turn ? 'true' : 'false', noTurn: !turnable,
+        togTurn: () => set({ turn: !s.turn }),
+        turns: ['p', 'h1', 'h2', 'h3', 'ul', 'ol', 'todo', 'quote', 'code'].map((t) => ({ name: TY[t][0], icon: TY[t][3], check: b.type === t ? 1 : 0, on: b.type === t ? 'true' : 'false', pick: () => this.convert(b.id, t, false) })),
+        dup: () => this.blockOp(b.id, 'dup'), up: () => this.blockOp(b.id, 'up'), down: () => this.blockOp(b.id, 'down'), del: () => this.blockOp(b.id, 'del'),
+        upOff: i === 0, downOff: i === last,
+        slash: !!SS && SS.id === b.id && editing, slashNone: !slashList.length, slashQ: SS ? SS.q : '',
+        men: !!MM && MM.id === b.id && editing, menNone: !menList.length
+      };
+    });
+    // bubble toolbar
+    const SEL = s.sel && editing ? s.sel : null;
+    const selB = SEL ? doc.blocks.find((b) => b.id === SEL.id) : null;
+    const selSp = selB && selB.spans ? this.cut(selB.spans, SEL.a, SEL.z)[1] : [];
+    const allOn = (m) => selSp.length > 0 && selSp.every((sp) => sp[m]);
+    const tbBtn = (m, name, kb) => ({ name, kb, on: allOn(m) ? 'true' : 'false', bg: allOn(m) ? '#262626' : 'transparent', fg: allOn(m) ? '#fafafa' : '#d4d4d4', go: () => this.fmt(m, null) });
+    const al = selB ? (selB.align || 'left') : 'left';
+    const AL = { left: ['Align left', 'Ctrl Shift L', 'M21 6H3 M15 12H3 M17 18H3'], center: ['Align center', 'Ctrl Shift E', 'M21 6H3 M17 12H7 M19 18H5'], right: ['Align right', 'Ctrl Shift R', 'M21 6H3 M21 12H9 M21 18H7'], justify: ['Justify', 'Ctrl Shift J', 'M3 6h18 M3 12h18 M3 18h18'] };
+    const tbType = selB ? selB.type : 'p';
+    const curHl = selSp.length && selSp.every((sp) => sp.h === selSp[0].h) ? selSp[0].h : '';
+    const tg = (k) => () => set({ tbPop: s.tbPop === k ? null : k, link: k === 'link' ? ((selSp[0] && selSp[0].k) || 'https://') : s.link });
+    const pop = { help: s.pop === 'help', profile: s.pop === 'profile', share: s.pop === 'share', people: s.pop === 'people' };
+    const tgp = (k) => () => set({ pop: s.pop === k ? null : k, accessOpen: false, menu: false, sub: null });
+    const PI = [['Profile', 'profile', 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M12 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0', '⇧⌘P'], ['Workspace', 'workspace', 'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z M10 6h4 M10 10h4 M10 14h4', ''], ['Team', 'team', 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75', ''], ['Billing', 'billing', 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M2 10h20', ''], ['Preferences', 'preferences', 'M20 7h-9 M14 17H5 M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', '']];
+    const TH = [['System', 'system', 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M8 21h8 M12 17v4'], ['Light', 'light', 'M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41'], ['Dark', 'dark', 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z']];
+    const here = (doc.people || []).map((x) => ({ name: P[x[0]][0], ini: P[x[0]][1], c: P[x[0]][2], status: x[1] ? 'Active' : 'Idle', dot: x[1] ? '#22c55e' : '#737373', sec: x[2], go: () => { const h = heads.find((y) => this.plain(y.spans) === x[2]); if (h) this.go(h.id); else set({ pop: null }); } }));
+    const toast = (title, sub, undo) => () => set({ toast: this.toastFor({ title, sub: sub || '', undo: undo || '' }), menu: false, sub: null });
+    const CONF = { clear: ['Clear this doc?', 'Every block in the doc is removed. You can undo right after.', 'Clear Doc'], del: ['Delete this doc?', 'The doc is removed for everyone at Trodas Technologies, and links to it stop working.', 'Delete Doc'] };
+    const cf = CONF[s.confirm] || ['', '', ''];
+    const link = 'https://mesh.trodas.app/documents?doc=' + doc.id;
+    const T = s.toast || { title: '', sub: '', undo: '' };
+    const flushNow = () => { const f = this.flushInto(this.state); this.active = null; return f || {}; };
+    return {
+      ic, blocks, toc, rail, slashGroups, people, keep, doc, here, hereCount: here.length, hereLabel: 'On this doc, ' + here.length + ' here', hasHere: here.length > 0, hereTitle: 'On This Doc · ' + here.length + ' here',
+      heads: here.slice(0, 4),
+      onUp: (e) => this.onUp(e),
+      titleA: s.tg % 2 === 0, titleB: s.tg % 2 === 1, titleEmpty: !doc.title && !s.titleTyped, ceOn: editing ? 'true' : 'false',
+      titleBlur: (e) => this.titleCommit(e), titleInput: (e) => { const t = e.currentTarget.textContent.length > 0; if (t !== s.titleTyped) set({ titleTyped: t }); },
+      titleKey: (e) => { this.root = e.currentTarget.getRootNode(); if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); const f = doc.blocks.find((b) => this.isText(b.type)); if (f) this.later(() => { const ce = this.q('[data-ce="' + f.id + '"]'); if (!ce) return false; ce.focus(); this.active = f.id; this.setRange(ce, 0, 0); return true; }); } else if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); this.undo(); } },
+      // toolbar
+      tb: !!SEL && !!selB, tbX: SEL ? SEL.x + 'px' : '0', tbY: SEL ? (SEL.y - 48) + 'px' : '0',
+      tbTurnLabel: TY[tbType] ? TY[tbType][0] : 'Text', tbTurnOpen: s.tbPop === 'turn', tbAlignOpen: s.tbPop === 'align', tbHlOpen: s.tbPop === 'hl', tbLinkOpen: s.tbPop === 'link',
+      tbTurnAria: s.tbPop === 'turn' ? 'true' : 'false', tbAlignAria: s.tbPop === 'align' ? 'true' : 'false', tbHlAria: s.tbPop === 'hl' ? 'true' : 'false', tbLinkAria: s.tbPop === 'link' ? 'true' : 'false',
+      tbTog: { turn: tg('turn'), align: tg('align'), hl: tg('hl'), link: tg('link') },
+      tbTurns: [['p', 'Ctrl Alt 0'], ['h1', 'Ctrl Alt 1'], ['h2', 'Ctrl Alt 2'], ['h3', 'Ctrl Alt 3']].map((x) => ({ name: TY[x[0]][0], icon: TY[x[0]][3], kb: x[1], check: tbType === x[0] ? 1 : 0, on: tbType === x[0] ? 'true' : 'false', pick: () => SEL && this.convert(SEL.id, x[0], false, SEL.a, SEL.z) })),
+      marks: [tbBtn('b', 'Bold', 'Ctrl B'), tbBtn('i', 'Italic', 'Ctrl I'), tbBtn('u', 'Underline', 'Ctrl U'), tbBtn('s', 'Strikethrough', 'Ctrl Shift S'), tbBtn('c', 'Inline code', 'Ctrl E')],
+      mB: tbBtn('b', 'Bold', 'Ctrl B'), mI: tbBtn('i', 'Italic', 'Ctrl I'), mU: tbBtn('u', 'Underline', 'Ctrl U'), mS: tbBtn('s', 'Strikethrough', 'Ctrl Shift S'), mC: tbBtn('c', 'Inline code', 'Ctrl E'),
+      alignIcon: AL[al][2], aligns: Object.keys(AL).map((k) => ({ name: AL[k][0], kb: AL[k][1], icon: AL[k][2], check: al === k ? 1 : 0, on: al === k ? 'true' : 'false', pick: () => SEL && this.align(SEL.id, k) })),
+      hlBar: curHl ? HL[curHl][2] : '#eab308',
+      hls: Object.keys(HL).map((k) => ({ name: HL[k][0] + ' highlight', bg: HL[k][1], ring: curHl === k ? '0 0 0 2px #171717, 0 0 0 3px ' + HL[k][2] : 'inset 0 0 0 1px ' + HL[k][2], on: curHl === k ? 'true' : 'false', pick: () => this.fmt('h', k) })),
+      hlClear: () => this.fmt('h', ''), linkOn: allOn('k') ? '#262626' : 'transparent',
+      linkVal: s.link, onLink: (e) => set({ link: e.target.value }), linkKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.fmt('k', s.link && s.link !== 'https://' ? s.link : ''); } else if (e.key === 'Escape') set({ tbPop: null }); },
+      linkApply: () => this.fmt('k', s.link && s.link !== 'https://' ? s.link : ''), linkRemove: () => this.fmt('k', ''),
+      // header
+      savedLabel: view ? 'View only' : 'Saved', setEdit: () => set({ mode: 'edit' }), setView: () => set({ ...flushNow(), mode: 'view', slash: null, men: null, sel: null, bm: null }),
+      editBg: view ? 'transparent' : '#262626', viewBg: view ? '#262626' : 'transparent', editOn: view ? 'false' : 'true', viewOn: view ? 'true' : 'false',
+      undo: () => this.undo(), redo: () => this.redo(), undoOff: !s.hist.length, redoOff: !s.fut.length,
+      maxW: s.wide ? '100%' : '720px', fontSize: base + 'px', railOpen: false,
+      menu: s.menu, togMenu: () => set({ menu: !s.menu, sub: null, pop: null }), menuAria: s.menu ? 'true' : 'false', openSub: s.menu && s.sub === 'open', tplSub: s.menu && s.sub === 'tpl',
+      togOpenSub: () => set({ sub: s.sub === 'open' ? null : 'open' }), togTplSub: () => set({ sub: s.sub === 'tpl' ? null : 'tpl' }),
+      docs: s.order.map((k) => ({ title: s.docs[k].title || 'Untitled', when: s.docs[k].when, check: s.cur === k ? 1 : 0, on: s.cur === k ? 'true' : 'false', open: () => this.openDoc(k) })),
+      docTemplates: [['Meeting Notes', 'meeting'], ['Product Brief', 'brief'], ['Research Synthesis', 'research'], ['Retrospective Summary', 'retro']].map((t) => ({ name: t[0], use: () => this.newDoc(D.tpl[t[1]][0], D.tpl[t[1]][1]) })),
+      newDoc: () => this.newDoc('Untitled', [['p', '']]),
+      rename: (e) => { this.root = e.currentTarget.getRootNode(); set({ menu: false, sub: null, mode: 'edit' }); this.selectTitle(); },
+      dupDoc: () => { const d = s.docs[s.cur]; this.newDoc('Copy of ' + (d.title || 'Untitled'), [], { title: 'Doc duplicated', sub: 'Copy of ' + (d.title || 'Untitled'), undo: '' }); this.later(() => { const k = 'd' + (this.state.seq - 1); if (!this.state.docs[k]) return false; this.setState({ docs: { ...this.state.docs, [k]: { ...this.state.docs[k], blocks: JSON.parse(JSON.stringify(d.blocks)) } } }); return true; }); },
+      copyLinkDoc: () => { this.copy(link); toast('Link copied', link.replace('https://', ''))(); },
+      togWide: () => set({ wide: !s.wide }), wideCheck: s.wide ? 1 : 0, wideOn: s.wide ? 'true' : 'false', togSmall: () => set({ small: !s.small }), smallCheck: s.small ? 1 : 0, smallOn: s.small ? 'true' : 'false',
+      copyHtml: () => { this.copy('<h1>' + doc.title + '</h1>'); toast('HTML copied', 'Paste it into an email or a page.')(); }, copyText: () => { this.copy(this.asText(doc)); toast('Text copied', 'Plain text, headings kept.')(); },
+      askClear: () => set({ confirm: 'clear', menu: false }), askDelete: () => set({ confirm: 'del', menu: false }),
+      confirm: !!s.confirm, confirmTitle: cf[0], confirmBody: cf[1], confirmLabel: cf[2], cancelConfirm: () => set({ confirm: null }),
+      doConfirm: () => {
+        if (s.confirm === 'clear') { this.active = null; this.edit(() => [this.blank('p')], { confirm: null, epoch: s.epoch + 1, toast: this.toastFor({ title: 'Doc cleared', sub: doc.title, undo: 'hist' }) }); return; }
+        const order = s.order.filter((k) => k !== s.cur); this.lastDel = { k: s.cur, d: s.docs[s.cur], at: s.order.indexOf(s.cur) };
+        if (!order.length) { this.newDoc('Untitled', [['p', '']]); return; }
+        this.active = null; set({ confirm: null, order, cur: order[0], epoch: s.epoch + 1, tg: s.tg + 1, sel: null, toast: this.toastFor({ title: 'Doc deleted', sub: doc.title || 'Untitled', undo: 'doc' }) });
+      },
+      hasToast: !!s.toast, toast: T, toastUndo: () => { clearTimeout(this.tt); if (T.undo === 'hist') { this.undo({ toast: null }); return; } if (T.undo === 'doc' && this.lastDel) { const L = this.lastDel; const st = this.state; const order = st.order.slice(); order.splice(L.at, 0, L.k); this.lastDel = null; this.setState({ order, cur: L.k, docs: { ...st.docs, [L.k]: L.d }, epoch: st.epoch + 1, tg: st.tg + 1, toast: null }); return; } set({ toast: null }); }, toastClose: () => set({ toast: null }), hasUndo: !!T.undo,
+      pop, tog: { help: tgp('help'), profile: tgp('profile'), share: tgp('share'), people: tgp('people') }, closePop: () => set({ pop: null }),
+      helpBg: pop.help ? '#262626' : 'transparent', helpAria: pop.help ? 'true' : 'false', profileAria: pop.profile ? 'true' : 'false', profileRing: pop.profile ? '0 0 0 2px #0a0a0a, 0 0 0 3px #a1a1a1' : 'none',
+      shareAria: pop.share ? 'true' : 'false', shareBg: pop.share ? '#262626' : '#171717', peopleAria: pop.people ? 'true' : 'false',
+      keys: [['Insert block', ['/']], ['Mention a teammate', ['@']], ['Bold', ['Ctrl', 'B']], ['Italic', ['Ctrl', 'I']], ['Link', ['Ctrl', 'K']], ['Block actions', ['Ctrl', '/']], ['Move block up', ['Ctrl', 'Shift', '↑']], ['Move block down', ['Ctrl', 'Shift', '↓']], ['Duplicate block', ['Ctrl', 'D']]].map((k) => ({ name: k[0], keys: k[1] })),
+      profileItems: PI.map((p) => ({ name: p[0], icon: p[2], kb: p[3], open: () => set({ pop: null, settings: p[1] }) })),
+      themes: TH.map((x) => ({ name: x[0], icon: x[2], on: s.theme === x[1] ? 'true' : 'false', bg: s.theme === x[1] ? '#262626' : 'transparent', fg: s.theme === x[1] ? '#fafafa' : '#a1a1a1', pick: () => set({ theme: x[1] }) })),
+      settingsOpen: !!s.settings, settingsSec: s.settings || 'profile', closeSettings: (r) => set({ settings: null, toast: r === 'saved' ? this.toastFor({ title: 'Settings saved', sub: 'Changes apply right away.', undo: '' }) : s.toast }),
+      shareLink: link, copyLink: () => { this.copy(link); set({ copied: true }); }, copyIcon: s.copied ? ic.check : ic.copy,
+      togAccess: () => set({ accessOpen: !s.accessOpen }), accessOpen: !!s.accessOpen, accessAria: s.accessOpen ? 'true' : 'false', accessLabel: s.access === 'edit' ? 'Can edit' : 'View only',
+      accessOpts: [['edit', 'Can edit'], ['view', 'View only']].map((a) => ({ name: a[1], on: s.access === a[0] ? 'true' : 'false', check: s.access === a[0] ? 1 : 0, pick: () => set({ access: a[0], accessOpen: false }) })),
+      previewAria: view ? 'true' : 'false', togPreview: () => (view ? set({ mode: 'edit' }) : set({ ...flushNow(), mode: 'view', sel: null, bm: null, slash: null, men: null })), previewBg: view ? '#22c55e' : '#404040', previewKnob: view ? '16px' : '2px',
+      ai: s.ai, toggleAi: () => set({ ai: !s.ai, pop: null }), aiBg: s.ai ? '#262626' : '#171717', aiAria: s.ai ? 'true' : 'false', mainPad: s.ai ? '376px' : '0px'
+    };
+  }
+}
+</script>
+</body>
+</html>

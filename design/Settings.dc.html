@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trodas Mesh · Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0a0a}
+.st-i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.st-nav{width:100%;height:32px;display:flex;align-items:center;gap:9px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#a1a1a1;font:500 13px Inter,sans-serif;cursor:pointer;text-align:left}
+.st-nav:hover{background:#1f1f1f;color:#fafafa}
+.st-btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#171717;color:#fafafa;font:500 13px Inter,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap}
+.st-btn:hover{background:#262626}
+.st-field{height:34px;display:flex;align-items:center;border-radius:8px;background:#0a0a0a;box-shadow:0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+.st-field:focus-within{box-shadow:0 0 0 1px #737373,0 0 0 3px rgba(255,255,255,.08)}
+.st-in{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:#fafafa;font:400 13px Inter,sans-serif;padding:0 10px}
+.st-in::placeholder{color:#737373}
+.st-aff{height:100%;display:flex;align-items:center;padding:0 10px;color:#a1a1a1;font-size:13px;background:#171717;flex:none}
+.st-opt{width:100%;display:flex;align-items:center;gap:8px;padding:7px 8px;border:0;border-radius:6px;background:transparent;color:#e5e5e5;font:400 13px Inter,sans-serif;text-align:left;cursor:pointer}
+.st-opt:hover{background:#262626}
+.st-tg{width:34px;height:20px;border-radius:10px;border:0;cursor:pointer;position:relative;flex:none;padding:0}
+</style>
+</helmet>
+<div style="{{rootStyle}}; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; color: #fafafa">
+  <div style="position: absolute; inset: 0; z-index: 60; background: rgba(0,0,0,.66); display: flex; align-items: center; justify-content: center; padding: 16px">
+    <div role="dialog" aria-label="Settings" style="position: relative; width: 900px; max-width: 100%; height: 620px; max-height: 100%; display: flex; border-radius: 16px; background: #171717; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 24px 64px rgba(0,0,0,.6); overflow: hidden">
+      <nav aria-label="Settings sections" style="width: 210px; flex: none; padding: 16px 10px; background: #121212; border-right: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 15px; font-weight: 600; padding: 2px 10px 12px">Settings</div>
+        <div style="color: #737373; font-size: 11px; font-weight: 500; padding: 4px 10px">Account</div>
+        <sc-for list="{{navAccount}}" as="n" hint-placeholder-count="2">
+          <button class="st-nav" onClick="{{n.go}}" aria-current="{{n.cur}}" style="background: {{n.bg}}; color: {{n.fg}}"><svg class="st-i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.icon}}"></path></svg>{{n.name}}</button>
+        </sc-for>
+        <div style="color: #737373; font-size: 11px; font-weight: 500; padding: 12px 10px 4px">Trodas Technologies</div>
+        <sc-for list="{{navWs}}" as="n" hint-placeholder-count="3">
+          <button class="st-nav" onClick="{{n.go}}" aria-current="{{n.cur}}" style="background: {{n.bg}}; color: {{n.fg}}"><svg class="st-i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{n.icon}}"></path></svg>{{n.name}}</button>
+        </sc-for>
+        <div style="flex: 1"></div>
+        <div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #1a1a1a; font-size: 12px"><span style="width: 24px; height: 24px; border-radius: 6px; background: #9333ea; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">JH</span><span style="min-width: 0"><span style="display: block; font-weight: 500">Jordan Hale</span><span style="display: block; color: #737373">Admin · Business</span></span></div>
+      </nav>
+
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 20px 16px; border-bottom: 1px solid rgba(255,255,255,.08)">
+          <div style="flex: 1"><h2 style="margin: 0; font-size: 16px; font-weight: 600">{{sec.title}}</h2><p style="margin: 4px 0 0; color: #a1a1a1; font-size: 13px">{{sec.sub}}</p></div>
+          <button aria-label="Close settings" onClick="{{close}}" style="width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #a1a1a1; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg class="st-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18 M6 6l12 12"></path></svg></button>
+        </div>
+
+        <div style="flex: 1; overflow: auto; padding: 4px 20px 20px">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+            <div>
+              <sc-if value="{{r.isHead}}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 22px 0 6px; font-size: 13px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.06)">{{r.label}}</div>
+              </sc-if>
+              <sc-if value="{{r.isRow}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.06)">
+                  <div style="flex: 1 1 200px; min-width: 0; padding-top: 6px"><div style="font-size: 13px; font-weight: 500">{{r.label}}</div><div style="color: #a1a1a1; font-size: 12px; margin-top: 2px">{{r.help}}</div></div>
+                  <div style="flex: 1 1 320px; min-width: 0; position: relative">
+
+                    <sc-if value="{{r.isText}}" hint-placeholder-val="{{ true }}">
+                      <label class="st-field">
+                        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{r.label}}</span>
+                        <sc-if value="{{r.prefix}}" hint-placeholder-val="{{ false }}"><span class="st-aff" style="border-right: 1px solid rgba(255,255,255,.1)">{{r.prefix}}</span></sc-if>
+                        <input class="st-in" value="{{r.val}}" onInput="{{r.set}}" placeholder="{{r.ph}}">
+                        <sc-if value="{{r.badge}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 4px; height: 20px; margin-right: 8px; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 500; color: #86efac; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3)"><svg class="st-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 11px; height: 11px"><path d="M20 6L9 17l-5-5"></path></svg>{{r.badge}}</span></sc-if>
+                        <sc-if value="{{r.suffix}}" hint-placeholder-val="{{ false }}"><span class="st-aff" style="border-left: 1px solid rgba(255,255,255,.1)">{{r.suffix}}</span></sc-if>
+                      </label>
+                    </sc-if>
+
+                    <sc-if value="{{r.isArea}}" hint-placeholder-val="{{ false }}">
+                      <label style="display: block; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); padding: 8px 10px">
+                        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{r.label}}</span>
+                        <textarea value="{{r.val}}" onInput="{{r.set}}" rows="3" maxlength="160" style="width: 100%; box-sizing: border-box; resize: none; border: 0; outline: 0; background: transparent; color: #fafafa; font: 400 13px/1.5 Inter, sans-serif"></textarea>
+                        <span style="display: block; text-align: right; color: #737373; font-size: 11px">{{r.count}} / 160</span>
+                      </label>
+                    </sc-if>
+
+                    <sc-if value="{{r.isSelect}}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{r.toggle}}" aria-haspopup="listbox" aria-expanded="{{r.open}}" style="width: 100%; height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 0; border-radius: 8px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(255,255,255,.12); color: #fafafa; font: 400 13px Inter, sans-serif; cursor: pointer; text-align: left">
+                        <span style="flex: 1">{{r.val}}</span>
+                        <sc-if value="{{r.isCurrent}}" hint-placeholder-val="{{ false }}"><span style="height: 20px; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 500; color: #c4b5fd; background: rgba(167,139,250,.14); border: 1px solid rgba(167,139,250,.35); display: inline-flex; align-items: center">Current</span></sc-if>
+                        <svg class="st-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; color: #a1a1a1"><path d="M7 15l5 5 5-5 M7 9l5-5 5 5"></path></svg>
+                      </button>
+                      <sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}">
+                        <div role="listbox" aria-label="{{r.label}}" style="position: absolute; left: 0; right: 0; top: 38px; z-index: 5; padding: 4px; border-radius: 10px; background: #1c1c1c; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 12px 32px rgba(0,0,0,.5)">
+                          <sc-for list="{{r.opts}}" as="o" hint-placeholder-count="4">
+                            <button class="st-opt" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span style="flex: 1">{{o.name}}</span><sc-if value="{{o.cur}}" hint-placeholder-val="{{ false }}"><span style="color: #c4b5fd; font-size: 11px">Current</span></sc-if><span style="width: 14px; display: flex; color: #fafafa; opacity: {{o.check}}"><svg class="st-i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M20 6L9 17l-5-5"></path></svg></span></button>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </sc-if>
+
+                    <sc-if value="{{r.isSwitch}}" hint-placeholder-val="{{ false }}">
+                      <div style="height: 34px; display: flex; align-items: center; justify-content: flex-end"><button class="st-tg" role="switch" aria-checked="{{r.on}}" aria-label="{{r.label}}" onClick="{{r.flip}}" style="background: {{r.tgBg}}"><i style="position: absolute; top: 2px; left: {{r.knob}}; width: 16px; height: 16px; border-radius: 50%; background: #fafafa; transition: left .15s"></i></button></div>
+                    </sc-if>
+
+                    <sc-if value="{{r.isPhoto}}" hint-placeholder-val="{{ false }}">
+                      <div style="display: flex; align-items: center; gap: 12px">
+                        <span style="width: 48px; height: 48px; border-radius: {{r.radius}}; background: {{r.swatch}}; color: {{r.ink}}; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; opacity: {{r.op}}">{{r.mark}}</span>
+                        <button class="st-btn" onClick="{{r.change}}">Change</button>
+                        <button class="st-btn" onClick="{{r.remove}}" style="border-color: transparent; background: transparent; color: #a1a1a1">Remove</button>
+                      </div>
+                    </sc-if>
+
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-top: 1px solid rgba(255,255,255,.08)">
+          <span style="flex: 1; color: {{footColor}}; font-size: 12px">{{footNote}}</span>
+          <button class="st-btn" onClick="{{close}}">Cancel</button>
+          <button class="st-btn" onClick="{{save}}" disabled="{{notDirty}}" style="background: #e5e5e5; color: #171717; border-color: #e5e5e5; opacity: {{saveOp}}; cursor: {{saveCursor}}">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900},"section":{"editor":"enum","options":["profile","workspace","team","billing","preferences"],"default":"profile"},"dismiss":{"editor":null},"embedded":{"editor":null}}'>
+class Component extends DCLogic {
+  constructor(...a) {
+    super(...a);
+    this.state = { sec: (this.props && this.props.section) || 'profile', open: null, dirty: false, saved: false, vals: {} };
+  }
+  renderVals() {
+    const s = this.state;
+    const TZ = ['GMT+0 · Accra', 'GMT+1 · Lagos', 'GMT+0 · London', 'GMT−5 · New York', 'GMT+9 · Tokyo'];
+    const SECS = {
+      profile: { title: 'Profile', sub: 'How you appear to teammates.', icon: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2 M12 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0', rows: [
+        { id: 'photo', k: 'photo', label: 'Photo', help: 'Shown on boards, docs and comments.', mark: 'JH', swatch: '#9333ea', ink: '#fafafa', radius: '50%' },
+        { id: 'name', k: 'text', label: 'Full Name', help: 'Your first and last name.', v: 'Jordan Hale' },
+        { id: 'email', k: 'text', label: 'Email', help: 'Where invites and summaries go.', v: 'jordan.hale@trodas.app', badge: 'Verified' },
+        { id: 'user', k: 'text', label: 'Username', help: 'Teammates mention you with this.', v: 'jordan', prefix: '@' },
+        { k: 'head', label: 'Public Details' },
+        { id: 'role', k: 'select', label: 'Role', help: 'Shown next to your name.', v: 'Product Lead', opts: ['Product Lead', 'Product Designer', 'Engineer', 'Researcher', 'Marketing'] },
+        { id: 'tz', k: 'select', label: 'Time zone', help: 'Teammates see your local time.', v: 'GMT+0 · Accra', opts: TZ },
+        { id: 'web', k: 'text', label: 'Website', help: 'A link on your profile card.', v: 'trodas.app/jordan', prefix: 'https://' },
+        { id: 'bio', k: 'area', label: 'Bio', help: 'A line or two about your work.', v: 'Leads Smart Invoices for Trodas Pay. Ask me about the beta.' }
+      ] },
+      workspace: { title: 'Workspace', sub: 'Brand, links, channel and sharing.', icon: 'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2 M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2 M10 6h4 M10 10h4 M10 14h4 M10 18h4', rows: [
+        { id: 'logo', k: 'photo', label: 'Logo', help: 'Square, at least 128 px.', mark: 'T', swatch: '#fafafa', ink: '#0a0a0a', radius: '12px' },
+        { id: 'wsname', k: 'text', label: 'Name', help: 'The name teammates see.', v: 'Trodas Technologies' },
+        { id: 'url', k: 'text', label: 'URL', help: 'Where your workspace lives.', v: 'trodas', prefix: 'mesh.', suffix: '.app' },
+        { id: 'chan', k: 'text', label: 'Chat Channel', help: 'Board and doc updates post here.', v: 'smart-invoices-launch', prefix: '#' },
+        { id: 'land', k: 'select', label: 'Default Landing View', help: 'Where people land after sign-in.', v: 'Home', opts: ['Home', 'Canvas', 'Projects', 'Documents'] },
+        { id: 'linkshare', k: 'switch', label: 'Link Sharing', help: 'Anyone in the workspace can open shared links.', on: true }
+      ] },
+      team: { title: 'Team', sub: 'Joining, invites and member roles.', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75', rows: [
+        { id: 'domain', k: 'text', label: 'Approved Domain', help: 'People with this email domain can join.', v: 'trodas.app', prefix: '@' },
+        { id: 'drole', k: 'select', label: 'Default Role', help: 'Given to new members.', v: 'Editor', opts: ['Admin', 'Editor', 'Commenter', 'Viewer'] },
+        { id: 'joinreq', k: 'switch', label: 'Join Requests', help: 'An admin approves people outside the domain.', on: true },
+        { id: 'invites', k: 'switch', label: 'Member Invites', help: 'Members can invite teammates.', on: true },
+        { id: 'dteam', k: 'select', label: 'Default Team', help: 'New members join this team.', v: 'Product', opts: ['Product', 'Design', 'Engineering', 'Marketing', 'Finance'] }
+      ] },
+      billing: { title: 'Billing', sub: 'Plan, invoices and AI credits.', icon: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M2 10h20', rows: [
+        { id: 'plan', k: 'select', label: 'Plan', help: '10 seats, billed to Trodas Technologies.', v: 'Business', cur: 'Business', opts: ['Free', 'Pro', 'Business', 'Enterprise'] },
+        { id: 'bemail', k: 'text', label: 'Billing Email', help: 'Invoices and receipts go here.', v: 'finance@trodas.app' },
+        { id: 'legal', k: 'text', label: 'Legal Name', help: 'Shown on invoices.', v: 'Trodas Technologies Ltd.' },
+        { id: 'tax', k: 'text', label: 'Tax ID', help: 'VAT or TIN, shown on invoices.', v: 'C0012345678' },
+        { id: 'po', k: 'text', label: 'Purchase Order', help: 'Optional reference on each invoice.', v: '', ph: 'PO-2027-' },
+        { id: 'credits', k: 'select', label: 'AI Credits', help: 'Shared across the workspace.', v: '500 credits a month', opts: ['250 credits a month', '500 credits a month', '1,000 credits a month', '2,500 credits a month'] },
+        { id: 'cycle', k: 'select', label: 'Billing Cycle', help: 'Annual saves two months.', v: 'Annual', opts: ['Monthly', 'Annual'] },
+        { id: 'seats', k: 'switch', label: 'Seat Approval', help: 'An admin approves new paid seats.', on: true }
+      ] },
+      preferences: { title: 'Preferences', sub: 'Display, boards, language and summary.', icon: 'M20 7h-9 M14 17H5 M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M7 7m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0', rows: [
+        { id: 'theme', k: 'select', label: 'Theme', help: 'Follows your system by default.', v: 'System', opts: ['System', 'Light', 'Dark'] },
+        { id: 'picker', k: 'switch', label: 'Template Picker', help: 'Show templates when you start a board or doc.', on: true },
+        { id: 'lang', k: 'select', label: 'Language', help: 'For menus, dates and numbers.', v: 'English (US)', opts: ['English (US)', 'English (UK)', 'Français', 'Español', 'Deutsch'] },
+        { id: 'ptz', k: 'select', label: 'Time Zone', help: 'Due dates and reminders use it.', v: 'GMT+0 · Accra', opts: TZ },
+        { id: 'boardbg', k: 'select', label: 'Board Background', help: 'The grid new boards start with.', v: 'Line grid', opts: ['Line grid', 'Dot grid', 'Plain'] },
+        { id: 'summary', k: 'select', label: 'Activity Summary', help: 'A digest of what changed on your boards.', v: 'Weekday mornings', opts: ['Weekday mornings', 'Daily', 'Weekly', 'Off'] }
+      ] }
+    };
+    const change = (id, v) => this.setState({ vals: { ...s.vals, [id]: v }, dirty: true, saved: false, open: null });
+    const navItem = (key) => ({ name: SECS[key].title, icon: SECS[key].icon, cur: s.sec === key ? 'page' : 'false', bg: s.sec === key ? '#262626' : 'transparent', fg: s.sec === key ? '#fafafa' : '#a1a1a1', go: () => this.setState({ sec: key, open: null }) });
+    const sec = SECS[s.sec] || SECS.profile;
+    const rows = sec.rows.map((r) => {
+      const has = r.id && Object.prototype.hasOwnProperty.call(s.vals, r.id);
+      const val = has ? s.vals[r.id] : (r.k === 'switch' ? r.on : r.v);
+      const on = r.k === 'switch' ? !!val : false;
+      const removed = r.k === 'photo' && val === 'removed';
+      return {
+        label: r.label, help: r.help, isHead: r.k === 'head', isRow: r.k !== 'head',
+        isText: r.k === 'text', isArea: r.k === 'area', isSelect: r.k === 'select', isSwitch: r.k === 'switch', isPhoto: r.k === 'photo',
+        val: typeof val === 'string' ? val : '', ph: r.ph || '', prefix: r.prefix || '', suffix: r.suffix || '', badge: r.badge || '',
+        count: typeof val === 'string' ? val.length : 0,
+        set: (e) => change(r.id, e.target.value),
+        open: s.open === r.id, toggle: () => this.setState({ open: s.open === r.id ? null : r.id }),
+        isCurrent: !!r.cur && val === r.cur,
+        opts: (r.opts || []).map((o) => ({ name: o, on: o === val ? 'true' : 'false', check: o === val ? 1 : 0, cur: r.cur === o, pick: () => change(r.id, o) })),
+        on: on ? 'true' : 'false', tgBg: on ? '#e5e5e5' : '#404040', knob: on ? '16px' : '2px', flip: () => change(r.id, !on),
+        mark: removed ? '' : r.mark, swatch: removed ? '#262626' : r.swatch, ink: r.ink, radius: r.radius, op: 1,
+        change: () => change(r.id, 'changed'), remove: () => change(r.id, 'removed')
+      };
+    });
+    const close = () => { if (typeof this.props.dismiss === 'function') this.props.dismiss(); else this.setState({ vals: {}, dirty: false, saved: false, open: null }); };
+    return {
+      sec, rows,
+      rootStyle: this.props.embedded ? 'position: absolute; inset: 0; z-index: 60' : 'position: relative; height: 900px',
+      navAccount: ['profile', 'preferences'].map(navItem),
+      navWs: ['workspace', 'team', 'billing'].map(navItem),
+      close,
+      save: () => { if (!s.dirty) return; if (typeof this.props.dismiss === 'function') this.props.dismiss('saved'); else this.setState({ dirty: false, saved: true, open: null }); },
+      notDirty: !s.dirty, saveOp: s.dirty ? 1 : 0.5, saveCursor: s.dirty ? 'pointer' : 'default',
+      footNote: s.dirty ? 'Unsaved changes' : (s.saved ? 'Changes saved' : 'Changes apply to everyone in Trodas Technologies.'),
+      footColor: s.dirty ? '#fcd34d' : (s.saved ? '#86efac' : '#737373')
+    };
+  }
+}
+</script>
+</body>
+</html>
