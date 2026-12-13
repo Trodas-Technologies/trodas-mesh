@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils'
 import { notify } from '@/lib/notify'
 import { PROFILE_ITEMS } from './profile-items'
 
-const NAV = [
+export const NAV = [
   { to: '/home', label: 'Home', icon: House },
   { to: '/templates', label: 'Templates', icon: LayoutTemplate },
   { to: '/canvas', label: 'Canvas', icon: Shapes },
@@ -20,7 +20,7 @@ const NAV = [
   { to: '/documents', label: 'Documents', icon: FileText },
 ] as const
 
-const THEMES: { id: Theme; label: string; icon: typeof Sun }[] = [
+export const THEMES: { id: Theme; label: string; icon: typeof Sun }[] = [
   { id: 'system', label: 'System', icon: Monitor },
   { id: 'light', label: 'Light', icon: Sun },
   { id: 'dark', label: 'Dark', icon: Moon },
@@ -40,7 +40,7 @@ export function Rail() {
   const openSettings = useUi((s) => s.openSettings)
 
   return (
-    <nav aria-label="Sections" className="sticky top-0 z-30 flex h-screen w-12 shrink-0 flex-col items-center gap-1 border-r border-border py-2.5">
+    <nav aria-label="Sections" className="sticky top-0 z-30 hidden h-dvh w-12 md:flex shrink-0 flex-col items-center gap-1 border-r border-border py-2.5">
       <Link to="/home" aria-label="Trodas Mesh home" className="mb-3.5 flex size-[30px] items-center justify-center rounded-lg bg-foreground text-background">
         <MeshLogo className="size-[18px]" />
       </Link>

@@ -7,7 +7,7 @@ type NotifyOptions = { title: string; sub?: string; undo?: () => void; icon?: Re
 export function notify({ title, sub, undo, icon, duration = 6000 }: NotifyOptions) {
   return toast.custom(
     (id) => (
-      <div role="status" className="flex w-[330px] items-center gap-2.5 rounded-xl bg-popover p-3 text-popover-foreground shadow-[0_12px_32px_rgba(0,0,0,.45)] ring-1 ring-foreground/10">
+      <div role="status" className="flex w-[330px] max-w-[calc(100vw-32px)] items-center gap-2.5 rounded-xl bg-popover p-3 text-popover-foreground shadow-[0_12px_32px_rgba(0,0,0,.45)] ring-1 ring-foreground/10">
         {icon ?? <CircleCheck className="size-4 shrink-0 text-green-500" />}
         <span className="min-w-0 flex-1 text-[13px]">
           <b className="block font-semibold">{title}</b>

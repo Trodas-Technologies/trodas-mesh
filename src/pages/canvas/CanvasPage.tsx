@@ -140,7 +140,7 @@ export default function CanvasPage() {
   const [modes, setModes] = useState({ grid: true, snap: false, view: false, zoom: 1 })
   const [saved, setSaved] = useState<'Saved' | 'Saving…'>('Saved')
   const [view, setView] = useState<BoardView>('board')
-  const [panel, setPanel] = useState(true)
+  const [panel, setPanel] = useState(() => matchMedia('(min-width: 768px)').matches)
   const [tab, setTab] = useState<PanelTab>('frames')
   const [findQ, setFindQ] = useState('')
   const [exportOpen, setExportOpen] = useState(false)
@@ -505,7 +505,7 @@ export default function CanvasPage() {
       }
       actions={
         <>
-          <HeaderButton onClick={() => setExportOpen(true)} title="Export image — Ctrl Shift E"><Download className="size-3.5" />Export</HeaderButton>
+          <HeaderButton collapse onClick={() => setExportOpen(true)} title="Export image — Ctrl Shift E"><Download className="size-3.5" /><span>Export</span></HeaderButton>
           <HeaderButton aria-label="Board panel" title="Board panel — Ctrl \" aria-pressed={panel} active={panel} onClick={() => setPanel(!panel)} className="w-[30px] justify-center p-0"><PanelRight className="size-4" /></HeaderButton>
         </>
       }

@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { DndContext, DragOverlay, PointerSensor, closestCenter, closestCorners, pointerWithin, useSensor, useSensors, type CollisionDetection, type DragEndEvent, type DragOverEvent, type DragStartEvent } from '@dnd-kit/core'
+import { DndContext, DragOverlay, MouseSensor, TouchSensor, closestCenter, closestCorners, pointerWithin, useSensor, useSensors, type CollisionDetection, type DragEndEvent, type DragOverEvent, type DragStartEvent } from '@dnd-kit/core'
 import { SortableContext, arrayMove, horizontalListSortingStrategy, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { CalendarDays, FileText, Frame, GripVertical, Link2Off, Move, Plus } from 'lucide-react'
@@ -51,7 +51,8 @@ export default function ProjectsPage() {
   }, [])
 
   // ── pointer drag (dnd-kit) ──────────────────────────────────────────────
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }))
+  // Touch: press and hold to drag, so a swipe still scrolls the board.
+  const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }), useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 6 } }))
   const collision: CollisionDetection = useCallback((args) => {
     const a = parse(args.active.id)
     if (a.type === 'col') return closestCenter({ ...args, droppableContainers: args.droppableContainers.filter((c) => String(c.id).startsWith('col:')) })
@@ -183,15 +184,16 @@ export default function ProjectsPage() {
   return (
     <PageLayout
       title="Projects"
+      bodyClassName="max-md:snap-x max-md:snap-proximity max-md:scroll-px-3"
       sub={<>· Q4 Launch Board · {tasks.length} tasks</>}
       aiScope="projects"
       share={{ title: 'Q4 Launch Board', noun: 'Board', path: '/projects/q4-launch', viewOnly, onViewOnly: setViewOnly }}
-      actions={!viewOnly && <HeaderButton variant="primary" onClick={() => setSheet({ mode: 'new', id: null })}><Plus className="size-3.5" />New task</HeaderButton>}
+      actions={!viewOnly && <HeaderButton collapse variant="primary" onClick={() => setSheet({ mode: 'new', id: null })}><Plus className="size-3.5" /><span>New task</span></HeaderButton>}
     >
       <DndContext sensors={viewOnly ? [] : sensors} collisionDetection={collision} onDragStart={onDragStart} onDragOver={onDragOver} onDragEnd={onDragEnd} onDragCancel={() => { setActive(null); if (dragSnap.current) setTasks(dragSnap.current) }}>
-        <main className="p-4">
+        <main className="p-3 md:p-4">
           <SortableContext items={order.map(colId)} strategy={horizontalListSortingStrategy}>
-            <div className="flex min-w-[1360px] items-start gap-3">
+            <div className="flex w-max items-start gap-3 md:w-auto md:min-w-[1360px]">
               {order.map((key) => (
                 <Column key={key} k={key} tasks={byCol[key]} picked={picked?.type === 'col' && picked.key === key} onKey={(e) => colKey(e, key)} viewOnly={viewOnly}>
                   <SortableContext items={byCol[key].map((t) => cardId(t.id))} strategy={verticalListSortingStrategy}>
@@ -253,7 +255,7 @@ function Column({ k, tasks, picked, onKey, viewOnly, children }: { k: ColKey; ta
       aria-label={meta.label}
       data-col={k}
       style={{ transform: CSS.Translate.toString(transform), transition, background: meta.bg, boxShadow: cardOver ? '0 0 0 2px rgba(167,139,250,.7)' : picked ? '0 0 0 2px #a78bfa' : `0 0 0 1px ${meta.line}` }}
-      className={cn('flex min-w-[260px] flex-1 flex-col gap-2.5 rounded-[14px] p-2.5 transition-[box-shadow,opacity]', isDragging && 'opacity-45')}
+      className={cn('flex w-[min(300px,calc(100vw-48px))] shrink-0 snap-start flex-col gap-2.5 rounded-[14px] p-2.5 transition-[box-shadow,opacity] md:w-auto md:min-w-[260px] md:flex-1', isDragging && 'opacity-45')}
     >
       <div className="flex items-center gap-2 px-0.5 pt-0.5">
         <h2 className="text-[13px] font-semibold">{meta.name}</h2>

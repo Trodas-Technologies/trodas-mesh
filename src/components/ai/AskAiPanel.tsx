@@ -62,7 +62,7 @@ export function AskAiPanel({ scope }: { scope: AiScope }) {
   const suggest = conf.keys.filter((k) => !asked.includes(k))
 
   return (
-    <aside aria-label="Ask AI" className="flex h-full w-[360px] max-w-full shrink-0 flex-col border-l border-border bg-background text-sm">
+    <aside aria-label="Ask AI" className="flex h-full w-[360px] max-w-full shrink-0 flex-col border-l border-border bg-background text-sm max-md:absolute max-md:inset-0 max-md:z-30 max-md:w-full max-md:border-l-0">
       <div className="flex h-11 shrink-0 items-center gap-0.5 border-b border-border/80 pr-2 pl-3.5">
         <span className="flex-1 font-semibold">Ask AI</span>
         <IconBtn label="New question" onClick={() => setChat(scope, [])}><MessageSquarePlus /></IconBtn>

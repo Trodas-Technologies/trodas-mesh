@@ -37,9 +37,9 @@ export function HomePage() {
       aiScope="home"
       share={{ title: 'Home', noun: 'Home', path: '/home' }}
       actions={
-        <HeaderButton variant="primary" onClick={exportCsv}>
+        <HeaderButton collapse variant="primary" onClick={exportCsv}>
           <Download className="size-3.5" />
-          Export
+          <span>Export</span>
         </HeaderButton>
       }
     >

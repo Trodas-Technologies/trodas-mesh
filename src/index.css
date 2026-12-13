@@ -159,6 +159,8 @@ button { cursor: pointer; }
   box-shadow: var(--shadow-island);
 }
 .mesh-lib-btn:hover { background: var(--button-hover-bg); }
+/* Excalidraw's phone toolbar has no room for it; the board panel button in the header opens the library. */
+.excalidraw--mobile .mesh-lib-btn { display: none; }
 .mesh-footer {
   display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 4px; border-radius: 8px;
   background: var(--island-bg-color); box-shadow: var(--shadow-island); color: var(--text-primary-color);

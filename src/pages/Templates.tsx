@@ -53,13 +53,13 @@ export function TemplatesPage() {
       actions={
         <HeaderButton variant="primary" onClick={() => openSettings('billing')}>
           Upgrade
-          <span className="inline-flex h-[18px] items-center rounded-md bg-green-600 px-1.5 text-[10.5px] font-medium text-white">Now</span>
+          <span className="inline-flex h-[18px] items-center rounded-md bg-green-600 px-1.5 text-[10.5px] font-medium text-white max-sm:hidden">Now</span>
         </HeaderButton>
       }
     >
-      <div className="flex flex-wrap items-start gap-4 p-4">
-        <aside aria-label="Categories" className="flex max-w-[320px] flex-[1_1_260px] flex-col gap-0.5" role="radiogroup">
-          <div className="px-2 pt-1 pb-2 text-xs font-medium text-muted-foreground">Categories</div>
+      <div className="flex flex-wrap items-start gap-3 p-3 md:gap-4 md:p-4">
+        <aside aria-label="Categories" className="-mx-3 flex w-[calc(100%+24px)] gap-1.5 overflow-x-auto px-3 pb-1 md:-mx-4 md:w-[calc(100%+32px)] md:px-4 [scrollbar-width:none] lg:mx-0 lg:w-auto lg:max-w-[320px] lg:flex-[1_1_260px] lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0 lg:pb-0" role="radiogroup">
+          <div className="px-2 pt-1 pb-2 text-xs font-medium text-muted-foreground max-lg:hidden">Categories</div>
           {CATEGORIES.map((c) => {
             const Icon = CAT_ICON[c.icon]
             return (
@@ -68,16 +68,19 @@ export function TemplatesPage() {
                 role="radio"
                 aria-checked={cat === c.id}
                 onClick={() => setCat(c.id)}
-                className={cn('flex items-center gap-2.5 rounded-[10px] p-2 text-left hover:bg-foreground/5', cat === c.id && 'bg-foreground/5')}
+                className={cn(
+                  'flex shrink-0 items-center gap-2.5 rounded-[10px] p-2 text-left hover:bg-foreground/5 max-lg:gap-2 max-lg:py-1.5 max-lg:pr-3 max-lg:pl-1.5 max-lg:ring-1 max-lg:ring-foreground/10',
+                  cat === c.id && 'bg-foreground/5 max-lg:bg-foreground/10 max-lg:ring-foreground/25',
+                )}
               >
-                <span className="flex size-[30px] items-center justify-center rounded-lg ring-1 ring-foreground/8" style={{ background: c.tint, color: c.color }}><Icon className="size-4" /></span>
-                <span><span className="block text-[13px] font-medium">{c.name}</span><span className="block text-xs text-muted-foreground">{c.sub}</span></span>
+                <span className="flex size-[30px] shrink-0 items-center justify-center rounded-lg ring-1 ring-foreground/8 max-lg:size-6 max-lg:rounded-md" style={{ background: c.tint, color: c.color }}><Icon className="size-4 max-lg:size-3.5" /></span>
+                <span><span className="block text-[13px] font-medium whitespace-nowrap">{c.name}</span><span className="block text-xs text-muted-foreground max-lg:hidden">{c.sub}</span></span>
               </button>
             )
           })}
         </aside>
 
-        <section aria-label="Template list" className="flex min-w-0 flex-[999_1_560px] flex-col gap-2.5">
+        <section aria-label="Template list" className="flex min-w-0 flex-[999_1_100%] flex-col gap-2.5 lg:flex-[999_1_560px]">
           <label className="flex h-9 items-center gap-2 rounded-lg bg-card px-2.5 text-muted-foreground ring-1 ring-foreground/10 focus-within:ring-ring">
             <Search className="size-3.5" />
             <span className="sr-only">Search templates</span>

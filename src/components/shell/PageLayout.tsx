@@ -4,6 +4,7 @@ import type { AiScope } from '@/data/ai'
 import { AskAiPanel } from '@/components/ai/AskAiPanel'
 import { useUi } from '@/lib/store'
 import { HeaderButton } from './HeaderButton'
+import { MobileNav } from './MobileNav'
 import { SharePopover } from './SharePopover'
 import { cn } from '@/lib/utils'
 
@@ -24,16 +25,17 @@ export function PageLayout({ title, sub, left, actions, share, aiScope, children
   const aiOpen = useUi((s) => s.aiOpen)
   const setAiOpen = useUi((s) => s.setAiOpen)
   return (
-    <div className="flex h-screen min-w-0 flex-1 flex-col">
-      <header className="z-20 flex h-12 shrink-0 items-center gap-2 border-b border-border bg-background px-4">
+    <div className="flex h-dvh min-w-0 flex-1 flex-col">
+      <header className="z-20 flex h-12 shrink-0 items-center gap-1.5 border-b border-border bg-background px-3 md:gap-2 md:px-4">
+        <MobileNav />
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <h1 className="text-sm font-semibold whitespace-nowrap">{title}</h1>
-          {sub && <span className="truncate text-xs text-muted-foreground/70">{sub}</span>}
+          <h1 className="truncate text-sm font-semibold">{title}</h1>
+          {sub && <span className="truncate text-xs text-muted-foreground/70 max-sm:hidden">{sub}</span>}
           {left}
         </div>
-        <HeaderButton aria-pressed={aiOpen} active={aiOpen} onClick={() => setAiOpen(!aiOpen)}>
+        <HeaderButton collapse aria-pressed={aiOpen} active={aiOpen} onClick={() => setAiOpen(!aiOpen)}>
           <Sparkles className="size-3.5" />
-          Ask AI
+          <span>Ask AI</span>
         </HeaderButton>
         {share && <SharePopover {...share} />}
         {actions}

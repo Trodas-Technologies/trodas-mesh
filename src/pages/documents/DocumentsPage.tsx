@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { EditorContent, useEditor, useEditorState } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
@@ -34,7 +34,7 @@ export default function DocumentsPage() {
   const [confirm, setConfirm] = useState<'clear' | 'del' | null>(null)
   const [menuSignal, setMenuSignal] = useState(0)
   const [linkSignal, setLinkSignal] = useState(0)
-  const titleRef = useRef<HTMLInputElement>(null)
+  const titleRef = useRef<HTMLTextAreaElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const handlers = useRef<BlockKeyHandlers | null>(null)
@@ -185,6 +185,17 @@ export default function DocumentsPage() {
   const docText = () => [doc.title, editor?.getText({ blockSeparator: '\n\n' }) ?? ''].join('\n\n')
   const docMenu = useMemo(() => order.map((k) => ({ k, title: docs[k]?.title || 'Untitled', when: docs[k]?.when ?? '' })), [order, docs])
 
+  // The title wraps on narrow screens, so its box grows to fit the text.
+  const title = doc?.title
+  useLayoutEffect(() => {
+    const t = titleRef.current
+    if (!t) return
+    const fit = () => { t.style.height = '0px'; t.style.height = t.scrollHeight + 'px' }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [title, wide, small, editor])
+
   if (!doc || !editor) return null
 
   return (
@@ -195,7 +206,7 @@ export default function DocumentsPage() {
       scroll={false}
       left={
         here.length > 0 && (
-          <span className="ml-auto">
+          <span className="ml-auto max-sm:hidden">
             <DropdownMenu>
               <DropdownMenuTrigger render={<button type="button" aria-label={`On this doc, ${here.length} here`} className="flex rounded-lg px-1 py-[3px] hover:bg-accent" />}>
                 {here.slice(0, 4).map(([id], i) => (
@@ -230,11 +241,11 @@ export default function DocumentsPage() {
             <button type="button" role="radio" aria-checked={!view} aria-label="Edit" title="Edit" onClick={() => setMode('edit')} className={cn('flex size-[26px] items-center justify-center rounded-md text-muted-foreground hover:text-foreground', !view && 'bg-accent text-foreground')}><Pencil className="size-3.5" /></button>
             <button type="button" role="radio" aria-checked={view} aria-label="View" title="View" onClick={() => setMode('view')} className={cn('flex size-[26px] items-center justify-center rounded-md text-muted-foreground hover:text-foreground', view && 'bg-accent text-foreground')}><Eye className="size-3.5" /></button>
           </div>
-          <div className="flex">
+          <div className="flex max-sm:hidden">
             <button type="button" aria-label="Undo" title="Undo · Ctrl Z" disabled={!hist?.undo || view} onClick={() => editor.chain().focus().undo().run()} className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-40"><Undo2 className="size-4" /></button>
             <button type="button" aria-label="Redo" title="Redo · Ctrl Shift Z" disabled={!hist?.redo || view} onClick={() => editor.chain().focus().redo().run()} className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-40"><Redo2 className="size-4" /></button>
           </div>
-          <span className="h-[18px] w-px bg-foreground/12" />
+          <span className="h-[18px] w-px bg-foreground/12 max-sm:hidden" />
           <DropdownMenu>
             <DropdownMenuTrigger render={<HeaderButton aria-label="Doc options" className="w-8 px-0" />}><MoreHorizontal className="size-4" /></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
@@ -285,25 +296,26 @@ export default function DocumentsPage() {
     >
       <div className="relative h-full">
         <div ref={scrollRef} className="h-full overflow-y-auto">
-          <main className="px-6 pt-8 pb-[220px] pl-20">
+          <main className="px-5 pt-6 pb-[220px] sm:px-6 sm:pt-8 sm:pl-20">
             <article
               ref={wrapRef}
               onClick={onArticleClick}
               className={cn('mesh-doc relative mx-auto', view && 'is-view')}
               style={{ maxWidth: wide ? '100%' : 720, fontSize: small ? 14 : 15.5 }}
             >
-              <input
+              <textarea
                 ref={titleRef}
+                rows={1}
                 aria-label="Doc title"
                 value={doc.title}
                 readOnly={view}
                 placeholder="Untitled"
                 spellCheck={false}
-                onChange={(e) => patchDoc(cur, { title: e.target.value })}
+                onChange={(e) => patchDoc(cur, { title: e.target.value.replace(/\s*\n\s*/g, ' ') })}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); editor.chain().focus('start').run() }
                 }}
-                className="mb-[18px] block w-full bg-transparent text-[1.85em] leading-[1.2] font-bold text-foreground outline-none placeholder:text-foreground/25"
+                className="mb-[18px] block w-full resize-none overflow-hidden bg-transparent text-[1.85em] leading-[1.2] font-bold text-foreground outline-none placeholder:text-foreground/25"
               />
               <BlockGutter editor={editor} wrapRef={wrapRef} menuSignal={menuSignal} />
               <EditorContent editor={editor} />

@@ -410,7 +410,7 @@ export function BlockGutter({ editor, wrapRef, menuSignal }: { editor: Editor; w
   }
 
   return (
-    <div ref={menuRef} data-keep className="absolute z-10 flex gap-0.5" style={{ left: -56, top: hover.top }}>
+    <div ref={menuRef} data-keep className="absolute z-10 flex gap-0.5 max-sm:hidden" style={{ left: -56, top: hover.top }}>
       <button type="button" title="Add a block below" aria-label="Add a block below" onMouseDown={(e) => e.preventDefault()} onClick={plus} className="flex size-6 items-center justify-center rounded-md text-muted-foreground/70 hover:bg-accent hover:text-foreground"><Plus className="size-4" /></button>
       <button type="button" title="Block actions · Ctrl /" aria-label="Block actions" aria-haspopup="menu" aria-expanded={menu} draggable onDragStart={onDragStart} onKeyDown={onKey} onClick={() => { setMenu(!menu); setTurn(false) }}
         className={cn('flex size-6 cursor-grab items-center justify-center rounded-md text-muted-foreground/70 hover:bg-accent hover:text-foreground active:cursor-grabbing', menu && 'bg-accent text-foreground')}>
@@ -465,7 +465,7 @@ export function OutlineRail({ editor, scrollRef }: { editor: Editor; scrollRef: 
   }, [editor, heads, scrollRef])
   if (!heads.length) return null
   return (
-    <nav aria-label="Outline" className="group/rail absolute top-24 right-3 z-10 flex flex-col items-end">
+    <nav aria-label="Outline" className="group/rail absolute top-24 right-3 z-10 flex flex-col items-end max-md:hidden">
       <div className="flex flex-col items-end gap-[7px] py-2 pr-1 group-hover/rail:invisible">
         <i className="block h-0.5 w-[22px] rounded-full bg-muted-foreground" />
         {heads.map((h, i) => <i key={h.pos} className={cn('block h-0.5 rounded-full', i === cur ? 'bg-foreground' : 'bg-foreground/25')} style={{ width: h.level === 3 ? 11 : h.level === 2 ? 16 : 18 }} />)}

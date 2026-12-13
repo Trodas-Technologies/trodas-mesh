@@ -52,7 +52,7 @@ type Props = {
 
 export function BoardPanel(p: Props) {
   return (
-    <aside aria-label="Board panel" className="flex w-[300px] shrink-0 flex-col border-l border-border bg-background">
+    <aside aria-label="Board panel" className="flex w-[300px] shrink-0 flex-col border-l border-border bg-background max-md:absolute max-md:inset-y-0 max-md:right-0 max-md:z-30 max-md:w-full max-md:border-l-0 sm:max-md:w-[340px] sm:max-md:border-l sm:max-md:shadow-2xl">
       <div className="flex h-11 items-center gap-1 border-b border-border px-2">
         <div role="tablist" className="flex flex-1 gap-0.5">
           {(['frames', 'library', 'history'] as const).map((t) => (

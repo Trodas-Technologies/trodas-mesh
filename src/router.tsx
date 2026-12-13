@@ -24,7 +24,7 @@ function RootLayout() {
   }, [theme])
   return (
     <TooltipProvider delay={300}>
-      <div className="flex min-h-screen bg-background text-sm text-foreground">
+      <div className="flex min-h-dvh bg-background text-sm text-foreground">
         <Rail />
         <Suspense fallback={<div className="flex-1" />}>
           <Outlet />

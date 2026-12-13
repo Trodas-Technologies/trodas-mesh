@@ -1,9 +1,10 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'default' | 'primary'; active?: boolean }
+/** collapse: below md only the icon shows. Wrap the label in a <span> so screen readers still read it. */
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'default' | 'primary'; active?: boolean; collapse?: boolean }
 
-export const HeaderButton = forwardRef<HTMLButtonElement, Props>(function HeaderButton({ className, variant = 'default', active, ...props }, ref) {
+export const HeaderButton = forwardRef<HTMLButtonElement, Props>(function HeaderButton({ className, variant = 'default', active, collapse, ...props }, ref) {
   return (
     <button
       ref={ref}
@@ -14,6 +15,7 @@ export const HeaderButton = forwardRef<HTMLButtonElement, Props>(function Header
           ? 'border-primary bg-primary text-primary-foreground hover:bg-primary/90'
           : 'border-border bg-card hover:bg-muted aria-expanded:bg-muted',
         active && 'bg-muted',
+        collapse && 'max-md:w-[30px] max-md:justify-center max-md:px-0 max-md:[&>span]:sr-only',
         className,
       )}
     />

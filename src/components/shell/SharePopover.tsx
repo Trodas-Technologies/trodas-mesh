@@ -21,11 +21,11 @@ export function SharePopover({ title, noun, path, viewOnly, onViewOnly }: Props)
   }
   return (
     <Popover>
-      <PopoverTrigger render={<HeaderButton />}>
+      <PopoverTrigger render={<HeaderButton collapse />}>
         <Share2 className="size-3.5" />
-        Share
+        <span>Share</span>
       </PopoverTrigger>
-      <PopoverContent align="end" sideOffset={8} className="w-[340px] gap-3 p-3.5 text-[13px]">
+      <PopoverContent align="end" sideOffset={8} className="w-[340px] max-w-[calc(100vw-24px)] gap-3 p-3.5 text-[13px]">
         <div>
           <div className="text-sm font-semibold">Share {title}</div>
           <div className="mt-0.5 text-muted-foreground">Anyone at {WORKSPACE} with the link.</div>
