@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { createRootRoute, createRoute, createRouter, Outlet, redirect } from '@tanstack/react-router'
+import { Analytics } from '@vercel/analytics/react'
 import { Toaster } from 'sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Rail } from '@/components/shell/Rail'
@@ -32,6 +33,7 @@ function RootLayout() {
       </div>
       <SettingsDialog />
       <Toaster position="bottom-right" offset={16} />
+      <Analytics />
     </TooltipProvider>
   )
 }
